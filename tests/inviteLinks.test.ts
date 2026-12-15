@@ -27,6 +27,16 @@ describe('invite links', () => {
     expect(Object.fromEntries(referrer)).toEqual({ utm_source: 'website', utm_medium: 'referral', utm_campaign: 'invite', c: 'RP-7K2M9', src: 'yt', id: 'dQw4w9WgXcQ', s: '42000', e: '64000' });
     expect(links.play).toContain('referrer=utm_source%3Dwebsite');
   });
+  it('forwards the share ID to the Play referrer, for media links and for file shares without media fields', () => {
+    const media = inviteStoreLinks(store, new URLSearchParams('c=RP-7K2M9&sh=a1B2c3D4e5&src=yt&id=dQw4w9WgXcQ&s=42000&e=64000'));
+    const mediaReferrer = new URLSearchParams(new URL(media.play).searchParams.get('referrer')!);
+    expect(Object.fromEntries(mediaReferrer)).toEqual({ utm_source: 'website', utm_medium: 'referral', utm_campaign: 'invite', c: 'RP-7K2M9', sh: 'a1B2c3D4e5', src: 'yt', id: 'dQw4w9WgXcQ', s: '42000', e: '64000' });
+    expect(media.apple).not.toContain('a1B2c3D4e5');
+    expect(inviteParams(new URLSearchParams('sh=a1B2c3D4e5&c=RP-7K2M9')).toString()).toBe('c=RP-7K2M9&sh=a1B2c3D4e5');
+  });
+  it.each(['a1B2c3D4e', 'a1B2c3D4e5f', 'a1B2c3D4e_', 'a1B2 c3D4e5', '<script>12', ''])('drops malformed share ID %s', (share) => {
+    expect(inviteParams(new URLSearchParams({ c: 'RP-7K2M9', sh: share })).toString()).toBe('c=RP-7K2M9');
+  });
   it('preserves an Apple Music whole item without inventing a section', () => {
     expect(inviteParams(new URLSearchParams('c=RP-7K2M9&src=am&id=1440857781')).toString()).toBe('c=RP-7K2M9&src=am&id=1440857781');
   });
