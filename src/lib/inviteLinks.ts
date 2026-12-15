@@ -10,11 +10,14 @@ export function inviteCode(raw: string | null): string | undefined {
     : undefined;
 }
 
-/** Carry only the public invite/media fields, with bounded, validated values. */
+/** Carry only the public invite/share/media fields, with bounded, validated values. */
 export function inviteParams(params: URLSearchParams): URLSearchParams {
   const result = new URLSearchParams();
   const code = inviteCode(params.get('c'));
   if (code) result.set('c', code);
+  // The apps resolve this ID to the shared sections; they accept exactly ten base-62 characters.
+  const share = params.get('sh') ?? '';
+  if (/^[0-9A-Za-z]{10}$/.test(share)) result.set('sh', share);
   const source = params.get('src');
   const id = params.get('id') ?? '';
   if ((source === 'yt' && /^[A-Za-z0-9_-]{11}$/.test(id)) || (source === 'am' && /^[1-9]\d{0,19}$/.test(id))) {
