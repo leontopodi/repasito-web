@@ -11,6 +11,8 @@ interface ReferralCopy {
   invites: string;
   rules: readonly (readonly [string, string])[];
   delivery: string;
+  /** Sentence binding users to the YouTube Terms of Service: text before the link, the link's text, text after it. */
+  youtubeTerms: readonly [string, string, string];
 }
 
 /** Invite landing and terms copy, in every supported site locale. */
@@ -32,6 +34,7 @@ export const REFERRALS = {
       ['One month', 'From a date to the same day of the next month (28 to 31 days).'],
     ],
     delivery: 'Rewards extend a store subscription or give free Pro time if you have no active store subscription. Apple limits renewal-date extensions to two calls per customer per year, up to 90 days each. Unapplied months stay in your balance and a subscription may renew normally while they wait. Cancelling auto-renewal while keeping the paid year does not remove eligibility.',
+    youtubeTerms: ['By using the YouTube features in RePasito, you agree to the ', 'YouTube Terms of Service', '.'],
   },
   es: {
     title: 'Te invitaron a RePasito',
@@ -50,6 +53,7 @@ export const REFERRALS = {
       ['Un mes', 'Desde una fecha hasta el mismo día del mes siguiente (de 28 a 31 días).'],
     ],
     delivery: 'Los premios extienden una suscripción de la tienda o dan tiempo Pro gratis si no tienes una suscripción activa. Apple permite dos extensiones por cliente al año, de hasta 90 días cada una. Los meses sin aplicar quedan en tu saldo y la suscripción puede renovarse normalmente mientras esperan. Cancelar la renovación automática conservando el año pagado no quita el derecho al premio.',
+    youtubeTerms: ['Al usar las funciones de YouTube en RePasito, aceptas las ', 'Condiciones del Servicio de YouTube', '.'],
   },
   'es-es': {
     title: 'Te han invitado a RePasito',
@@ -68,6 +72,7 @@ export const REFERRALS = {
       ['Un mes', 'Desde una fecha hasta el mismo día del mes siguiente (de 28 a 31 días).'],
     ],
     delivery: 'Los premios amplían una suscripción de la tienda o dan tiempo Pro gratis si no tienes una suscripción activa. Apple permite dos ampliaciones por cliente al año, de hasta 90 días cada una. Los meses sin aplicar quedan en tu saldo y la suscripción puede renovarse normalmente mientras esperan. Cancelar la renovación automática conservando el año pagado no quita el derecho al premio.',
+    youtubeTerms: ['Al usar las funciones de YouTube en RePasito, aceptas las ', 'Condiciones del Servicio de YouTube', '.'],
   },
   'pt-br': {
     title: 'Você recebeu um convite para o RePasito',
@@ -86,6 +91,7 @@ export const REFERRALS = {
       ['Um mês', 'De uma data até o mesmo dia do mês seguinte (28 a 31 dias).'],
     ],
     delivery: 'Os benefícios estendem uma assinatura da loja ou dão tempo Pro grátis se você não tiver assinatura ativa. A Apple permite duas extensões por cliente por ano, de até 90 dias cada. Meses não aplicados ficam no saldo, e a assinatura pode renovar normalmente enquanto eles aguardam. Cancelar a renovação automática mantendo o ano pago não tira o direito ao benefício.',
+    youtubeTerms: ['Ao usar os recursos do YouTube no RePasito, você concorda com os ', 'Termos de Serviço do YouTube', '.'],
   },
   fr: {
     title: 'Tu es invité sur RePasito',
@@ -104,6 +110,7 @@ export const REFERRALS = {
       ['Un mois', 'D’une date au même jour du mois suivant (28 à 31 jours).'],
     ],
     delivery: 'Les avantages prolongent un abonnement de la boutique ou donnent du temps Pro gratuit sans abonnement actif. Apple autorise deux prolongations par client et par an, de 90 jours maximum chacune. Les mois non appliqués restent dans ton solde ; l’abonnement peut se renouveler normalement en attendant. Désactiver le renouvellement automatique en conservant l’année payée ne supprime pas le droit à l’avantage.',
+    youtubeTerms: ['En utilisant les fonctions YouTube de RePasito, tu acceptes les ', 'Conditions d’utilisation de YouTube', '.'],
   },
   it: {
     title: 'Hai un invito per RePasito',
@@ -122,6 +129,7 @@ export const REFERRALS = {
       ['Un mese', 'Da una data allo stesso giorno del mese successivo (da 28 a 31 giorni).'],
     ],
     delivery: 'I premi estendono un abbonamento dello store o danno tempo Pro gratuito se non hai un abbonamento attivo. Apple consente due estensioni per cliente all’anno, fino a 90 giorni ciascuna. I mesi non applicati restano nel saldo e l’abbonamento può rinnovarsi normalmente nell’attesa. Disattivare il rinnovo automatico mantenendo l’anno pagato non toglie il diritto al premio.',
+    youtubeTerms: ['Usando le funzioni YouTube di RePasito accetti i ', 'Termini di servizio di YouTube', '.'],
   },
   de: {
     title: 'Du bist zu RePasito eingeladen',
@@ -140,6 +148,7 @@ export const REFERRALS = {
       ['Ein Monat', 'Von einem Datum bis zum gleichen Tag des Folgemonats (28 bis 31 Tage).'],
     ],
     delivery: 'Prämien verlängern ein Store-Abo oder geben dir kostenlose Pro-Zeit ohne aktives Store-Abo. Apple erlaubt zwei Verlängerungen pro Kunde und Jahr mit jeweils höchstens 90 Tagen. Noch nicht angewendete Monate bleiben im Guthaben; das Abo kann sich in der Zwischenzeit regulär verlängern. Das Abschalten der automatischen Verlängerung bei weiter gültigem bezahltem Jahr ändert den Anspruch nicht.',
+    youtubeTerms: ['Mit der Nutzung der YouTube-Funktionen in RePasito stimmst du den ', 'YouTube-Nutzungsbedingungen', ' zu.'],
   },
   pl: {
     title: 'Masz zaproszenie do RePasito',
@@ -158,6 +167,7 @@ export const REFERRALS = {
       ['Jeden miesiąc', 'Od danej daty do tego samego dnia następnego miesiąca (28–31 dni).'],
     ],
     delivery: 'Nagrody przedłużają subskrypcję sklepu albo dają bezpłatny czas Pro, jeśli nie masz aktywnej subskrypcji. Apple pozwala na dwa przedłużenia na klienta rocznie, do 90 dni każde. Niewykorzystane miesiące pozostają w saldzie; w tym czasie subskrypcja może odnowić się normalnie. Wyłączenie automatycznego odnawiania przy zachowaniu opłaconego roku nie odbiera prawa do nagrody.',
+    youtubeTerms: ['Korzystając z funkcji YouTube w RePasito, akceptujesz ', 'Warunki korzystania z usługi YouTube', '.'],
   },
   ru: {
     title: 'Тебя пригласили в RePasito',
@@ -176,6 +186,7 @@ export const REFERRALS = {
       ['Один месяц', 'От даты до того же числа следующего месяца (от 28 до 31 дня).'],
     ],
     delivery: 'Бонусы продлевают подписку магазина или дают бесплатное время Pro, если активной подписки нет. Apple разрешает два продления на клиента в год, каждое до 90 дней. Неиспользованные месяцы остаются на балансе; в ожидании подписка может продлеваться как обычно. Отключение автопродления с сохранением оплаченного года не лишает права на бонус.',
+    youtubeTerms: ['Используя функции YouTube в RePasito, ты соглашаешься с ', 'Условиями использования YouTube', '.'],
   },
   ja: {
     title: 'RePasitoへの招待が届きました',
@@ -194,6 +205,7 @@ export const REFERRALS = {
       ['1か月の定義', 'ある日付から翌月の同じ日まで（28〜31日）。'],
     ],
     delivery: '特典はストアのサブスクリプションの延長、または有効なサブスクリプションがない場合は無料のPro期間として付与されます。Appleの延長は1人につき年2回、各回最大90日です。未適用の月は残高に残り、待機中は通常どおり更新される場合があります。支払い済みの1年を維持したまま自動更新を停止しても、特典の対象です。',
+    youtubeTerms: ['RePasitoでYouTubeの機能を利用することで、', 'YouTube利用規約', 'に同意したものとみなされます。'],
   },
   ko: {
     title: 'RePasito에 초대받았어요',
@@ -212,6 +224,7 @@ export const REFERRALS = {
       ['1개월의 의미', '어느 날짜부터 다음 달 같은 날까지(28~31일).'],
     ],
     delivery: '혜택은 스토어 구독을 연장하거나, 활성 구독이 없으면 무료 Pro 기간으로 제공돼요. Apple은 고객당 연 2회, 회당 최대 90일 연장을 허용해요. 아직 적용되지 않은 달은 잔액에 남고 기다리는 동안 구독은 정상 갱신될 수 있어요. 결제한 1년을 유지하면서 자동 갱신을 꺼도 혜택 자격은 유지돼요.',
+    youtubeTerms: ['RePasito에서 YouTube 기능을 사용하면 ', 'YouTube 서비스 약관', '에 동의하는 것으로 간주됩니다.'],
   },
   'zh-hans': {
     title: '你收到了 RePasito 邀请',
@@ -230,5 +243,6 @@ export const REFERRALS = {
       ['一个月', '从某个日期到下个月的同一天（28 至 31 天）。'],
     ],
     delivery: '奖励用于延长商店订阅；没有有效商店订阅时，则提供免费 Pro 时长。Apple 每位客户每年允许延期两次，每次最多 90 天。尚未应用的月份保留在余额中，等待期间订阅可能正常续订。关闭自动续订但保留已付费的一年，不影响奖励资格。',
+    youtubeTerms: ['使用 RePasito 中的 YouTube 功能，即表示你同意 ', 'YouTube 服务条款', '。'],
   },
 } as const satisfies Record<LocaleSlug, ReferralCopy>;
