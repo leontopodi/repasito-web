@@ -54,6 +54,8 @@ describe('invite content and associations', () => {
   it.each(LOCALES.map((locale) => locale.slug))('%s has complete invite and eight-rule terms copy', (locale) => {
     expect(Object.values(REFERRALS[locale]).every((value) => typeof value !== 'string' || value.trim().length > 0)).toBe(true);
     expect(REFERRALS[locale].rules).toHaveLength(8);
+    expect(REFERRALS[locale].youtubeTerms).toHaveLength(3);
+    expect(REFERRALS[locale].youtubeTerms[1]).toContain('YouTube');
     expect(REFERRALS[locale].rules.every((row) => row.every((value) => value.length > 0))).toBe(true);
   });
   it('associates only the production iOS app and invite paths', () => {

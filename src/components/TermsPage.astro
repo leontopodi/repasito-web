@@ -9,6 +9,7 @@ import type { LocaleSlug } from '../i18n';
 interface Props { locale: LocaleSlug }
 const { locale } = Astro.props;
 const d = REFERRALS[locale];
+const YOUTUBE_TERMS_URL = 'https://www.youtube.com/t/terms';
 ---
 
 <BaseLayout locale={locale} page="terms" alternates title={`${d.terms} – ${SITE.name}`} description={d.offer}>
@@ -22,6 +23,10 @@ const d = REFERRALS[locale];
       </table>
       <p class="muted">{d.delivery}</p>
     </section>
+    <section aria-labelledby="youtube">
+      <h2 id="youtube">YouTube</h2>
+      <p>{d.youtubeTerms[0]}<a href={YOUTUBE_TERMS_URL}>{d.youtubeTerms[1]}</a>{d.youtubeTerms[2]}</p>
+    </section>
   </main>
   <SiteFooter locale={locale} page="terms" />
 </BaseLayout>
@@ -31,6 +36,7 @@ const d = REFERRALS[locale];
   h1 { font-size: var(--step-3); margin-bottom: 2.25rem; overflow-wrap: anywhere; hyphens: auto; }
   h2 { font-size: var(--step-2); }
   section { display: grid; gap: 1.5rem; }
+  section + section { margin-block-start: 3.5rem; }
   table { width: 100%; border-collapse: collapse; text-align: start; }
   th, td { padding-block: 1rem; border-block-start: 1px solid var(--rule); vertical-align: top; }
   th { width: 30%; padding-inline-end: 1.5rem; font-weight: 650; }
