@@ -1,0 +1,131 @@
+import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import {
+  browserLocalPersistence,
+  connectAuthEmulator,
+  getAuth,
+  GoogleAuthProvider,
+  isSignInWithEmailLink,
+  onAuthStateChanged,
+  sendSignInLinkToEmail,
+  setPersistence,
+  signInWithEmailLink,
+  signInWithPopup,
+  signOut,
+  type Auth,
+  type User,
+} from 'firebase/auth';
+import { connectFunctionsEmulator, getFunctions, httpsCallable, type Functions } from 'firebase/functions';
+import type { CreatorsConfig, FirebaseWebConfig } from '../config';
+import { ApiError, type ApiErrorCode, type AuthPort, type Backend, type CreatorsApi, type LinkResult, type Session } from './types';
+
+/** Where the address a sign-in link was requested for waits until the link is opened on this device. */
+const EMAIL_KEY = 'repasito.creators.signInEmail';
+
+function remember(email: string | null): void {
+  try {
+    if (email) window.localStorage.setItem(EMAIL_KEY, email);
+    else window.localStorage.removeItem(EMAIL_KEY);
+  } catch {
+    // Private browsing: the page asks for the address again when the link is opened.
+  }
+}
+
+function remembered(): string | null {
+  try {
+    return window.localStorage.getItem(EMAIL_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function toSession(user: User | null): Session | null {
+  if (!user?.email || !user.emailVerified) return null;
+  const google = user.providerData.some((profile) => profile.providerId === GoogleAuthProvider.PROVIDER_ID);
+  return { email: user.email.toLowerCase(), provider: google ? 'google' : 'emailLink' };
+}
+
+const ERROR_CODES: Readonly<Record<string, ApiErrorCode>> = {
+  'functions/unauthenticated': 'unauthenticated',
+  'functions/permission-denied': 'permission-denied',
+  'functions/invalid-argument': 'invalid',
+  'functions/already-exists': 'invalid',
+  'functions/not-found': 'invalid',
+  'functions/failed-precondition': 'stale',
+  'functions/aborted': 'stale',
+};
+
+function toApiError(error: unknown): ApiError {
+  const code = typeof error === 'object' && error && 'code' in error ? String((error as { code: unknown }).code) : '';
+  const message = error instanceof Error ? error.message : 'request failed';
+  return new ApiError(ERROR_CODES[code] ?? 'unavailable', message);
+}
+
+function createAuth(auth: Auth): AuthPort {
+  return {
+    subscribe(listener) {
+      return onAuthStateChanged(auth, (user) => listener(toSession(user)));
+    },
+    async sendSignInLink(email, returnUrl, forSelf = true) {
+      await sendSignInLinkToEmail(auth, email, { url: returnUrl, handleCodeInApp: true });
+      if (forSelf) remember(email);
+    },
+    async completeSignInLink(url, email): Promise<LinkResult> {
+      if (!isSignInWithEmailLink(auth, url)) return 'not_a_link';
+      const address = email ?? remembered();
+      if (!address) return 'needs_email';
+      try {
+        await signInWithEmailLink(auth, address, url);
+        remember(null);
+        return 'signed_in';
+      } catch (error) {
+        const code = typeof error === 'object' && error && 'code' in error ? String((error as { code: unknown }).code) : '';
+        // A wrong address can be corrected; an expired or used link cannot.
+        return code === 'auth/invalid-email' ? 'needs_email' : 'invalid';
+      }
+    },
+    async signInWithGoogle() {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      await signInWithPopup(auth, provider);
+    },
+    signOut: () => signOut(auth),
+  };
+}
+
+function createApi(functions: Functions): CreatorsApi {
+  const call = <Input, Output>(name: string) => {
+    const callable = httpsCallable<Input, Output>(functions, name);
+    return async (input: Input): Promise<Output> => {
+      try {
+        return (await callable(input)).data;
+      } catch (error) {
+        throw toApiError(error);
+      }
+    };
+  };
+  return {
+    dashboard: (period) => call<{ period: string }, Awaited<ReturnType<CreatorsApi['dashboard']>>>('creatorDashboard')({ period }),
+    adminList: () => call<Record<string, never>, Awaited<ReturnType<CreatorsApi['adminList']>>>('creatorAdminList')({}),
+    adminCheckCode: (code) => call<{ code: string }, Awaited<ReturnType<CreatorsApi['adminCheckCode']>>>('creatorAdminCheckCode')({ code }),
+    adminCreate: (input) => call<typeof input, Awaited<ReturnType<CreatorsApi['adminCreate']>>>('creatorAdminCreate')(input),
+    adminGet: (id) => call<{ id: string }, Awaited<ReturnType<CreatorsApi['adminGet']>>>('creatorAdminGet')({ id }),
+    adminUpdate: (id, patch) => call<{ id: string } & typeof patch, Awaited<ReturnType<CreatorsApi['adminUpdate']>>>('creatorAdminUpdate')({ id, ...patch }),
+    adminRecordPayout: (id, amountCents, paidAt, note) =>
+      call<{ id: string; amountCents: number; paidAt: number; note: string }, Awaited<ReturnType<CreatorsApi['adminRecordPayout']>>>('creatorAdminRecordPayout')({ id, amountCents, paidAt, note }),
+  };
+}
+
+export async function createFirebaseBackend(config: CreatorsConfig, firebase: FirebaseWebConfig): Promise<Backend> {
+  const app: FirebaseApp = initializeApp(firebase);
+  const auth = getAuth(app);
+  const functions = getFunctions(app, config.region);
+  if (config.emulators) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+  } else if (config.recaptchaSiteKey) {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(config.recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
+  }
+  await setPersistence(auth, browserLocalPersistence);
+  return { auth: createAuth(auth), api: createApi(functions) };
+}

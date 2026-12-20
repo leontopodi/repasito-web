@@ -11,16 +11,18 @@ interface Props {
   locale: LocaleSlug;
   /** Where on the page the badges sit; becomes the campaign token `web_<placement>`. */
   placement: string;
+  /** Fixed store links, for pages whose attribution is set at build time (creator invite pages). */
+  links?: { apple: string; play: string };
 }
 
-const { locale, placement } = Astro.props;
+const { locale, placement, links } = Astro.props;
 const def = getLocale(locale);
 const dict = t(locale);
 
 // Build-time defaults; the store-links script re-targets these for visitors who arrived via a tracked link.
 const campaign = placement === 'invite' ? INVITE_CAMPAIGN : resolveCampaign(placement);
-const appleHref = appStoreUrl(STORE, campaign);
-const playHref = playStoreUrl(STORE, campaign, def.playHl);
+const appleHref = links?.apple ?? appStoreUrl(STORE, campaign);
+const playHref = links?.play ?? playStoreUrl(STORE, campaign, def.playHl);
 
 /** Official localized badges are fetched into public/badges by `npm run badges` (see README). */
 function badge(file: string, fallback: string): string | undefined {

@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The backend asks for a rebuild when a creator is added, paused or ended.
+  repository_dispatch:
+    types: [creators-changed]
+  # Daily rebuild, so a missed request never leaves a creator's invite page stale for long.
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
@@ -17,6 +23,8 @@ concurrency:
 
 jobs:
   build:
+    # The scheduled rebuild only matters once creator invite pages are built from the directory.
+    if: github.event_name != 'schedule' || vars.CREATOR_LINKS_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +54,15 @@ jobs:
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           PUBLIC_PLAY_ENABLED: ${{ vars.PLAY_ENABLED || 'true' }}
+          # Creator and admin pages: built only when CREATORS_ENABLED is 'true' (see README).
+          PUBLIC_CREATORS_ENABLED: ${{ vars.CREATORS_ENABLED }}
+          PUBLIC_CREATOR_LINKS_ENABLED: ${{ vars.CREATOR_LINKS_ENABLED }}
+          PUBLIC_CREATOR_DIRECTORY_URL: ${{ vars.CREATOR_DIRECTORY_URL }}
+          PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          PUBLIC_FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+          PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY: ${{ vars.RECAPTCHA_ENTERPRISE_SITE_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

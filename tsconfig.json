@@ -9,6 +9,8 @@
   ],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
     "noEmit": true
   }
 }

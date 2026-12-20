@@ -1,0 +1,42 @@
+---
+import ConsoleLayout from '../layouts/ConsoleLayout.astro';
+import CreatorApp from '../creators/ui/CreatorApp';
+import AdminApp from '../creators/ui/AdminApp';
+import { CREATORS } from '../creators/config';
+import { CREATOR_COPY } from '../creators/i18n';
+import { DEFAULT_LOCALE, getLocale, localePath, type LocaleSlug } from '../i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  app: 'creators' | 'admin';
+  locale: LocaleSlug;
+}
+
+const { app, locale } = Astro.props;
+const def = getLocale(locale);
+const copy = CREATOR_COPY[locale];
+const shell = {
+  config: CREATORS,
+  htmlLang: def.htmlLang,
+  iconUrl: withBase('/img/app-icon.webp'),
+  basePath: import.meta.env.BASE_URL.replace(/\/+$/, ''),
+};
+---
+
+{
+  app === 'creators' ? (
+    <ConsoleLayout locale={locale} title={copy.pageTitle}>
+      <CreatorApp client:only="preact" {...shell} copy={copy} pagePath={localePath(locale, 'creators')} />
+    </ConsoleLayout>
+  ) : (
+    <ConsoleLayout locale={DEFAULT_LOCALE} title="Creators admin · RePasito">
+      <AdminApp
+        client:only="preact"
+        {...shell}
+        creatorCopy={CREATOR_COPY[DEFAULT_LOCALE]}
+        pagePath={localePath(DEFAULT_LOCALE, 'admin')}
+        creatorsPath={localePath(DEFAULT_LOCALE, 'creators')}
+      />
+    </ConsoleLayout>
+  )
+}

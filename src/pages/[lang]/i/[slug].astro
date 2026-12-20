@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CreatorInvitePage from '../../../components/CreatorInvitePage.astro';
+import { CREATORS } from '../../../creators/config';
+import { loadCreatorDirectory } from '../../../creators/directory';
+import { DEFAULT_LOCALE, LOCALES, type LocaleSlug } from '../../../i18n';
+
+/** One page per active creator and language. No pages unless creator invite pages are switched on. */
+export const getStaticPaths = (async () => {
+  const creators = await loadCreatorDirectory(CREATORS);
+  return LOCALES.filter((l) => l.slug !== DEFAULT_LOCALE).flatMap((l) =>
+    creators.map((creator) => ({ params: { lang: l.slug, slug: creator.slug }, props: { code: creator.code } })));
+}) satisfies GetStaticPaths;
+
+const { lang, slug } = Astro.params;
+const { code } = Astro.props;
+---
+
+<CreatorInvitePage locale={lang as LocaleSlug} slug={slug} code={code} />

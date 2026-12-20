@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import StoreBadges from './StoreBadges.astro';
+import Phrased from './Phrased.astro';
+import { STORE } from '../config/site';
+import { CREATOR_OFFER } from '../creators/config';
+import { CREATOR_COPY } from '../creators/i18n';
+import { creatorStoreLinks } from '../creators/inviteLinks';
+import { fill } from '../creators/logic/format';
+import { REFERRALS } from '../i18n/referrals';
+import { getLocale, type LocaleSlug } from '../i18n';
+
+interface Props {
+  locale: LocaleSlug;
+  slug: string;
+  code: string;
+}
+
+const { locale, slug, code } = Astro.props;
+const copy = CREATOR_COPY[locale];
+const shared = REFERRALS[locale];
+const offer = fill(copy.inviteOffer, { days: CREATOR_OFFER.trialDays, percent: CREATOR_OFFER.percent });
+const links = creatorStoreLinks(STORE, slug, code, getLocale(locale).playHl);
+const page = `i/${slug}`;
+---
+
+<BaseLayout locale={locale} page={page} title={copy.inviteTitle} description={offer} noindex analytics={false}>
+  <SiteHeader locale={locale} page={page} />
+  <main id="main" class="invite wrap" data-creator-invite data-copied={shared.copied} data-copy-failed={shared.copyFailed}>
+    <h1><Phrased text={copy.inviteTitle} locale={locale} /></h1>
+    <p class="lede">{offer}</p>
+    <div class="invite__code">
+      <code data-invite-code>{code}</code>
+      <button type="button" data-copy-invite>{shared.copy}</button>
+      <p class="invite__status muted" role="status" aria-live="polite" data-copy-status></p>
+    </div>
+    <StoreBadges locale={locale} placement="creator" links={links} />
+    <p class="muted invite__instructions">{copy.inviteAfterInstall}</p>
+  </main>
+  <SiteFooter locale={locale} page={page} />
+</BaseLayout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('[data-creator-invite]');
+  const code = page?.querySelector<HTMLElement>('[data-invite-code]');
+  const status = page?.querySelector<HTMLElement>('[data-copy-status]');
+  page?.querySelector<HTMLButtonElement>('[data-copy-invite]')?.addEventListener('click', async () => {
+    if (!page || !code) return;
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      if (status) status.textContent = page.dataset.copied ?? '';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      if (status) status.textContent = page.dataset.copyFailed ?? '';
+    }
+  });
+</script>
+
+<style>
+  .invite {
+    max-width: 46rem;
+    padding-block: 3rem 6rem;
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    min-height: 55vh;
+  }
+  h1 { font-size: var(--step-4); }
+  .invite__code {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-l);
+    background: var(--stage);
+    padding: 1rem 1.25rem;
+    max-width: 100%;
+  }
+  code { font-size: var(--step-2); letter-spacing: 0.08em; user-select: all; overflow-wrap: anywhere; }
+  button {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--chalk);
+    border-radius: var(--radius-s);
+    background: var(--chalk);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  button:hover { background: var(--haze); }
+  .invite__status { flex-basis: 100%; font-size: var(--step--1); }
+  .invite__status:empty { display: none; }
+  .invite__instructions { max-width: 48ch; }
+</style>
