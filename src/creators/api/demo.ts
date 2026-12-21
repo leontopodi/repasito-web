@@ -48,7 +48,7 @@ function monthKey(now: number, back: number): string {
 }
 
 function seed(now: number): DemoCreator[] {
-  const base = { sharePercent: 50, shareMonths: 12 as const, needsAttention: 0 };
+  const base = { sharePercent: 50, needsAttention: 0 };
   const paid = (id: string, amountCents: number, back: number): Payout => ({ id, amountCents, paidAt: now - back * 30 * 86_400_000, note: 'Bank transfer' });
   return [
     {
@@ -109,7 +109,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
     return creator.weeklyCounts.map((count, index, all) => ({ weekStart: current - (all.length - 1 - index) * WEEK, count }));
   };
   const dashboardOf = (creator: DemoCreator, period: Period): Dashboard => ({
-    creator: { id: creator.id, code: creator.code, slug: creator.slug, name: creator.name, state: creator.state, sharePercent: creator.sharePercent, shareMonths: creator.shareMonths },
+    creator: { id: creator.id, code: creator.code, slug: creator.slug, name: creator.name, state: creator.state, sharePercent: creator.sharePercent },
     earnings: { readyCents: creator.owedCents, pendingCents: creator.pendingCents, paidCents: creator.paidCents },
     followers: period === 'all'
       ? { added: creator.added, trials: creator.trials, subscribed: creator.subscribed, refunded: creator.refunded }
@@ -139,7 +139,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       listener(session);
       return () => { listeners.delete(listener); };
     },
-    sendSignInLink: (email, _returnUrl, forSelf = true) => wait(() => { if (forSelf) pendingEmail = email.trim().toLowerCase(); }),
+    sendSignInLink: (email) => wait(() => { pendingEmail = email.trim().toLowerCase(); }),
     completeSignInLink: async () => 'not_a_link',
     signInWithGoogle: () => wait(() => publish(DEMO_ADMIN)),
     signOut: () => wait(() => publish(null)),
@@ -178,7 +178,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       if (creators.some((creator) => creator.email === input.email.toLowerCase())) throw new ApiError('invalid', 'email');
       const creator: DemoCreator = {
         id: creatorSlug(code), slug: creatorSlug(code), code, name: input.name, email: input.email.toLowerCase(), instagram: input.instagram,
-        state: 'active', sharePercent: input.sharePercent, shareMonths: input.shareMonths, needsAttention: 0,
+        state: 'active', sharePercent: input.sharePercent, needsAttention: 0,
         added: 0, trials: 0, subscribed: 0, refunded: 0, earnedCents: 0, pendingCents: 0, owedCents: 0, paidCents: 0,
         monthAdded: 0, monthTrials: 0, monthSubscribed: 0, weeklyCounts: [0, 0, 0, 0, 0, 0, 0, 0], statements: [], payouts: [],
       };

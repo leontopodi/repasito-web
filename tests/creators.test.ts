@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { readCreatorsConfig, CREATOR_OFFER } from '../src/creators/config';
+import { readCreatorsConfig, CREATOR_OFFER, liveOffer } from '../src/creators/config';
 import { createDemoBackend } from '../src/creators/api/demo';
 import { ApiError, type Dashboard, type Session } from '../src/creators/api/types';
 import { loadCreatorDirectory, parseDirectory } from '../src/creators/directory';
 import { CREATOR_COPY } from '../src/creators/i18n';
 import { creatorStoreLinks } from '../src/creators/inviteLinks';
-import { adminReducer, creatorLinks, creatorMessage, initialAdminState, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
+import { signInEmailOf, withSignInEmail } from '../src/creators/logic/signInLink';
+import { adminReducer, creatorInvitation, creatorLinks, initialAdminState, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../src/creators/logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, shownDashboard, type CreatorEvent, type CreatorView } from '../src/creators/logic/creatorMachine';
 import { chartBars, fill, formatMoney, formatMonth, funnelRows, parseCents, visibleStatements } from '../src/creators/logic/format';
@@ -15,7 +16,7 @@ const FIREBASE = { PUBLIC_FIREBASE_API_KEY: 'k', PUBLIC_FIREBASE_AUTH_DOMAIN: 'd
 const store = { appStoreId: '6787456464', appleProviderToken: '128847862', playPackage: 'com.leontopodi.danceup.android' };
 const BOB: Session = { email: 'bob@example.com', provider: 'emailLink' };
 const dashboard = (overrides: Partial<Dashboard> = {}): Dashboard => ({
-  creator: { id: 'salsabob', code: 'SALSABOB', slug: 'salsabob', name: 'Bob', state: 'active', sharePercent: 50, shareMonths: 12 },
+  creator: { id: 'salsabob', code: 'SALSABOB', slug: 'salsabob', name: 'Bob', state: 'active', sharePercent: 50 },
   earnings: { readyCents: 0, pendingCents: 0, paidCents: 0 },
   followers: { added: 0, trials: 0, subscribed: 0, refunded: 0 },
   weekly: [], statements: [], updatedAt: 0, ...overrides,
@@ -186,13 +187,41 @@ describe('admin page state', () => {
   it('builds the links and the message for a creator', () => {
     const links = creatorLinks('https://repasito.app/', 'salsabob');
     expect(links).toEqual({ invite: 'repasito.app/i/salsabob', page: 'repasito.app/creators' });
-    const message = creatorMessage({ name: 'Bob', code: 'SALSABOB', slug: 'salsabob', email: 'bob@example.com' }, links, CREATOR_OFFER);
-    expect(message.split('\n')).toEqual([
-      'Hi Bob! Your RePasito code is SALSABOB.',
-      'Your followers get 7 days free, then 20% off their first year.',
-      'Link for your bio: repasito.app/i/salsabob',
-      'Your numbers: repasito.app/creators. Sign in with bob@example.com.',
+    const bob = { name: 'Bob', code: 'SALSABOB', email: 'bob+salsa@example.com', sharePercent: 50 };
+    const invitation = creatorInvitation(bob, links, null);
+    expect(invitation.subject).toBe("You're invited to RePasito Creators: your code is SALSABOB");
+    expect(invitation.body.split('\n\n')).toEqual([
+      'Hi Bob,',
+      "You're invited to the RePasito creator program. Your code is SALSABOB.",
+      'Share it with your followers. They add it in the RePasito app before they subscribe.',
+      'You earn 50% of what RePasito receives from each of them after tax and store fees, for their first 12 months.',
+      'Your numbers: repasito.app/creators. Sign in there with bob+salsa@example.com and we email you a sign-in link. There is no password.',
     ]);
+    // An invitation is information only: it never carries a sign-in link, and names the deal and the bio link only once they are live.
+    expect(invitation.body).not.toMatch(/https?:|oobCode|\/i\//);
+    const mail = new URL(invitation.mailto);
+    expect(mail.protocol).toBe('mailto:');
+    expect(decodeURIComponent(mail.pathname)).toBe('bob+salsa@example.com');
+    expect(mail.searchParams.get('subject')).toBe(invitation.subject);
+    expect(mail.searchParams.get('body')).toBe(invitation.body);
+    const live = creatorInvitation(bob, links, CREATOR_OFFER);
+    expect(live.body).toContain('They get 7 days free, then 20% off their first year. Link for your bio: repasito.app/i/salsabob');
+  });
+  it('shows the follower deal and the bio link only once they are live', () => {
+    expect(liveOffer({ linksEnabled: false, offer: CREATOR_OFFER })).toBeNull();
+    expect(liveOffer({ linksEnabled: true, offer: CREATOR_OFFER })).toBe(CREATOR_OFFER);
+  });
+  it('carries the address of a sign-in link in the fragment of the page it returns to', () => {
+    const returnUrl = withSignInEmail('https://repasito.app/creators/', ' Bob+Salsa@Example.com ');
+    expect(new URL(returnUrl).search).toBe('');
+    expect(returnUrl).not.toContain('example.com');
+    // What Firebase's handler makes of it: its own parameters in the query, the fragment untouched.
+    const opened = returnUrl.replace('/#', '/?apiKey=k&oobCode=c&mode=signIn&lang=en#');
+    expect(signInEmailOf(opened)).toBe('bob+salsa@example.com');
+    expect(signInEmailOf(withSignInEmail('https://repasito.app/es/creators/', 'josé@example.com'))).toBe('josé@example.com');
+    for (const link of ['https://repasito.app/creators/?oobCode=c', 'https://repasito.app/creators/#e=', 'https://repasito.app/creators/#e=%%%', 'https://repasito.app/creators/#e=bm90LWFuLWVtYWls', 'not a url']) {
+      expect(signInEmailOf(link)).toBeNull();
+    }
   });
 });
 
@@ -220,13 +249,6 @@ describe('demo backend', () => {
     await backend.auth.openDemoLink?.();
     expect((await backend.api.dashboard('month')).creator).toBeNull();
   });
-  it('does not treat an invitation sent by the admin as the admin’s own link', async () => {
-    const backend = createDemoBackend(now, 0);
-    await backend.auth.signInWithGoogle();
-    await backend.auth.sendSignInLink('mia@example.com', 'x', false);
-    await backend.auth.openDemoLink?.();
-    await expect(backend.api.adminList()).resolves.toBeTruthy();
-  });
   it('adds a creator, refuses duplicates and keeps totals consistent', async () => {
     const backend = createDemoBackend(now, 0);
     await backend.auth.signInWithGoogle();
@@ -235,9 +257,9 @@ describe('demo backend', () => {
     expect(await backend.api.adminCheckCode('salsa bob')).toEqual({ code: 'SALSABOB', available: false, reason: 'taken' });
     expect(await backend.api.adminCheckCode('rp-7k2m9')).toMatchObject({ available: false, reason: 'invite_form' });
     expect(await backend.api.adminCheckCode('tangomia')).toEqual({ code: 'TANGOMIA', available: true });
-    const input = { code: 'tangomia', name: 'Mia', email: 'Mia@Example.com', instagram: 'tangomia', sharePercent: 40, shareMonths: 24 as const };
+    const input = { code: 'tangomia', name: 'Mia', email: 'Mia@Example.com', instagram: 'tangomia', sharePercent: 40 };
     const created = await backend.api.adminCreate(input);
-    expect(created).toMatchObject({ id: 'tangomia', code: 'TANGOMIA', email: 'mia@example.com', state: 'active', sharePercent: 40, shareMonths: 24, owedCents: 0 });
+    expect(created).toMatchObject({ id: 'tangomia', code: 'TANGOMIA', email: 'mia@example.com', state: 'active', sharePercent: 40, owedCents: 0 });
     await expect(backend.api.adminCreate(input)).rejects.toBeInstanceOf(ApiError);
     expect((await backend.api.adminList()).creators).toHaveLength(5);
   });

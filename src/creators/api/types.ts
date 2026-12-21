@@ -5,8 +5,6 @@
 
 export type Period = 'month' | 'all';
 export type CreatorState = 'active' | 'paused' | 'ended';
-/** Months a subscriber earns the creator a share; `null` means every payment. */
-export type ShareMonths = 12 | 24 | null;
 
 export interface CreatorOffer {
   readonly trialDays: number;
@@ -20,7 +18,6 @@ export interface CreatorSummary {
   readonly name: string;
   readonly state: CreatorState;
   readonly sharePercent: number;
-  readonly shareMonths: ShareMonths;
 }
 
 export interface Earnings {
@@ -96,7 +93,6 @@ export interface CreatorInput {
   readonly email: string;
   readonly instagram: string;
   readonly sharePercent: number;
-  readonly shareMonths: ShareMonths;
 }
 
 export type CreatorPatch = Partial<Omit<CreatorInput, 'code'>> & { readonly state?: CreatorState };
@@ -144,9 +140,9 @@ export type LinkResult = 'signed_in' | 'needs_email' | 'not_a_link' | 'invalid';
 export interface AuthPort {
   /** Calls the listener with the current session at once and on every change. Returns an unsubscribe function. */
   subscribe(listener: (session: Session | null) => void): () => void;
-  /** `forSelf` is false when an admin sends a creator their link: this device must not expect to open it. */
-  sendSignInLink(email: string, returnUrl: string, forSelf?: boolean): Promise<void>;
-  /** Completes an email-link sign-in if `url` is one. `email` is needed on a device that did not request the link. */
+  /** Emails a sign-in link that returns to `returnUrl`. */
+  sendSignInLink(email: string, returnUrl: string): Promise<void>;
+  /** Completes an email-link sign-in if `url` is one. `email` is needed only for a link that does not carry its address. */
   completeSignInLink(url: string, email?: string): Promise<LinkResult>;
   signInWithGoogle(): Promise<void>;
   signOut(): Promise<void>;

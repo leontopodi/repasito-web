@@ -2,6 +2,7 @@ import type { JSX } from 'preact';
 import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import type { CreatorCopy } from '../i18n';
 import type { Backend } from '../api/types';
+import { liveOffer } from '../config';
 import { isEmail } from '../logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, shownDashboard, type CreatorView } from '../logic/creatorMachine';
 import { fill } from '../logic/format';
@@ -158,7 +159,7 @@ function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath }
       </div>
       {state.failed && <RetryNotice copy={copy} onRetry={() => setReload((count) => count + 1)} />}
       <DashboardView dashboard={dashboard} period={state.period} onPeriod={(next) => dispatch({ type: 'periodChosen', period: next })}
-        copy={copy} htmlLang={htmlLang} offer={config.offer} siteHost={siteHost} />
+        copy={copy} htmlLang={htmlLang} offer={liveOffer(config)} siteHost={siteHost} />
       {footer}
     </>
   );

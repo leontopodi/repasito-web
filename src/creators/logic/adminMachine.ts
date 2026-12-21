@@ -104,11 +104,29 @@ export function creatorLinks(origin: string, slug: string): CreatorLinks {
   return { invite: `${host}/i/${slug}`, page: `${host}/creators` };
 }
 
-export function creatorMessage(creator: Pick<AdminCreator, 'name' | 'code' | 'slug' | 'email'>, links: CreatorLinks, offer: { trialDays: number; percent: number }): string {
-  return [
-    `Hi ${creator.name}! Your RePasito code is ${creator.code}.`,
-    `Your followers get ${offer.trialDays} days free, then ${offer.percent}% off their first year.`,
-    `Link for your bio: ${links.invite}`,
-    `Your numbers: ${links.page}. Sign in with ${creator.email}.`,
-  ].join('\n');
+export interface Invitation {
+  readonly subject: string;
+  readonly body: string;
+  /** Opens the admin's own mail app with the invitation ready to send. */
+  readonly mailto: string;
+}
+
+/**
+ * The invitation the admin sends a creator. It carries no sign-in link: the creator asks for one
+ * on the creator page, with the address named here. `offer` is the follower deal once it is live.
+ */
+export function creatorInvitation(creator: Pick<AdminCreator, 'name' | 'code' | 'email' | 'sharePercent'>, links: CreatorLinks, offer: { readonly trialDays: number; readonly percent: number } | null): Invitation {
+  const subject = `You're invited to RePasito Creators: your code is ${creator.code}`;
+  const body = [
+    `Hi ${creator.name},`,
+    `You're invited to the RePasito creator program. Your code is ${creator.code}.`,
+    [
+      'Share it with your followers. They add it in the RePasito app before they subscribe.',
+      ...(offer ? [`They get ${offer.trialDays} days free, then ${offer.percent}% off their first year. Link for your bio: ${links.invite}`] : []),
+    ].join(' '),
+    `You earn ${creator.sharePercent}% of what RePasito receives from each of them after tax and store fees, for their first 12 months.`,
+    `Your numbers: ${links.page}. Sign in there with ${creator.email} and we email you a sign-in link. There is no password.`,
+  ].join('\n\n');
+  const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { subject, body, mailto: `mailto:${encodeURIComponent(creator.email)}?${query}` };
 }

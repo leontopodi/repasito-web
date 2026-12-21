@@ -1,6 +1,6 @@
 import type { JSX } from 'preact';
 import type { CreatorCopy } from '../i18n';
-import type { CreatorOffer, Dashboard, Period, ShareMonths } from '../api/types';
+import type { CreatorOffer, Dashboard, Period } from '../api/types';
 import { chartBars, fill, formatCount, formatDay, formatMoney, formatMonth, funnelRows, visibleStatements } from '../logic/format';
 import { CopyButton } from './shared';
 
@@ -10,14 +10,14 @@ interface Props {
   readonly onPeriod: (period: Period) => void;
   readonly copy: CreatorCopy;
   readonly htmlLang: string;
-  readonly offer: CreatorOffer;
+  /** The follower deal and bio link once they are live; `null` shows the code alone. */
+  readonly offer: CreatorOffer | null;
   /** Host and base path without scheme, as a creator would type it. */
   readonly siteHost: string;
 }
 
-export function shareSentence(copy: CreatorCopy, percent: number, months: ShareMonths): string {
-  const template = months === 12 ? copy.share12 : months === 24 ? copy.share24 : copy.shareAlways;
-  return fill(template, { percent });
+export function shareSentence(copy: CreatorCopy, percent: number): string {
+  return fill(copy.share12, { percent });
 }
 
 const STATEMENT_CHIP = { paid: 'cx-chip', due: 'cx-chip cx-chip--amber', open: 'cx-chip cx-chip--muted' } as const;
@@ -45,15 +45,21 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
           <span class="cx-label">{copy.yourCode}</span>
           <span class="cx-code">{creator.code}</span>
         </div>
-        <p>{fill(copy.offer, { days: offer.trialDays, percent: offer.percent })}</p>
-        <div class="cx-linkbox">
-          <span>{copy.bioLink}</span>
-          <span>{link}</span>
-        </div>
-        <div class="cx-grid2">
-          <CopyButton class="cx-btn cx-btn--primary" text={`https://${link}`} label={copy.copyLink} copiedLabel={copy.copied} />
-          <CopyButton class="cx-btn cx-btn--ghost" text={creator.code} label={copy.copyCode} copiedLabel={copy.copied} />
-        </div>
+        {offer ? (
+          <>
+            <p>{fill(copy.offer, { days: offer.trialDays, percent: offer.percent })}</p>
+            <div class="cx-linkbox">
+              <span>{copy.bioLink}</span>
+              <span>{link}</span>
+            </div>
+            <div class="cx-grid2">
+              <CopyButton class="cx-btn cx-btn--primary" text={`https://${link}`} label={copy.copyLink} copiedLabel={copy.copied} />
+              <CopyButton class="cx-btn cx-btn--ghost" text={creator.code} label={copy.copyCode} copiedLabel={copy.copied} />
+            </div>
+          </>
+        ) : (
+          <CopyButton class="cx-btn cx-btn--primary cx-btn--block" text={creator.code} label={copy.copyCode} copiedLabel={copy.copied} />
+        )}
       </section>
 
       <section class="cx-card">
@@ -134,7 +140,7 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
         </section>
       )}
 
-      <p class="cx-tiny cx-muted cx-pad">{shareSentence(copy, creator.sharePercent, creator.shareMonths)}</p>
+      <p class="cx-tiny cx-muted cx-pad">{shareSentence(copy, creator.sharePercent)}</p>
     </>
   );
 }
