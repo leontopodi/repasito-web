@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import { CustomProvider, initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import {
   browserLocalPersistence,
   connectAuthEmulator,
@@ -116,6 +116,13 @@ function createApi(functions: Functions): CreatorsApi {
   };
 }
 
+/** An unsigned token naming this web app. Only the emulators accept it. */
+export function emulatorAppCheckToken(appId: string, now: number): string {
+  const part = (value: object) => btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const seconds = Math.floor(now / 1000);
+  return `${part({ alg: 'none', typ: 'JWT' })}.${part({ sub: appId, iat: seconds, exp: seconds + 3600 })}.emulator`;
+}
+
 export async function createFirebaseBackend(config: CreatorsConfig, firebase: FirebaseWebConfig): Promise<Backend> {
   const app: FirebaseApp = initializeApp(firebase);
   const auth = getAuth(app);
@@ -123,6 +130,10 @@ export async function createFirebaseBackend(config: CreatorsConfig, firebase: Fi
   if (config.emulators) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+    // The Functions emulator requires an App Check token and reads it without verifying it.
+    initializeAppCheck(app, {
+      provider: new CustomProvider({ getToken: async () => ({ token: emulatorAppCheckToken(firebase.appId, Date.now()), expireTimeMillis: Date.now() + 3_600_000 }) }),
+    });
   } else if (config.recaptchaSiteKey) {
     initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(config.recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
   }
