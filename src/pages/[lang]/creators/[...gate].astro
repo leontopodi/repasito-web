@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CreatorsConsole from '../../../components/CreatorsConsole.astro';
+import { CREATORS } from '../../../creators/config';
+import { DEFAULT_LOCALE, LOCALES, type LocaleSlug } from '../../../i18n';
+
+/** The route exists only in builds that enable the creator pages. */
+export const getStaticPaths = (() =>
+  CREATORS.enabled
+    ? LOCALES.filter((l) => l.slug !== DEFAULT_LOCALE).map((l) => ({ params: { lang: l.slug, gate: undefined } }))
+    : []) satisfies GetStaticPaths;
+
+const locale = Astro.params.lang as LocaleSlug;
+---
+
+<CreatorsConsole app="creators" locale={locale} />

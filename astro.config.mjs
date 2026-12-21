@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { execSync } from 'node:child_process';
+import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 
 /**
@@ -45,9 +46,12 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   integrations: [
+    // Only the creator and admin pages are Preact apps; no other page ships it.
+    preact({ include: ['**/creators/ui/**'] }),
     sitemap({
       i18n: { defaultLocale: 'en', locales: sitemapLocales },
-      filter: (page) => !/\/(get|i|404)\/?$/.test(new URL(page).pathname),
+      // Signed-in pages and invite pages (the shared one and one per creator) stay out of the sitemap.
+      filter: (page) => !/\/(get|i|404|admin|creators)\/?$|\/i\/[^/]+\/?$/.test(new URL(page).pathname),
       lastmod: lastCommitDate(),
     }),
   ],

@@ -117,3 +117,30 @@ without a JSON content type. Confirm the production host's behavior and, if need
 a JSON response-header rule at the serving layer. Domain association and store install
 handoff need validation with the signed apps after an authorized deployment. A local
 website build does not establish that those production associations are active.
+
+## Creator pages
+
+Two signed-in pages for the creator program, plus one invite page per creator. All three are off unless the build is configured for them, so the default build contains none of their routes.
+
+| Page | Who | What |
+| --- | --- | --- |
+| `/creators/` (all languages) | Creators | Sign in with an emailed link, then see their code, link, followers and earnings |
+| `/admin/` | RePasito | Sign in with Google, then add and manage creators and record payouts |
+| `/i/<name>/` (all languages) | Followers | The creator's code, the offer and the store badges with campaign token `cr_<name>` |
+
+The pages are Preact apps under `src/creators/` and talk to the callables of the app repository's backend (`firebase/CREATORS.md` there). No other page loads their scripts. They are never indexed and load no analytics.
+
+| Variable | Effect |
+| --- | --- |
+| `PUBLIC_CREATORS_ENABLED=true` | Builds `/creators/` and `/admin/`. Needs the four `PUBLIC_FIREBASE_*` values |
+| `PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` | App Check for these pages |
+| `PUBLIC_CREATOR_LINKS_ENABLED=true` | Builds `/i/<name>/` from `PUBLIC_CREATOR_DIRECTORY_URL`. The build fails if the directory cannot be read |
+| `PUBLIC_FIREBASE_EMULATORS=true` | Local work against the Firebase emulators |
+| `PUBLIC_CREATORS_DEMO=true` | Sample data and a stand-in sign-in, no backend. The build refuses this together with a Firebase configuration |
+
+The deploy workflow reads the same values from repository variables without the `PUBLIC_` prefix. It also rebuilds when the backend reports a changed creator (`repository_dispatch`, type `creators-changed`) and, once invite pages are on, once a day.
+
+```sh
+npm run dev:demo   # both pages with sample data: /creators/ (any email; bob@example.com is a creator) and /admin/
+```
+
