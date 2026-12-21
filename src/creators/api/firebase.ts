@@ -17,9 +17,10 @@ import {
 } from 'firebase/auth';
 import { connectFunctionsEmulator, getFunctions, httpsCallable, type Functions } from 'firebase/functions';
 import type { CreatorsConfig, FirebaseWebConfig } from '../config';
+import { signInEmailOf, withSignInEmail } from '../logic/signInLink';
 import { ApiError, type ApiErrorCode, type AuthPort, type Backend, type CreatorsApi, type LinkResult, type Session } from './types';
 
-/** Where the address a sign-in link was requested for waits until the link is opened on this device. */
+/** Fallback for a sign-in link that does not carry its address: the address it was requested for on this device. */
 const EMAIL_KEY = 'repasito.creators.signInEmail';
 
 function remember(email: string | null): void {
@@ -66,13 +67,13 @@ function createAuth(auth: Auth): AuthPort {
     subscribe(listener) {
       return onAuthStateChanged(auth, (user) => listener(toSession(user)));
     },
-    async sendSignInLink(email, returnUrl, forSelf = true) {
-      await sendSignInLinkToEmail(auth, email, { url: returnUrl, handleCodeInApp: true });
-      if (forSelf) remember(email);
+    async sendSignInLink(email, returnUrl) {
+      await sendSignInLinkToEmail(auth, email, { url: withSignInEmail(returnUrl, email), handleCodeInApp: true });
+      remember(email);
     },
     async completeSignInLink(url, email): Promise<LinkResult> {
       if (!isSignInWithEmailLink(auth, url)) return 'not_a_link';
-      const address = email ?? remembered();
+      const address = email ?? signInEmailOf(url) ?? remembered();
       if (!address) return 'needs_email';
       try {
         await signInWithEmailLink(auth, address, url);

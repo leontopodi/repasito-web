@@ -33,6 +33,11 @@ const flag = (value: unknown): boolean => value === 'true' || value === '1' || v
 /** The creator offer shown on these pages. The apps and stores define what is actually charged. */
 export const CREATOR_OFFER: CreatorOffer = { trialDays: 7, percent: 20 };
 
+/** The follower deal and the bio link once the apps deliver them; `null` until then, and the pages show the code alone. */
+export function liveOffer(config: Pick<CreatorsConfig, 'linksEnabled' | 'offer'>): CreatorOffer | null {
+  return config.linksEnabled ? config.offer : null;
+}
+
 export function readCreatorsConfig(env: Env): CreatorsConfig {
   const demo = flag(env.PUBLIC_CREATORS_DEMO);
   const apiKey = text(env.PUBLIC_FIREBASE_API_KEY);
