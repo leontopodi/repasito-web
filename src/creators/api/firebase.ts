@@ -112,6 +112,7 @@ function createApi(functions: Functions): CreatorsApi {
     adminCreate: (input) => call<typeof input, Awaited<ReturnType<CreatorsApi['adminCreate']>>>('creatorAdminCreate')(input),
     adminGet: (id) => call<{ id: string }, Awaited<ReturnType<CreatorsApi['adminGet']>>>('creatorAdminGet')({ id }),
     adminUpdate: (id, patch) => call<{ id: string } & typeof patch, Awaited<ReturnType<CreatorsApi['adminUpdate']>>>('creatorAdminUpdate')({ id, ...patch }),
+    adminSendInvitation: (id) => call<{ id: string }, Awaited<ReturnType<CreatorsApi['adminSendInvitation']>>>('creatorAdminSendInvitation')({ id }),
     adminRecordPayout: (id, amountCents, paidAt, note) =>
       call<{ id: string; amountCents: number; paidAt: number; note: string }, Awaited<ReturnType<CreatorsApi['adminRecordPayout']>>>('creatorAdminRecordPayout')({ id, amountCents, paidAt, note }),
   };

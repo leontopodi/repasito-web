@@ -6,7 +6,7 @@ import { loadCreatorDirectory, parseDirectory } from '../src/creators/directory'
 import { CREATOR_COPY } from '../src/creators/i18n';
 import { creatorStoreLinks } from '../src/creators/inviteLinks';
 import { signInEmailOf, withSignInEmail } from '../src/creators/logic/signInLink';
-import { adminReducer, creatorInvitation, creatorLinks, initialAdminState, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
+import { adminReducer, creatorLinks, initialAdminState, invitationMailto, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../src/creators/logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, shownDashboard, type CreatorEvent, type CreatorView } from '../src/creators/logic/creatorMachine';
 import { chartBars, fill, formatMoney, formatMonth, funnelRows, parseCents, visibleStatements } from '../src/creators/logic/format';
@@ -187,25 +187,12 @@ describe('admin page state', () => {
   it('builds the links and the message for a creator', () => {
     const links = creatorLinks('https://repasito.app/', 'salsabob');
     expect(links).toEqual({ invite: 'repasito.app/i/salsabob', page: 'repasito.app/creators' });
-    const bob = { name: 'Bob', code: 'SALSABOB', email: 'bob+salsa@example.com', sharePercent: 50 };
-    const invitation = creatorInvitation(bob, links, null);
-    expect(invitation.subject).toBe("You're invited to RePasito Creators: your code is SALSABOB");
-    expect(invitation.body.split('\n\n')).toEqual([
-      'Hi Bob,',
-      "You're invited to the RePasito creator program. Your code is SALSABOB.",
-      'Share it with your followers. They add it in the RePasito app before they subscribe.',
-      'You earn 50% of what RePasito receives from each of them after tax and store fees, for their first 12 months.',
-      'Your numbers: repasito.app/creators. Sign in there with bob+salsa@example.com and we email you a sign-in link. There is no password.',
-    ]);
-    // An invitation is information only: it never carries a sign-in link, and names the deal and the bio link only once they are live.
-    expect(invitation.body).not.toMatch(/https?:|oobCode|\/i\//);
-    const mail = new URL(invitation.mailto);
+    // The invitation's text comes from the backend; the page only turns it into a mail for the admin's own mail app.
+    const mail = new URL(invitationMailto('bob+salsa@example.com', { subject: 'Marcin invited you to RePasito Creators', text: 'Hi Bob,\n\nYour code: SALSABOB & more' }));
     expect(mail.protocol).toBe('mailto:');
     expect(decodeURIComponent(mail.pathname)).toBe('bob+salsa@example.com');
-    expect(mail.searchParams.get('subject')).toBe(invitation.subject);
-    expect(mail.searchParams.get('body')).toBe(invitation.body);
-    const live = creatorInvitation(bob, links, CREATOR_OFFER);
-    expect(live.body).toContain('They get 7 days free, then 20% off their first year. Link for your bio: repasito.app/i/salsabob');
+    expect(mail.searchParams.get('subject')).toBe('Marcin invited you to RePasito Creators');
+    expect(mail.searchParams.get('body')).toBe('Hi Bob,\n\nYour code: SALSABOB & more');
   });
   it('shows the follower deal and the bio link only once they are live', () => {
     expect(liveOffer({ linksEnabled: false, offer: CREATOR_OFFER })).toBeNull();
@@ -259,6 +246,10 @@ describe('demo backend', () => {
     expect(await backend.api.adminCheckCode('tangomia')).toEqual({ code: 'TANGOMIA', available: true });
     const input = { code: 'tangomia', name: 'Mia', email: 'Mia@Example.com', instagram: 'tangomia', sharePercent: 40 };
     const created = await backend.api.adminCreate(input);
+    expect(created.invitedAt).toBeNull();
+    const invitation = await backend.api.adminSendInvitation(created.id);
+    expect([invitation.status, invitation.invitedAt]).toEqual(['sent', now()]);
+    expect((await backend.api.adminGet(created.id)).creator.invitedAt).toBe(now());
     expect(created).toMatchObject({ id: 'tangomia', code: 'TANGOMIA', email: 'mia@example.com', state: 'active', sharePercent: 40, owedCents: 0 });
     await expect(backend.api.adminCreate(input)).rejects.toBeInstanceOf(ApiError);
     expect((await backend.api.adminList()).creators).toHaveLength(5);

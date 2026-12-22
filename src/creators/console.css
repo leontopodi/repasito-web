@@ -98,6 +98,7 @@ a { color: var(--cx-green); text-underline-offset: 0.2em; }
 .cx-quote { background: var(--cx-ground); border-radius: 0.875rem; padding: 0.875rem 1rem; font-size: 0.9375rem; white-space: pre-line; }
 .cx-notice { border-radius: 0.875rem; padding: 0.75rem 1rem; font-size: 0.9375rem; background: var(--cx-amber-soft); color: var(--cx-amber); }
 .cx-notice--error { background: var(--cx-red-soft); color: var(--cx-red); }
+.cx-notice--ok { background: var(--cx-green-soft); color: var(--cx-green); }
 .cx-divider { border-top: 1px solid var(--cx-line); padding-top: 1rem; }
 
 /* Buttons */

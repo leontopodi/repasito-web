@@ -59,6 +59,8 @@ export interface Dashboard {
 
 export interface AdminCreator extends CreatorSummary, Followers {
   readonly email: string;
+  /** When the last invitation mail went out; `null` if none has. */
+  readonly invitedAt: number | null;
   readonly instagram: string;
   readonly earnedCents: number;
   readonly pendingCents: number;
@@ -93,6 +95,14 @@ export interface CreatorInput {
   readonly email: string;
   readonly instagram: string;
   readonly sharePercent: number;
+}
+
+/** `sent`: mailed. `failed`: the mail server refused it. `off`: no mailbox is set up. */
+export interface InvitationResult {
+  readonly status: 'sent' | 'failed' | 'off';
+  readonly invitedAt: number | null;
+  readonly subject: string;
+  readonly text: string;
 }
 
 export type CreatorPatch = Partial<Omit<CreatorInput, 'code'>> & { readonly state?: CreatorState };
@@ -158,6 +168,8 @@ export interface CreatorsApi {
   adminGet(id: string): Promise<AdminCreatorDetail>;
   adminUpdate(id: string, patch: CreatorPatch): Promise<AdminCreator>;
   adminRecordPayout(id: string, amountCents: number, paidAt: number, note: string): Promise<Payout>;
+  /** Mails the creator their invitation. The text comes back either way, for when the mail could not go out. */
+  adminSendInvitation(id: string): Promise<InvitationResult>;
 }
 
 export interface Backend {
