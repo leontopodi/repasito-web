@@ -9,6 +9,7 @@ import {
   type CreatorInput,
   type CreatorPatch,
   type CreatorsApi,
+  type InvitationResult,
   type Dashboard,
   type Payout,
   type Period,
@@ -48,7 +49,7 @@ function monthKey(now: number, back: number): string {
 }
 
 function seed(now: number): DemoCreator[] {
-  const base = { sharePercent: 50, needsAttention: 0 };
+  const base = { sharePercent: 50, invitedAt: Date.UTC(2026, 10, 3), needsAttention: 0 };
   const paid = (id: string, amountCents: number, back: number): Payout => ({ id, amountCents, paidAt: now - back * 30 * 86_400_000, note: 'Bank transfer' });
   return [
     {
@@ -178,7 +179,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       if (creators.some((creator) => creator.email === input.email.toLowerCase())) throw new ApiError('invalid', 'email');
       const creator: DemoCreator = {
         id: creatorSlug(code), slug: creatorSlug(code), code, name: input.name, email: input.email.toLowerCase(), instagram: input.instagram,
-        state: 'active', sharePercent: input.sharePercent, needsAttention: 0,
+        state: 'active', sharePercent: input.sharePercent, invitedAt: null, needsAttention: 0,
         added: 0, trials: 0, subscribed: 0, refunded: 0, earnedCents: 0, pendingCents: 0, owedCents: 0, paidCents: 0,
         monthAdded: 0, monthTrials: 0, monthSubscribed: 0, weeklyCounts: [0, 0, 0, 0, 0, 0, 0, 0], statements: [], payouts: [],
       };
@@ -197,6 +198,18 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       const next: DemoCreator = { ...creator, ...patch, email: (patch.email ?? creator.email).toLowerCase() };
       creators = creators.map((entry) => (entry.id === id ? next : entry));
       return publicView(next);
+    }),
+    adminSendInvitation: (id) => wait((): InvitationResult => {
+      requireAdmin();
+      const creator = find(id);
+      if (creator.state === 'ended') throw new ApiError('invalid');
+      const invitedAt = now();
+      creators = creators.map((entry) => (entry.id === creator.id ? { ...entry, invitedAt } : entry));
+      return {
+        status: 'sent', invitedAt, subject: 'Marcin invited you to RePasito Creators',
+        text: [`Hi ${creator.name},`, 'Marcin invited you to the RePasito creator program.', `Your code: ${creator.code}`,
+          `Your numbers: https://repasito.app/creators\nSign in there with ${creator.email}.`].join('\n\n'),
+      };
     }),
     adminRecordPayout: (id, amountCents, paidAt, note) => wait(() => {
       requireAdmin();

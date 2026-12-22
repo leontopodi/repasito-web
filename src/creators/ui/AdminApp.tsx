@@ -1,9 +1,9 @@
 import type { JSX } from 'preact';
 import { useCallback, useEffect, useReducer, useState } from 'preact/hooks';
 import type { CreatorCopy } from '../i18n';
-import { ApiError, type AdminCreator, type AdminCreatorDetail, type AdminList, type Backend, type CreatorOffer, type Period } from '../api/types';
+import { ApiError, type AdminCreator, type AdminCreatorDetail, type AdminList, type Backend, type CreatorOffer, type InvitationResult, type Period } from '../api/types';
 import { liveOffer } from '../config';
-import { adminReducer, creatorInvitation, creatorLinks, initialAdminState, parseRoute, routeHash, type AdminRoute } from '../logic/adminMachine';
+import { adminReducer, creatorLinks, initialAdminState, invitationMailto, parseRoute, routeHash, type AdminRoute } from '../logic/adminMachine';
 import { formatCount, formatDate, formatMoney } from '../logic/format';
 import { AddCreatorForm, EditCreatorDialog, PayoutDialog } from './AdminForms';
 import { DashboardView } from './Dashboard';
@@ -50,11 +50,22 @@ function TopBar({ iconUrl, basePath, pagePath, email, onSignOut }: Pick<Props, '
 function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creatorCopy }: Props & { backend: Backend }): JSX.Element {
   const siteUrl = siteUrlOf(config, basePath);
   const [state, dispatch] = useReducer(adminReducer, undefined, () => initialAdminState(parseRoute(window.location.hash)));
+  const [invitations, setInvitations] = useState<Readonly<Record<string, InvitationState>>>({});
   const [listToken, setListToken] = useState(0);
   const [signInFailed, setSignInFailed] = useState(false);
   const links = (slug: string) => creatorLinks(siteUrl, slug);
   const go = (route: AdminRoute): void => { window.location.hash = routeHash(route); };
   const refreshList = useCallback(() => setListToken((count) => count + 1), []);
+
+  const sendInvitation = useCallback(async (id: string): Promise<void> => {
+    setInvitations((current) => ({ ...current, [id]: { phase: 'sending' } }));
+    try {
+      const result = await backend.api.adminSendInvitation(id);
+      setInvitations((current) => ({ ...current, [id]: { phase: 'done', result } }));
+    } catch {
+      setInvitations((current) => ({ ...current, [id]: { phase: 'error' } }));
+    }
+  }, [backend]);
 
   useEffect(() => backend.auth.subscribe((session) => dispatch({ type: 'session', session })), [backend]);
   useEffect(() => {
@@ -153,7 +164,7 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
         <main class="cx-phone" id="main">
           <BackLink onClick={() => go({ name: 'list' })} />
           <AddCreatorForm api={backend.api} offer={liveOffer(config)} links={links}
-            onCreated={(creator) => { dispatch({ type: 'creatorSaved', creator }); refreshList(); go({ name: 'added', id: creator.id }); }} />
+            onCreated={(creator) => { dispatch({ type: 'creatorSaved', creator }); refreshList(); void sendInvitation(creator.id); go({ name: 'added', id: creator.id }); }} />
         </main>
       </>
     );
@@ -174,7 +185,8 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
     return (
       <>{bar}
         <main class="cx-phone" id="main">
-          <AddedView creator={detail.creator} links={links(detail.creator.slug)} offer={liveOffer(config)}
+          <AddedView creator={detail.creator} links={links(detail.creator.slug)} offer={liveOffer(config)} htmlLang={htmlLang}
+            invitation={invitations[detail.creator.id]} onInvite={() => void sendInvitation(detail.creator.id)}
             onAddAnother={() => go({ name: 'add' })} onList={() => go({ name: 'list' })} />
         </main>
       </>
@@ -186,8 +198,9 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
       <>{bar}
         <main class="cx-phone" id="main">
           <BackLink onClick={() => go({ name: 'list' })} />
-          <CreatorDetailView detail={detail} api={backend.api} links={links(detail.creator.slug)} config={config} htmlLang={htmlLang} siteUrl={siteUrl}
-            creatorCopy={creatorCopy} onChanged={() => changed(detail.creator.id)} />
+          <CreatorDetailView detail={detail} api={backend.api} config={config} htmlLang={htmlLang} siteUrl={siteUrl}
+            creatorCopy={creatorCopy} invitation={invitations[detail.creator.id]} onInvite={() => void sendInvitation(detail.creator.id)}
+            onChanged={() => changed(detail.creator.id)} />
         </main>
       </>
     );
@@ -318,8 +331,52 @@ interface AddedProps {
   readonly links: { readonly invite: string; readonly page: string };
   /** The follower deal and bio link once they are live. */
   readonly offer: CreatorOffer | null;
+  readonly htmlLang: string;
+  readonly invitation: InvitationState | undefined;
+  readonly onInvite: () => void;
   readonly onAddAnother: () => void;
   readonly onList: () => void;
+}
+
+/** Where one creator's invitation stands in this visit: being sent, answered by the backend, or the request itself failed. */
+export type InvitationState = { readonly phase: 'sending' } | { readonly phase: 'done'; readonly result: InvitationResult } | { readonly phase: 'error' };
+
+interface InvitationProps {
+  readonly creator: Pick<AdminCreator, 'name' | 'email' | 'invitedAt' | 'state'>;
+  readonly state: InvitationState | undefined;
+  readonly htmlLang: string;
+  readonly onSend: () => void;
+}
+
+/** The invitation mail: its status, a way to send it (again), and the text to send by hand when the mail could not go out. */
+function InvitationCard({ creator, state, htmlLang, onSend }: InvitationProps): JSX.Element {
+  const result = state?.phase === 'done' ? state.result : null;
+  const invitedAt = result?.invitedAt ?? creator.invitedAt;
+  const sending = state?.phase === 'sending';
+  const byHand = result && result.status !== 'sent' ? result : null;
+  return (
+    <section class="cx-card">
+      <h2 class="cx-h2">Invitation</h2>
+      {sending && <p class="cx-small cx-muted" role="status">Sending the invitation to {creator.email}.</p>}
+      {result?.status === 'sent' && <p class="cx-notice cx-notice--ok" role="status">Invitation sent to {creator.email}.</p>}
+      {state?.phase === 'error' && <p class="cx-notice cx-notice--error" role="alert">The invitation could not be sent. Try again.</p>}
+      {result?.status === 'failed' && <p class="cx-notice cx-notice--error" role="alert">The mail server refused the invitation. Send it yourself, or try again.</p>}
+      {result?.status === 'off' && <p class="cx-small cx-muted" role="status">Automatic invitations are off. Send {creator.name} this text yourself.</p>}
+      {!state && <p class="cx-small cx-muted">{invitedAt ? `Last sent to ${creator.email} on ${formatDate(invitedAt, htmlLang)}.` : `No invitation has been sent to ${creator.email} yet.`}</p>}
+      {byHand && (
+        <>
+          <p class="cx-quote">{byHand.text}</p>
+          <div class="cx-grid2">
+            <a class="cx-btn cx-btn--primary" href={invitationMailto(creator.email, byHand)}>Open in mail app</a>
+            <CopyButton text={byHand.text} label="Copy text" copiedLabel="Copied" />
+          </div>
+        </>
+      )}
+      {creator.state !== 'ended' && result?.status !== 'off' && (
+        <button type="button" class="cx-btn cx-btn--block" disabled={sending} onClick={onSend}>{invitedAt || state ? 'Send invitation again' : 'Send invitation'}</button>
+      )}
+    </section>
+  );
 }
 
 function CopyRow({ label, value, copyValue, code }: { label: string; value: string; copyValue?: string; code?: boolean }): JSX.Element {
@@ -334,8 +391,7 @@ function CopyRow({ label, value, copyValue, code }: { label: string; value: stri
   );
 }
 
-function AddedView({ creator, links, offer, onAddAnother, onList }: AddedProps): JSX.Element {
-  const invitation = creatorInvitation(creator, links, offer);
+function AddedView({ creator, links, offer, htmlLang, invitation, onInvite, onAddAnother, onList }: AddedProps): JSX.Element {
   return (
     <>
       <div class="cx-stack cx-pad" style={{ paddingTop: '0.5rem' }}>
@@ -343,19 +399,14 @@ function AddedView({ creator, links, offer, onAddAnother, onList }: AddedProps):
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5l4.5 4.5L18 6" /></svg>
         </span>
         <h1 class="cx-h1">{creator.name} is in</h1>
-        <p class="cx-small cx-muted">No email has gone out. Send {creator.name} the invitation below; they sign in on the creator page with {creator.email}. The apps accept creator codes from version 2.0.3.</p>
+        <p class="cx-small cx-muted">{creator.name} signs in on the creator page with {creator.email}. The apps accept creator codes from version 2.1.0.</p>
       </div>
       <section class="cx-card cx-card--list">
         <CopyRow label="Code" value={creator.code} code />
         {offer && <CopyRow label="Link for their bio" value={links.invite} copyValue={`https://${links.invite}`} />}
         <CopyRow label="Their creator page" value={links.page} copyValue={`https://${links.page}`} />
       </section>
-      <section class="cx-card">
-        <h2 class="cx-h2">Invitation for {creator.name}</h2>
-        <p class="cx-quote">{invitation.body}</p>
-        <a class="cx-btn cx-btn--primary cx-btn--block" href={invitation.mailto}>Email invitation</a>
-        <CopyButton class="cx-btn cx-btn--block" text={invitation.body} label="Copy text" copiedLabel="Copied" />
-      </section>
+      <InvitationCard creator={creator} state={invitation} htmlLang={htmlLang} onSend={onInvite} />
       <div class="cx-grid2">
         <button type="button" class="cx-btn" onClick={onAddAnother}>Add another</button>
         <button type="button" class="cx-btn" onClick={onList}>All creators</button>
@@ -367,17 +418,18 @@ function AddedView({ creator, links, offer, onAddAnother, onList }: AddedProps):
 interface DetailProps {
   readonly detail: AdminCreatorDetail;
   readonly api: Backend['api'];
-  readonly links: { readonly invite: string; readonly page: string };
   readonly config: Props['config'];
   readonly htmlLang: string;
   readonly siteUrl: string;
   readonly creatorCopy: CreatorCopy;
+  readonly invitation: InvitationState | undefined;
+  readonly onInvite: () => void;
   readonly onChanged: () => void;
 }
 
 const ATTENTION = { price: 'The store gave no price', tax_rate: 'No tax rate for this storefront', exchange_rate: 'No exchange rate yet' } as const;
 
-function CreatorDetailView({ detail, api, links, config, htmlLang, siteUrl, creatorCopy, onChanged }: DetailProps): JSX.Element {
+function CreatorDetailView({ detail, api, config, htmlLang, siteUrl, creatorCopy, invitation, onInvite, onChanged }: DetailProps): JSX.Element {
   const { creator } = detail;
   const [period, setPeriod] = useState<Period>('all');
   const [dialog, setDialog] = useState<'edit' | 'payout' | 'end' | null>(null);
@@ -385,7 +437,6 @@ function CreatorDetailView({ detail, api, links, config, htmlLang, siteUrl, crea
   const [failed, setFailed] = useState(false);
   const money = (cents: number): string => formatMoney(cents, htmlLang);
   const offer = liveOffer(config);
-  const invitation = creatorInvitation(creator, links, offer);
 
   const setState = async (next: AdminCreator['state']): Promise<void> => {
     setWorking(true);
@@ -428,10 +479,10 @@ function CreatorDetailView({ detail, api, links, config, htmlLang, siteUrl, crea
           {creator.state === 'active' && <button type="button" class="cx-btn" disabled={working} onClick={() => void setState('paused')}>Pause code</button>}
           {creator.state === 'paused' && <button type="button" class="cx-btn" disabled={working} onClick={() => void setState('active')}>Resume code</button>}
           {creator.state !== 'ended' && <button type="button" class="cx-btn cx-btn--danger" onClick={() => setDialog('end')}>End code</button>}
-          <a class="cx-btn" href={invitation.mailto}>Email invitation</a>
-          <CopyButton text={invitation.body} label="Copy invitation" copiedLabel="Copied" />
         </div>
       </section>
+
+      <InvitationCard creator={creator} state={invitation} htmlLang={htmlLang} onSend={onInvite} />
 
       {detail.attention.length > 0 && (
         <section class="cx-card">
