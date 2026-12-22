@@ -343,7 +343,7 @@ function AddedView({ creator, links, offer, onAddAnother, onList }: AddedProps):
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5l4.5 4.5L18 6" /></svg>
         </span>
         <h1 class="cx-h1">{creator.name} is in</h1>
-        <p class="cx-small cx-muted">No email has gone out. Send {creator.name} the invitation below; they sign in on the creator page with {creator.email}. The apps accept creator codes from version 2.0.3.</p>
+        <p class="cx-small cx-muted">No email has gone out. Send {creator.name} the invitation below; they sign in on the creator page with {creator.email}. The apps accept creator codes from version 2.1.0.</p>
       </div>
       <section class="cx-card cx-card--list">
         <CopyRow label="Code" value={creator.code} code />
