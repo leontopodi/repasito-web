@@ -1,9 +1,6 @@
 /** Timing of the hero demo's eight-count phrase. Shared by markup and behavior. */
 import { GROOVE_SECONDS } from './launch-dancer';
 
-/** Gesture poses shown in the gesture-control section. */
-export const POSES = ['raised-hand', 't-pose', 'arms-overhead', 'hands-on-head'] as const;
-
 export const COUNTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 export const SPEEDS = [0.5, 0.75, 1, 2] as const;

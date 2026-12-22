@@ -44,11 +44,6 @@ export const de: Dict = {
       { title: 'Bleibt auf deinem Handy', body: 'Deine Aufnahmen und Videos werden nirgends hochgeladen.' },
     ],
   },
-  gestures: {
-    title: 'Per Geste steuern – quer durch den Raum',
-    body: 'Starte, stoppe oder wiederhol einen Take mit einer Körperpose. Dein Handy bleibt dabei auf dem Stativ oder lehnt an der Wand.',
-    poses: ['Erhobene Hand', 'T-Pose', 'Arme über dem Kopf', 'Hände auf dem Kopf'],
-  },
   styles: {
     title: 'Für jeden Tanzstil',
     body: 'Bachata, Salsa, Kizomba, Zouk, Merengue, Forró, Samba, Reggaeton, Dancehall, Afrobeats, Hip-Hop, Popping, Locking, Breakdance, Krump, House, Waacking, Voguing, K-Pop, Heels, Commercial, Contemporary, Jazz, Modern, Ballett, Stepptanz, Flamenco, Tango, Swing, Lindy Hop, Bauchtanz, Bollywood, Line Dance. Wenn du Choreos lernst, ist RePasito wie für dich gemacht.',
@@ -67,7 +62,6 @@ export const de: Dict = {
       { q: 'Ist RePasito kostenlos?', a: 'Der Download ist kostenlos und du kannst sofort loslegen. Pro schaltet unbegrenztes Üben in Schleife, Anschauen und Speichern frei. An deinen ersten 3 Trainingstagen testest du Pro gratis.' },
       { q: 'Gibt es RePasito für Android?', a: 'Ja. RePasito gibt es im App Store fürs iPhone und bei Google Play für Android. Apple Music funktioniert nur auf dem iPhone.', android: true },
       { q: 'Werden meine Videos hochgeladen?', a: 'Nein. Deine Aufnahmen und Videos bleiben auf deinem Gerät.' },
-      { q: 'Kann ich die App bedienen, ohne mein Handy anzufassen?', a: 'Ja. Mit der Gestensteuerung startest und stoppst du jeden Take per Körperpose. Dein Handy bleibt einfach auf dem Stativ.' },
     ],
   },
   cta: {

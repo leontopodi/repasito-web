@@ -39,11 +39,6 @@ export interface Dict {
     title: string;
     items: ReadonlyArray<{ title: string; body: string }>;
   };
-  gestures: {
-    title: string;
-    body: string;
-    poses: readonly [string, string, string, string];
-  };
   styles: {
     title: string;
     body: string;

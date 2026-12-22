@@ -2,8 +2,8 @@
 
 /*
  * Tokens. Brand colors come from the app icon masters.
- * Mint has one meaning on this site: the part you are repeating (the loop, the active count,
- * the limbs that make a gesture). It is never used for decoration.
+ * Mint has one meaning on this site: the part you are repeating (the loop,
+ * the active count). It is never used for decoration.
  */
 :root {
   color-scheme: dark;

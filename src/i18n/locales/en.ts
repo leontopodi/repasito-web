@@ -44,11 +44,6 @@ export const en: Dict = {
       { title: 'Stays on your phone', body: 'Your recordings and imported videos are not uploaded anywhere.' },
     ],
   },
-  gestures: {
-    title: 'Control it from across the room',
-    body: 'Start, stop and redo takes with a body pose while your phone sits on a stand or against a wall.',
-    poses: ['Raised hand', 'T-pose', 'Arms overhead', 'Hands on head'],
-  },
   styles: {
     title: 'For every style you practice to music',
     body: 'Bachata, salsa, kizomba, zouk, merengue, forró, samba, reggaeton, dancehall, afrobeats, hip hop, popping, locking, breakdance, krump, house, waacking, voguing, K-pop, heels, commercial, contemporary, jazz, lyrical, ballet, tap, flamenco, tango, swing, lindy hop, belly dance, Bollywood, line dance. If you learn it from a video or on counts, you can loop it.',
@@ -67,7 +62,6 @@ export const en: Dict = {
       { q: 'Is RePasito free?', a: 'You can download it and start practicing for free. Pro unlocks unlimited looping, review and saving, and you can try it free for your first three practice days.' },
       { q: 'Is RePasito on Android?', a: 'Yes. RePasito is on the App Store for iPhone and on Google Play for Android. Apple Music is available on iPhone only.', android: true },
       { q: 'Are my videos uploaded?', a: 'No. Your recordings and imported media stay on your device.' },
-      { q: 'Can I use it without touching my phone?', a: 'Yes. With gesture control you start and stop takes with a body pose, so your phone can stay on its stand.' },
     ],
   },
   cta: {

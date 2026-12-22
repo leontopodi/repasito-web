@@ -11,9 +11,8 @@ import { LARGEST_SCREENSHOT_WIDTH, SCREENSHOT_PANELS, screenshotHeight, screensh
 import { SITE, STORE } from '../config/site';
 import { getLocale, localePath, LOCALES, t, type LocaleSlug } from '../i18n';
 import { faqItems } from '../lib/faq';
-import { absoluteUrl, withBase } from '../lib/paths';
+import { absoluteUrl } from '../lib/paths';
 import { appStoreUrl, playStoreUrl } from '../lib/storeLinks';
-import { POSES } from '../scripts/choreography';
 
 interface Props {
   locale: LocaleSlug;
@@ -54,7 +53,7 @@ const structuredData = [
     applicationCategory: SITE.appCategory,
     applicationSubCategory: 'Dance practice',
     inLanguage: LOCALES.map((l) => l.htmlLang),
-    featureList: [...d.details.items, { title: d.gestures.title, body: d.gestures.body }].map((item) => `${item.title}: ${item.body}`),
+    featureList: d.details.items.map((item) => `${item.title}: ${item.body}`),
     installUrl: stores.map((store) => store.url),
     downloadUrl: stores.map((store) => store.url),
     isAccessibleForFree: true,
@@ -136,32 +135,6 @@ const structuredData = [
           ))
         }
       </dl>
-    </section>
-
-    <section class="gestures wrap" aria-labelledby="gestures-title">
-      <div class="gestures__copy">
-        <h2 id="gestures-title"><Phrased text={d.gestures.title} locale={locale} /></h2>
-        <p class="muted">{d.gestures.body}</p>
-      </div>
-      <ul class="gestures__poses">
-        {
-          POSES.map((pose, i) => (
-            <li>
-              <img
-                src={withBase(`/img/pose-${pose}.webp`)}
-                srcset={`${withBase(`/img/pose-${pose}-192.webp`)} 192w, ${withBase(`/img/pose-${pose}.webp`)} 384w`}
-                sizes="(min-width: 900px) 150px, 22vw"
-                alt=""
-                width="384"
-                height="414"
-                loading="lazy"
-                decoding="async"
-              />
-              <span>{d.gestures.poses[i]}</span>
-            </li>
-          ))
-        }
-      </ul>
     </section>
 
     <section class="styles wrap" aria-labelledby="styles-title">
@@ -346,44 +319,6 @@ const structuredData = [
 
     .details__list > div {
       grid-template-columns: 13rem minmax(0, 1fr);
-    }
-  }
-
-  /* Gestures --------------------------------------------------------------- */
-
-  .gestures {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .gestures__copy {
-    display: grid;
-    gap: 1rem;
-    max-width: 46ch;
-  }
-
-  .gestures__poses {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(0.5rem, 2vw, 1.5rem);
-  }
-
-  .gestures__poses li {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: center;
-    text-align: center;
-    font-size: var(--step--1);
-    color: var(--haze);
-  }
-
-  @media (min-width: 900px) {
-    .gestures {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      align-items: center;
     }
   }
 
