@@ -44,11 +44,6 @@ export const zhHans: Dict = {
       { title: '只存在你的手机里', body: '录的视频和导入的视频都不会上传到任何地方。' },
     ],
   },
-  gestures: {
-    title: '隔空操控，站在房间另一头也行',
-    body: '手机架在支架上或靠在墙边，摆个姿势就能开始、停止或重录。',
-    poses: ['举起一只手', 'T 字姿势', '双臂上举', '双手抱头'],
-  },
   styles: {
     title: '什么舞种都能练',
     body: '韩舞翻跳、街舞、Hip-hop、Popping、Locking、Breaking、Krump、House、Waacking、Voguing、爵士、Jazz Funk、Heels、现代舞、芭蕾、中国舞、民族舞、古典舞、踢踏舞、肚皮舞、弗拉明戈、Bachata、Salsa、Kizomba、Zouk、Reggaeton、Dancehall、Afrobeats、桑巴、Forró、探戈、摇摆舞、Lindy Hop、宝莱坞、广场舞。只要是学编舞，RePasito 都用得上。',
@@ -67,7 +62,6 @@ export const zhHans: Dict = {
       { q: 'RePasito 免费吗？', a: '下载免费，下载后马上就能开始练。Pro 可以不限次数地循环、回看和保存，前 3 个练习日可免费试用。' },
       { q: 'RePasito 有 Android 版吗？', a: '有。iPhone 版在 App Store 下载，Android 版在 Google Play 下载。Apple Music 仅支持 iPhone。', android: true },
       { q: '我的视频会被上传吗？', a: '不会。录的视频和导入的视频都只保存在你自己的设备上。' },
-      { q: '可以不碰手机就操作吗？', a: '可以。打开手势控制后，摆个姿势就能开始和停止录制，手机一直架在支架上就行。' },
     ],
   },
   cta: {

@@ -80,7 +80,7 @@ The captions printed on the screenshots are the `screens` strings of each langua
 - Privacy policy: one HTML file per language in `src/content/privacy/`, served at `/privacy/` and `/<locale>/privacy/`. `en.html` is the authoritative text; the others are translations and say so in a note at the top. When the English policy changes, update its `<time datetime>` and every translation: a test fails while a translation's date, sections or links differ from the English file.
 - Support page: `src/components/SupportPage.astro`, served at `/support/` and `/<locale>/support/`, with its copy under `support` in each locale file. The apps' Support links and the store listings' support URLs point to it.
 - Store badges: CI downloads the official localized artwork (`npm run badges`). If a download fails, the badge falls back to a text button.
-- Pose artwork and icons come from the app's asset catalog (`dance-app/RePasito/Resources/Assets.xcassets`).
+- Icons come from the app's asset catalog (`dance-app/RePasito/Resources/Assets.xcassets`).
 
 ## Invites
 

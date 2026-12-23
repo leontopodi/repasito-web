@@ -44,11 +44,6 @@ export const ptBr: Dict = {
       { title: 'Fica no seu celular', body: 'Suas gravações e seus vídeos não são enviados pra lugar nenhum.' },
     ],
   },
-  gestures: {
-    title: 'Controle do outro lado da sala',
-    body: 'Inicie, pare ou refaça um take com uma pose, enquanto o celular fica no suporte ou encostado na parede.',
-    poses: ['Mão levantada', 'Pose em T', 'Braços pra cima', 'Mãos na cabeça'],
-  },
   styles: {
     title: 'Pra todos os estilos',
     body: 'Bachata, salsa, kizomba, zouk, forró, samba, funk, axé, pagode, reggaeton, dancehall, afrobeats, hip-hop, popping, locking, breakdance, krump, house, waacking, vogue, K-pop, heels, jazz funk, contemporâneo, jazz, ballet, sapateado, flamenco, tango, swing, dança do ventre, Bollywood. Se tem coreografia pra aprender, o RePasito foi feito pra você.',
@@ -67,7 +62,6 @@ export const ptBr: Dict = {
       { q: 'O RePasito é grátis?', a: 'Você baixa grátis e já pode começar a treinar. O Pro libera loop, revisão e salvamento sem limite, e você experimenta grátis nos seus 3 primeiros dias de treino.' },
       { q: 'Tem RePasito pra Android?', a: 'Tem. O RePasito está na App Store pra iPhone e no Google Play pra Android. O Apple Music só funciona no iPhone.', android: true },
       { q: 'Meus vídeos são enviados pra algum lugar?', a: 'Não. Suas gravações e seus vídeos ficam no seu aparelho.' },
-      { q: 'Dá pra usar sem tocar no celular?', a: 'Dá. Com os gestos, você inicia e para cada take com uma pose, e o celular fica no suporte.' },
     ],
   },
   cta: {

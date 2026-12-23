@@ -44,11 +44,6 @@ export const fr: Dict = {
       { title: 'Reste sur ton téléphone', body: 'Tes prises et tes vidéos ne sont envoyées nulle part.' },
     ],
   },
-  gestures: {
-    title: 'Sans les mains, depuis l’autre bout de la salle',
-    body: 'Lance, arrête ou refais une prise avec une pose, pendant que ton téléphone reste sur son support ou contre le mur.',
-    poses: ['Main levée', 'Pose en T', 'Bras en l’air', 'Mains sur la tête'],
-  },
   styles: {
     title: 'Pour tous les styles',
     body: 'Bachata, salsa, kizomba, zouk, kompa, merengue, forró, samba, reggaeton, dancehall, afrobeats, hip-hop, popping, locking, breakdance, krump, house, waacking, voguing, K-pop, heels, commercial, contemporain, modern jazz, danse classique, claquettes, flamenco, tango, swing, lindy hop, danse orientale, Bollywood, country. Si tu apprends des chorés, RePasito est fait pour toi.',
@@ -67,7 +62,6 @@ export const fr: Dict = {
       { q: 'Est-ce que RePasito est gratuit ?', a: 'Le téléchargement est gratuit et tu peux t’entraîner tout de suite. Pro débloque les boucles, le visionnage et l’enregistrement en illimité, et tu le testes gratuitement pendant tes 3 premiers jours d’entraînement.' },
       { q: 'Est-ce que RePasito existe sur Android ?', a: 'Oui. RePasito est sur l’App Store pour iPhone et sur Google Play pour Android. Apple Music ne fonctionne que sur iPhone.', android: true },
       { q: 'Est-ce que mes vidéos sont envoyées quelque part ?', a: 'Non. Tes prises et tes vidéos restent sur ton appareil.' },
-      { q: 'Est-ce que je peux l’utiliser sans toucher mon téléphone ?', a: 'Oui. Avec les gestes, tu lances et tu arrêtes chaque prise avec une pose : ton téléphone reste sur son support.' },
     ],
   },
   cta: {
