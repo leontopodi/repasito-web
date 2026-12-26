@@ -1,7 +1,6 @@
 import type { JSX, TargetedEvent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { ApiError, type AdminCreator, type CodeCheck, type CodeProblem, type CreatorOffer, type CreatorsApi } from '../api/types';
-import { DEFAULT_SHARE_PERCENT } from '../config';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../logic/code';
 import { followerDeal, formatMoney } from '../logic/format';
 import { CheckIcon, Dialog, Field } from './shared';
@@ -91,7 +90,7 @@ type CodeStatus = { readonly kind: 'idle' } | { readonly kind: 'checking' } | { 
 
 export function AddCreatorForm({ api, offer, linksEnabled, links, onCreated }: AddProps): JSX.Element {
   const [code, setCode] = useState('');
-  const [details, setDetails] = useState<DetailsValue>({ name: '', email: '', instagram: '', share: String(DEFAULT_SHARE_PERCENT) });
+  const [details, setDetails] = useState<DetailsValue>({ name: '', email: '', instagram: '', share: '' });
   const [status, setStatus] = useState<CodeStatus>({ kind: 'idle' });
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);

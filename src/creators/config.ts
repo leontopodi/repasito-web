@@ -36,9 +36,6 @@ const flag = (value: unknown): boolean => value === 'true' || value === '1' || v
  */
 export const CREATOR_OFFER: CreatorOffer = { trialDays: 0, percent: 20 };
 
-/** The share the admin form starts with: what RePasito offers a creator unless agreed otherwise. */
-export const DEFAULT_SHARE_PERCENT = 50;
-
 export function readCreatorsConfig(env: Env): CreatorsConfig {
   const demo = flag(env.PUBLIC_CREATORS_DEMO);
   const apiKey = text(env.PUBLIC_FIREBASE_API_KEY);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readCreatorsConfig, CREATOR_OFFER, DEFAULT_SHARE_PERCENT } from '../src/creators/config';
+import { readCreatorsConfig, CREATOR_OFFER } from '../src/creators/config';
 import { createDemoBackend } from '../src/creators/api/demo';
 import { ApiError, type Dashboard, type Session } from '../src/creators/api/types';
 import { loadCreatorDirectory, parseDirectory } from '../src/creators/directory';
@@ -16,7 +16,7 @@ const FIREBASE = { PUBLIC_FIREBASE_API_KEY: 'k', PUBLIC_FIREBASE_AUTH_DOMAIN: 'd
 const store = { appStoreId: '6787456464', appleProviderToken: '128847862', playPackage: 'com.leontopodi.danceup.android' };
 const BOB: Session = { email: 'bob@example.com', provider: 'emailLink' };
 const dashboard = (overrides: Partial<Dashboard> = {}): Dashboard => ({
-  creator: { id: 'salsabob', code: 'SALSABOB', slug: 'salsabob', name: 'Bob', state: 'active', sharePercent: 50 },
+  creator: { id: 'salsabob', code: 'SALSABOB', slug: 'salsabob', name: 'Bob', state: 'active', sharePercent: 30 },
   earnings: { readyCents: 0, pendingCents: 0, paidCents: 0 },
   followers: { added: 0, trials: 0, subscribed: 0, refunded: 0 },
   weekly: [], statements: [], updatedAt: 0, ...overrides,
@@ -188,10 +188,10 @@ describe('admin page state', () => {
     const links = creatorLinks('https://repasito.app/', 'salsabob');
     expect(links).toEqual({ invite: 'repasito.app/i/salsabob', page: 'repasito.app/creators' });
     // The invitation's text comes from the backend; the page only turns it into a mail for the admin's own mail app.
-    const mail = new URL(invitationMailto('bob+salsa@example.com', { subject: 'Marcin invited you to RePasito Creators', text: 'Hi Bob,\n\nYour code: SALSABOB & more' }));
+    const mail = new URL(invitationMailto('bob+salsa@example.com', { subject: 'An invitation', text: 'Hi Bob,\n\nYour code: SALSABOB & more' }));
     expect(mail.protocol).toBe('mailto:');
     expect(decodeURIComponent(mail.pathname)).toBe('bob+salsa@example.com');
-    expect(mail.searchParams.get('subject')).toBe('Marcin invited you to RePasito Creators');
+    expect(mail.searchParams.get('subject')).toBe('An invitation');
     expect(mail.searchParams.get('body')).toBe('Hi Bob,\n\nYour code: SALSABOB & more');
   });
   it('states the follower deal the apps deliver: the discount alone while there is no free week', () => {
@@ -208,9 +208,6 @@ describe('admin page state', () => {
         expect(sentence, locale).not.toContain('{days}');
       }
     }
-  });
-  it('starts the admin form with the share RePasito offers', () => {
-    expect(DEFAULT_SHARE_PERCENT).toBe(50);
   });
   it('carries the address of a sign-in link in the fragment of the page it returns to', () => {
     const returnUrl = withSignInEmail('https://repasito.app/creators/', ' Bob+Salsa@Example.com ');
