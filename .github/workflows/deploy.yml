@@ -44,6 +44,17 @@ jobs:
       - name: Fetch official store badges
         run: npm run badges
 
+      # Drawn by the Creator assets workflow and kept with a release, one file per creator.
+      - name: Fetch creators' screenshots and recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public/creator-media
+          if gh release view creator-assets >/dev/null 2>&1; then
+            gh release download creator-assets --pattern '*.tar' --dir "$RUNNER_TEMP/creator-media"
+            for file in "$RUNNER_TEMP"/creator-media/*.tar; do tar -xf "$file" -C public/creator-media; done
+          fi
+
       - name: Build
         run: npm run build
         env:

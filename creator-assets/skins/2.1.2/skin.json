@@ -1,0 +1,10 @@
+{
+  "id": "2.1.2",
+  "appVersion": "2.1.2",
+  "viewport": { "width": 402, "height": 874, "scale": 3 },
+  "fps": 30,
+  "prices": { "monthly": "$9.99", "yearly": "$59.99", "creatorFirstYear": "$47.99" },
+  "discountPercent": 20,
+  "trial": { "day": 1, "days": 3 },
+  "steps": ["home", "settings", "plans", "code", "deal"]
+}
