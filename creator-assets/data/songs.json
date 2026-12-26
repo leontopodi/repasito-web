@@ -1,0 +1,20 @@
+{
+  "note": "Three songs per dance style for the drawn Library: one from YouTube, one from Apple Music, one local video. Titles and artists are real; the pictures are drawn. Picked from the charts in the project doc claude/first-run-sources.md (16 Dec 2026).",
+  "styles": {
+    "bachata": [
+      { "title": "Dardos", "artist": "Romeo Santos & Prince Royce", "source": "youtube" },
+      { "title": "Amnesia", "artist": "Dalvin La Melodia", "source": "appleMusic" },
+      { "title": "Vaivén", "artist": "Pinto Picasso & DJ York", "source": "video" }
+    ],
+    "salsa": [
+      { "title": "BAILE INoLVIDABLE", "artist": "Bad Bunny", "source": "youtube" },
+      { "title": "Loco x Volver (Versión Salsa)", "artist": "Maluma & Grupo Niche", "source": "appleMusic" },
+      { "title": "Die With A Smile (Salsa)", "artist": "Lady Gaga & Bruno Mars", "source": "video" }
+    ],
+    "mixed": [
+      { "title": "Dardos", "artist": "Romeo Santos & Prince Royce", "source": "youtube" },
+      { "title": "BAILE INoLVIDABLE", "artist": "Bad Bunny", "source": "appleMusic" },
+      { "title": "Soba Que Soba", "artist": "Sir Andy Vaney", "source": "video" }
+    ]
+  }
+}

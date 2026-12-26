@@ -13,6 +13,8 @@ export const GET: APIRoute = ({ site }) =>
       'User-agent: *',
       'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
       'Allow: /',
+      // Creators' own screenshots and recordings: for them to post, not for search results.
+      'Disallow: /creator-media/',
       '',
       `Sitemap: ${absoluteUrl('/sitemap-index.xml', site)}`,
       '',

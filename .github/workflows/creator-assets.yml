@@ -1,0 +1,72 @@
+name: Creator assets
+
+# Draws one creator's "show your followers" screenshots and recordings (see creator-assets/README.md),
+# stores them with the "creator-assets" release, and rebuilds the site so they are served from it.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: The creator's code, e.g. SALSABOB
+        required: true
+      name:
+        description: The creator's name as the app shows it, e.g. Bob
+        required: true
+      style:
+        description: Dance style for the songs on the home screen
+        required: true
+        type: choice
+        options: [bachata, salsa, mixed]
+      lang:
+        description: Languages, comma-separated, or "all"
+        default: all
+
+permissions:
+  contents: write # stores the files with a release
+  actions: write # starts the site deploy
+
+concurrency:
+  group: creator-assets-${{ inputs.code }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: creator-assets
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Inputs reach the shell as values, never as script text.
+      CODE: ${{ inputs.code }}
+      NAME: ${{ inputs.name }}
+      STYLE: ${{ inputs.style }}
+      LANGUAGES: ${{ inputs.lang }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: creator-assets/package-lock.json
+
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Draw
+        run: node bin/creator-assets.mjs --code "$CODE" --name "$NAME" --style "$STYLE" --lang "$LANGUAGES" --out out
+
+      - name: Store with the release
+        run: |
+          folder="$(ls out)"
+          tar -C out -cf "$folder.tar" "$folder"
+          gh release view creator-assets >/dev/null 2>&1 || gh release create creator-assets --title "Creator assets" \
+            --notes "Screenshots and recordings drawn for creators by the Creator assets workflow, one file per creator. The site build unpacks them into /creator-media/."
+          gh release upload creator-assets "$folder.tar" --clobber
+
+      - name: Rebuild the site
+        run: gh workflow run deploy.yml --ref main
