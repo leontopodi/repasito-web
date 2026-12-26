@@ -1,4 +1,4 @@
-import type { Followers, Statement, WeekPoint } from '../api/types';
+import type { CreatorOffer, Followers, Statement, WeekPoint } from '../api/types';
 
 export function formatMoney(cents: number, locale: string): string {
   return new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(cents / 100);
@@ -26,6 +26,18 @@ export function formatDate(time: number, locale: string): string {
 /** Fills `{name}` placeholders. Unknown placeholders stay visible so a missing value is noticed. */
 export function fill(template: string, values: Readonly<Record<string, string | number>>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+}
+
+/** The follower deal as one sentence: the free-week wording only when the offer has a free week. */
+export function offerSentence(offer: CreatorOffer, withTrial: string, withoutTrial: string): string {
+  return offer.trialDays > 0
+    ? fill(withTrial, { days: offer.trialDays, percent: offer.percent })
+    : fill(withoutTrial, { percent: offer.percent });
+}
+
+/** The follower deal in the admin's words (the admin page is English only). */
+export function followerDeal(offer: CreatorOffer): string {
+  return offerSentence(offer, '{days} days free, then {percent}% off their first year', '{percent}% off their first year of the yearly plan');
 }
 
 export interface FunnelRow {

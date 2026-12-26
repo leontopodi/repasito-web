@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readCreatorsConfig, CREATOR_OFFER, liveOffer } from '../src/creators/config';
+import { readCreatorsConfig, CREATOR_OFFER, DEFAULT_SHARE_PERCENT } from '../src/creators/config';
 import { createDemoBackend } from '../src/creators/api/demo';
 import { ApiError, type Dashboard, type Session } from '../src/creators/api/types';
 import { loadCreatorDirectory, parseDirectory } from '../src/creators/directory';
@@ -9,7 +9,7 @@ import { signInEmailOf, withSignInEmail } from '../src/creators/logic/signInLink
 import { adminReducer, creatorLinks, initialAdminState, invitationMailto, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../src/creators/logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, shownDashboard, type CreatorEvent, type CreatorView } from '../src/creators/logic/creatorMachine';
-import { chartBars, fill, formatMoney, formatMonth, funnelRows, parseCents, visibleStatements } from '../src/creators/logic/format';
+import { chartBars, fill, followerDeal, formatMoney, formatMonth, funnelRows, offerSentence, parseCents, visibleStatements } from '../src/creators/logic/format';
 import { LOCALES } from '../src/i18n/locales';
 
 const FIREBASE = { PUBLIC_FIREBASE_API_KEY: 'k', PUBLIC_FIREBASE_AUTH_DOMAIN: 'd', PUBLIC_FIREBASE_PROJECT_ID: 'p', PUBLIC_FIREBASE_APP_ID: 'a' };
@@ -194,9 +194,23 @@ describe('admin page state', () => {
     expect(mail.searchParams.get('subject')).toBe('Marcin invited you to RePasito Creators');
     expect(mail.searchParams.get('body')).toBe('Hi Bob,\n\nYour code: SALSABOB & more');
   });
-  it('shows the follower deal and the bio link only once they are live', () => {
-    expect(liveOffer({ linksEnabled: false, offer: CREATOR_OFFER })).toBeNull();
-    expect(liveOffer({ linksEnabled: true, offer: CREATOR_OFFER })).toBe(CREATOR_OFFER);
+  it('states the follower deal the apps deliver: the discount alone while there is no free week', () => {
+    expect(CREATOR_OFFER).toEqual({ trialDays: 0, percent: 20 });
+    expect(offerSentence(CREATOR_OFFER, CREATOR_COPY.en.offer, CREATOR_COPY.en.offerNoTrial)).toBe('Your followers get 20% off their first year of the yearly plan.');
+    expect(offerSentence({ trialDays: 7, percent: 20 }, CREATOR_COPY.en.offer, CREATOR_COPY.en.offerNoTrial)).toBe('Your followers get 7 days free, then 20% off their first year.');
+    expect(followerDeal(CREATOR_OFFER)).toBe('20% off their first year of the yearly plan');
+    expect(followerDeal({ trialDays: 7, percent: 20 })).toBe('7 days free, then 20% off their first year');
+  });
+  it('has a deal sentence with one percent placeholder and no days in every language', () => {
+    for (const [locale, copy] of Object.entries(CREATOR_COPY)) {
+      for (const sentence of [copy.offerNoTrial, copy.inviteOfferNoTrial]) {
+        expect(sentence.match(/\{percent\}/g), locale).toHaveLength(1);
+        expect(sentence, locale).not.toContain('{days}');
+      }
+    }
+  });
+  it('starts the admin form with the share RePasito offers', () => {
+    expect(DEFAULT_SHARE_PERCENT).toBe(50);
   });
   it('carries the address of a sign-in link in the fragment of the page it returns to', () => {
     const returnUrl = withSignInEmail('https://repasito.app/creators/', ' Bob+Salsa@Example.com ');

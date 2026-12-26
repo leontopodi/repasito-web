@@ -32,6 +32,7 @@ export interface CreatorCopy {
   subtitle: string;
   yourCode: string;
   offer: string;
+  offerNoTrial: string;
   bioLink: string;
   copyLink: string;
   copyCode: string;
@@ -66,6 +67,7 @@ export interface CreatorCopy {
   rates: string;
   inviteTitle: string;
   inviteOffer: string;
+  inviteOfferNoTrial: string;
   inviteAfterInstall: string;
 }
 
@@ -100,6 +102,7 @@ const en: CreatorCopy = {
   subtitle: 'Your code and what it has earned you.',
   yourCode: 'Your code',
   offer: 'Your followers get {days} days free, then {percent}% off their first year.',
+  offerNoTrial: 'Your followers get {percent}% off their first year of the yearly plan.',
   bioLink: 'Link for your bio',
   copyLink: 'Copy link',
   copyCode: 'Copy code',
@@ -134,6 +137,7 @@ const en: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: "You're invited to RePasito",
   inviteOffer: 'Get {days} days free, then {percent}% off your first year.',
+  inviteOfferNoTrial: 'Get {percent}% off your first year of the yearly plan.',
   inviteAfterInstall: 'After installing, tap this link again, or enter the code under View plans.',
 };
 
@@ -168,6 +172,7 @@ const es: CreatorCopy = {
   subtitle: 'Tu código y lo que has ganado con él.',
   yourCode: 'Tu código',
   offer: 'Tus seguidores reciben {days} días gratis y luego {percent}% de descuento en su primer año.',
+  offerNoTrial: 'Tus seguidores reciben {percent}% de descuento en su primer año del plan anual.',
   bioLink: 'Enlace para tu bio',
   copyLink: 'Copiar enlace',
   copyCode: 'Copiar código',
@@ -202,6 +207,7 @@ const es: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Te invitaron a RePasito',
   inviteOffer: 'Recibe {days} días gratis y luego {percent}% de descuento en tu primer año.',
+  inviteOfferNoTrial: 'Recibe {percent}% de descuento en tu primer año del plan anual.',
   inviteAfterInstall: 'Después de instalar, toca este enlace otra vez o escribe el código en Ver planes.',
 };
 
@@ -220,7 +226,9 @@ const esEs: CreatorCopy = {
   loadFailed: 'No hemos podido cargar tus números. Revisa tu conexión.',
   inviteTitle: 'Te han invitado a RePasito',
   inviteOffer: 'Consigue {days} días gratis y luego un {percent}% de descuento en tu primer año.',
+  inviteOfferNoTrial: 'Consigue un {percent}% de descuento en tu primer año del plan anual.',
   offer: 'Tus seguidores consiguen {days} días gratis y luego un {percent}% de descuento en su primer año.',
+  offerNoTrial: 'Tus seguidores consiguen un {percent}% de descuento en su primer año del plan anual.',
 };
 
 const ptBr: CreatorCopy = {
@@ -254,6 +262,7 @@ const ptBr: CreatorCopy = {
   subtitle: 'Seu código e o que ele já rendeu para você.',
   yourCode: 'Seu código',
   offer: 'Seus seguidores ganham {days} dias grátis e depois {percent}% de desconto no primeiro ano.',
+  offerNoTrial: 'Seus seguidores ganham {percent}% de desconto no primeiro ano do plano anual.',
   bioLink: 'Link para a sua bio',
   copyLink: 'Copiar link',
   copyCode: 'Copiar código',
@@ -288,6 +297,7 @@ const ptBr: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Você foi convidado para o RePasito',
   inviteOffer: 'Ganhe {days} dias grátis e depois {percent}% de desconto no primeiro ano.',
+  inviteOfferNoTrial: 'Ganhe {percent}% de desconto no primeiro ano do plano anual.',
   inviteAfterInstall: 'Depois de instalar, toque neste link de novo ou digite o código em Ver planos.',
 };
 
@@ -322,6 +332,7 @@ const fr: CreatorCopy = {
   subtitle: "Votre code et ce qu'il vous a rapporté.",
   yourCode: 'Votre code',
   offer: 'Vos abonnés reçoivent {days} jours gratuits, puis {percent} % de réduction la première année.',
+  offerNoTrial: 'Vos abonnés reçoivent {percent} % de réduction sur la première année du forfait annuel.',
   bioLink: 'Lien pour votre bio',
   copyLink: 'Copier le lien',
   copyCode: 'Copier le code',
@@ -356,6 +367,7 @@ const fr: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Vous êtes invité sur RePasito',
   inviteOffer: 'Profitez de {days} jours gratuits, puis de {percent} % de réduction la première année.',
+  inviteOfferNoTrial: 'Profitez de {percent} % de réduction sur la première année du forfait annuel.',
   inviteAfterInstall: "Après l'installation, touchez à nouveau ce lien ou saisissez le code dans Voir les offres.",
 };
 
@@ -390,6 +402,7 @@ const it: CreatorCopy = {
   subtitle: 'Il tuo codice e quanto ti ha fatto guadagnare.',
   yourCode: 'Il tuo codice',
   offer: 'I tuoi follower ricevono {days} giorni gratis, poi il {percent}% di sconto sul primo anno.',
+  offerNoTrial: 'I tuoi follower ricevono il {percent}% di sconto sul primo anno del piano annuale.',
   bioLink: 'Link per la tua bio',
   copyLink: 'Copia link',
   copyCode: 'Copia codice',
@@ -424,6 +437,7 @@ const it: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Hai un invito per RePasito',
   inviteOffer: 'Ottieni {days} giorni gratis, poi il {percent}% di sconto sul primo anno.',
+  inviteOfferNoTrial: 'Ottieni il {percent}% di sconto sul primo anno del piano annuale.',
   inviteAfterInstall: "Dopo l'installazione, tocca di nuovo questo link o inserisci il codice in Vedi i piani.",
 };
 
@@ -458,6 +472,7 @@ const de: CreatorCopy = {
   subtitle: 'Dein Code und was er dir eingebracht hat.',
   yourCode: 'Dein Code',
   offer: 'Deine Follower bekommen {days} Tage gratis, danach {percent} % Rabatt im ersten Jahr.',
+  offerNoTrial: 'Deine Follower bekommen {percent} % Rabatt im ersten Jahr des Jahresplans.',
   bioLink: 'Link für deine Bio',
   copyLink: 'Link kopieren',
   copyCode: 'Code kopieren',
@@ -492,6 +507,7 @@ const de: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Du bist zu RePasito eingeladen',
   inviteOffer: 'Hol dir {days} Tage gratis, danach {percent} % Rabatt im ersten Jahr.',
+  inviteOfferNoTrial: 'Hol dir {percent} % Rabatt im ersten Jahr des Jahresplans.',
   inviteAfterInstall: 'Tippe nach der Installation noch einmal auf diesen Link oder gib den Code unter Abos ansehen ein.',
 };
 
@@ -526,6 +542,7 @@ const pl: CreatorCopy = {
   subtitle: 'Twój kod i to, ile dzięki niemu zarobiłeś.',
   yourCode: 'Twój kod',
   offer: 'Twoi obserwujący dostają {days} dni za darmo, a potem {percent}% zniżki na pierwszy rok.',
+  offerNoTrial: 'Twoi obserwujący dostają {percent}% zniżki na pierwszy rok planu rocznego.',
   bioLink: 'Link do Twojego bio',
   copyLink: 'Kopiuj link',
   copyCode: 'Kopiuj kod',
@@ -560,6 +577,7 @@ const pl: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Masz zaproszenie do RePasito',
   inviteOffer: 'Odbierz {days} dni za darmo, a potem {percent}% zniżki na pierwszy rok.',
+  inviteOfferNoTrial: 'Odbierz {percent}% zniżki na pierwszy rok planu rocznego.',
   inviteAfterInstall: 'Po instalacji stuknij ten link jeszcze raz albo wpisz kod w Zobacz plany.',
 };
 
@@ -594,6 +612,7 @@ const ru: CreatorCopy = {
   subtitle: 'Ваш код и сколько он вам принёс.',
   yourCode: 'Ваш код',
   offer: 'Ваши подписчики получают {days} дней бесплатно, затем скидку {percent}% на первый год.',
+  offerNoTrial: 'Ваши подписчики получают скидку {percent}% на первый год годового плана.',
   bioLink: 'Ссылка для профиля',
   copyLink: 'Скопировать ссылку',
   copyCode: 'Скопировать код',
@@ -628,6 +647,7 @@ const ru: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'Вас пригласили в RePasito',
   inviteOffer: 'Получите {days} дней бесплатно, затем скидку {percent}% на первый год.',
+  inviteOfferNoTrial: 'Получите скидку {percent}% на первый год годового плана.',
   inviteAfterInstall: 'После установки нажмите эту ссылку ещё раз или введите код в разделе «Смотреть планы».',
 };
 
@@ -662,6 +682,7 @@ const ja: CreatorCopy = {
   subtitle: 'あなたのコードと、これまでの収益です。',
   yourCode: 'あなたのコード',
   offer: 'フォロワーは{days}日間無料、その後1年目が{percent}%オフになります。',
+  offerNoTrial: 'フォロワーは年間プランの1年目が{percent}%オフになります。',
   bioLink: 'プロフィール用リンク',
   copyLink: 'リンクをコピー',
   copyCode: 'コードをコピー',
@@ -696,6 +717,7 @@ const ja: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'RePasitoへの招待',
   inviteOffer: '{days}日間無料、その後1年目が{percent}%オフ。',
+  inviteOfferNoTrial: '年間プランの1年目が{percent}%オフ。',
   inviteAfterInstall: 'インストール後、このリンクをもう一度タップするか、「プランを見る」でコードを入力してください。',
 };
 
@@ -730,6 +752,7 @@ const ko: CreatorCopy = {
   subtitle: '내 코드와 지금까지의 수익입니다.',
   yourCode: '내 코드',
   offer: '팔로워는 {days}일 무료 이용 후 첫 1년 {percent}% 할인을 받습니다.',
+  offerNoTrial: '팔로워는 연간 요금제 첫 1년 {percent}% 할인을 받습니다.',
   bioLink: '프로필용 링크',
   copyLink: '링크 복사',
   copyCode: '코드 복사',
@@ -764,6 +787,7 @@ const ko: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: 'RePasito에 초대되었습니다',
   inviteOffer: '{days}일 무료 이용 후 첫 1년 {percent}% 할인.',
+  inviteOfferNoTrial: '연간 요금제 첫 1년 {percent}% 할인.',
   inviteAfterInstall: '설치 후 이 링크를 다시 누르거나 플랜 보기에서 코드를 입력하세요.',
 };
 
@@ -798,6 +822,7 @@ const zhHans: CreatorCopy = {
   subtitle: '你的代码和它为你带来的收益。',
   yourCode: '你的代码',
   offer: '你的粉丝可免费使用 {days} 天，之后首年立减 {percent}%。',
+  offerNoTrial: '你的粉丝购买年付方案，首年立减 {percent}%。',
   bioLink: '主页链接',
   copyLink: '复制链接',
   copyCode: '复制代码',
@@ -832,6 +857,7 @@ const zhHans: CreatorCopy = {
   rates: 'Rates By Exchange Rate API',
   inviteTitle: '邀请你使用 RePasito',
   inviteOffer: '免费使用 {days} 天，之后首年立减 {percent}%。',
+  inviteOfferNoTrial: '购买年付方案，首年立减 {percent}%。',
   inviteAfterInstall: '安装后再次点按此链接，或在“查看方案”中输入代码。',
 };
 
