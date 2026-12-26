@@ -49,7 +49,7 @@ function monthKey(now: number, back: number): string {
 }
 
 function seed(now: number): DemoCreator[] {
-  const base = { sharePercent: 30, invitedAt: Date.UTC(2026, 10, 3), needsAttention: 0 };
+  const base = { sharePercent: 30, style: 'mixed' as const, invitedAt: Date.UTC(2026, 10, 3), needsAttention: 0 };
   const paid = (id: string, amountCents: number, back: number): Payout => ({ id, amountCents, paidAt: now - back * 30 * 86_400_000, note: 'Bank transfer' });
   return [
     {
@@ -109,6 +109,9 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
     const current = mondayUtc(now());
     return creator.weeklyCounts.map((count, index, all) => ({ weekStart: current - (all.length - 1 - index) * WEEK, count }));
   };
+  // Stand-ins: the real sentences come from the backend and are not kept in this repository.
+  const DEMO_TERMS = { share: 'Demo: your share is stated here.', offer: 'Demo: what your followers get is stated here.',
+    readyNote: 'Demo: when this is paid.', pendingNote: 'Demo: why this waits.' };
   const dashboardOf = (creator: DemoCreator, period: Period): Dashboard => ({
     creator: { id: creator.id, code: creator.code, slug: creator.slug, name: creator.name, state: creator.state, sharePercent: creator.sharePercent },
     earnings: { readyCents: creator.owedCents, pendingCents: creator.pendingCents, paidCents: creator.paidCents },
@@ -151,7 +154,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
     dashboard: (period) => wait(() => {
       if (!session) throw new ApiError('unauthenticated');
       const creator = creators.find((entry) => entry.email === session?.email);
-      return creator ? dashboardOf(creator, period) : EMPTY_DASHBOARD(now());
+      return creator ? { ...dashboardOf(creator, period), terms: DEMO_TERMS } : EMPTY_DASHBOARD(now());
     }),
     adminList: () => wait((): AdminList => {
       requireAdmin();
@@ -179,7 +182,7 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       if (creators.some((creator) => creator.email === input.email.toLowerCase())) throw new ApiError('invalid', 'email');
       const creator: DemoCreator = {
         id: creatorSlug(code), slug: creatorSlug(code), code, name: input.name, email: input.email.toLowerCase(), instagram: input.instagram,
-        state: 'active', sharePercent: input.sharePercent, invitedAt: null, needsAttention: 0,
+        state: 'active', sharePercent: input.sharePercent, style: input.style, invitedAt: null, needsAttention: 0,
         added: 0, trials: 0, subscribed: 0, refunded: 0, earnedCents: 0, pendingCents: 0, owedCents: 0, paidCents: 0,
         monthAdded: 0, monthTrials: 0, monthSubscribed: 0, weeklyCounts: [0, 0, 0, 0, 0, 0, 0, 0], statements: [], payouts: [],
       };

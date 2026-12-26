@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import type { CreatorCopy } from '../i18n';
-import type { CreatorOffer, Dashboard, Period } from '../api/types';
-import { chartBars, fill, formatCount, formatDay, formatMoney, formatMonth, funnelRows, offerSentence, visibleStatements } from '../logic/format';
+import type { Dashboard, Period } from '../api/types';
+import { chartBars, fill, formatCount, formatDay, formatMoney, formatMonth, funnelRows, visibleStatements } from '../logic/format';
 import { CopyButton } from './shared';
 
 interface Props {
@@ -10,23 +10,19 @@ interface Props {
   readonly onPeriod: (period: Period) => void;
   readonly copy: CreatorCopy;
   readonly htmlLang: string;
-  /** The deal followers get with this creator's code. */
-  readonly offer: CreatorOffer;
   /** Whether creator links exist; without them the card shows the code alone, with no bio link. */
   readonly linksEnabled: boolean;
   /** Host and base path without scheme, as a creator would type it. */
   readonly siteHost: string;
-}
-
-export function shareSentence(copy: CreatorCopy, percent: number): string {
-  return fill(copy.share12, { percent });
+  /** Opens the creator's screenshots and recordings. Given on the creator's own page only. */
+  readonly onOpenAssets?: () => void;
 }
 
 const STATEMENT_CHIP = { paid: 'cx-chip', due: 'cx-chip cx-chip--amber', open: 'cx-chip cx-chip--muted' } as const;
 
 /** What a creator sees about their code. The admin page shows the same component for any creator. */
-export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, offer, linksEnabled, siteHost }: Props): JSX.Element | null {
-  const { creator, earnings, followers } = dashboard;
+export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, linksEnabled, siteHost, onOpenAssets }: Props): JSX.Element | null {
+  const { creator, earnings, followers, terms } = dashboard;
   if (!creator) return null;
   const link = `${siteHost}/i/${creator.slug}`;
   const rows = funnelRows(followers);
@@ -47,7 +43,7 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
           <span class="cx-label">{copy.yourCode}</span>
           <span class="cx-code">{creator.code}</span>
         </div>
-        <p>{offerSentence(offer, copy.offer, copy.offerNoTrial)}</p>
+        {terms?.offer && <p>{terms.offer}</p>}
         {linksEnabled ? (
           <>
             <div class="cx-linkbox">
@@ -64,17 +60,27 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
         )}
       </section>
 
+      {onOpenAssets && (
+        <section class="cx-card">
+          <div class="cx-stack cx-stack--tight">
+            <h2 class="cx-h2">{copy.assetsTitle}</h2>
+            <p class="cx-small cx-muted">{copy.assetsBody}</p>
+          </div>
+          <button type="button" class="cx-btn cx-btn--block" onClick={onOpenAssets}>{copy.assetsOpen}</button>
+        </section>
+      )}
+
       <section class="cx-card">
         <div class="cx-stack cx-stack--tight">
           <span class="cx-small cx-muted">{copy.ready}</span>
           <span class="cx-num--hero">{formatMoney(earnings.readyCents, htmlLang)}</span>
-          <span class="cx-small cx-muted">{copy.readyNote}</span>
+          {terms && <span class="cx-small cx-muted">{terms.readyNote}</span>}
         </div>
         <div class="cx-grid2 cx-divider">
           <div class="cx-stack cx-stack--tight">
             <span class="cx-tiny cx-muted">{copy.pending}</span>
             <span class="cx-num">{formatMoney(earnings.pendingCents, htmlLang)}</span>
-            <span class="cx-tiny cx-muted">{copy.pendingNote}</span>
+            {terms && <span class="cx-tiny cx-muted">{terms.pendingNote}</span>}
           </div>
           <div class="cx-stack cx-stack--tight">
             <span class="cx-tiny cx-muted">{copy.paidOut}</span>
@@ -142,7 +148,7 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
         </section>
       )}
 
-      <p class="cx-tiny cx-muted cx-pad">{shareSentence(copy, creator.sharePercent)}</p>
+      {terms && <p class="cx-tiny cx-muted cx-pad">{terms.share}</p>}
     </>
   );
 }

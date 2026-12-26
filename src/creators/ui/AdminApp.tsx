@@ -210,7 +210,7 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
       <main class="cx-wide" id="main">
         <ListView list={list} htmlLang={htmlLang} money={money} onAdd={() => go({ name: 'add' })} onOpen={(id) => go({ name: 'creator', id })} />
         <footer class="cx-footer">
-          <p>Open a creator to see their page, pause or end their code, change their share or record a payout. Owed is what has passed the 14-day refund window and is not paid out yet. Updated every hour.</p>
+          <p>Open a creator to see their page, pause or end their code, change their share or record a payout. Owed is what can be paid out now. Updated every hour.</p>
           <p><a href={RATES_URL} rel="noopener">Rates By Exchange Rate API</a></p>
         </footer>
       </main>
@@ -458,7 +458,7 @@ function CreatorDetailView({ detail, api, config, htmlLang, siteUrl, creatorCopy
           <StateChip state={creator.state} labels={STATE_LABELS} />
         </div>
         <p class="cx-small cx-muted cx-break">
-          {creator.email}{creator.instagram ? ` · @${creator.instagram}` : ''} · {creator.sharePercent}% for 12 months
+          {creator.email}{creator.instagram ? ` · @${creator.instagram}` : ''} · {creator.sharePercent}% · {creator.style}
         </p>
       </div>
 
@@ -496,7 +496,7 @@ function CreatorDetailView({ detail, api, config, htmlLang, siteUrl, creatorCopy
 
       <h2 class="cx-h2 cx-pad">What {creator.name} sees</h2>
       <DashboardView dashboard={period === 'all' ? detail.all : detail.month} period={period} onPeriod={setPeriod} copy={creatorCopy} htmlLang={htmlLang}
-        offer={config.offer} linksEnabled={config.linksEnabled} siteHost={siteUrl.replace(/^https?:\/\//, '')} />
+        linksEnabled={config.linksEnabled} siteHost={siteUrl.replace(/^https?:\/\//, '')} />
 
       {detail.payouts.length > 0 && (
         <section class="cx-card cx-card--list">

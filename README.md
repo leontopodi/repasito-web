@@ -124,11 +124,11 @@ Two signed-in pages for the creator program, plus one invite page per creator. A
 
 | Page | Who | What |
 | --- | --- | --- |
-| `/creators/` (all languages) | Creators | Sign in with an emailed link, then see their code, link, followers and earnings |
+| `/creators/` (all languages) | Creators | Sign in with an emailed link, then see their code, link, followers and earnings, and under "Show your followers" their own screenshots and screen recording |
 | `/admin/` | RePasito | Sign in with Google, then add and manage creators and record payouts |
 | `/i/<name>/` (all languages) | Followers | The creator's code, the offer and the store badges with campaign token `cr_<name>` |
 
-The pages are Preact apps under `src/creators/` and talk to the callables of the app repository's backend (`firebase/CREATORS.md` there). No other page loads their scripts. They are never indexed and load no analytics.
+The pages are Preact apps under `src/creators/` and talk to the callables of the app repository's backend (`firebase/CREATORS.md` there). This repository is public, so it holds no terms of the program: the sentences that state a creator's share, the follower deal and when money is paid come from the backend after sign-in, in the page's language. A creator's screenshots and recordings are drawn by `creator-assets/` (its own README) and served from `/creator-media/<code>/`. No other page loads their scripts. They are never indexed and load no analytics.
 
 | Variable | Effect |
 | --- | --- |

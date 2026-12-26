@@ -1,6 +1,6 @@
 import type { JSX, TargetedEvent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { ApiError, type AdminCreator, type CodeCheck, type CodeProblem, type CreatorOffer, type CreatorsApi } from '../api/types';
+import { ApiError, DANCE_STYLES, type AdminCreator, type CodeCheck, type CodeProblem, type CreatorOffer, type CreatorsApi, type DanceStyle } from '../api/types';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../logic/code';
 import { followerDeal, formatMoney } from '../logic/format';
 import { CheckIcon, Dialog, Field } from './shared';
@@ -24,6 +24,7 @@ interface DetailsValue {
   readonly email: string;
   readonly instagram: string;
   readonly share: string;
+  readonly style: DanceStyle;
 }
 
 interface DetailsErrors {
@@ -53,7 +54,7 @@ interface DetailsFieldsProps {
 }
 
 function DetailsFields({ value, onChange, errors, firstName }: DetailsFieldsProps): JSX.Element {
-  const set = (key: keyof DetailsValue) => (event: TargetedEvent<HTMLInputElement>): void =>
+  const set = (key: 'name' | 'email' | 'instagram' | 'share') => (event: TargetedEvent<HTMLInputElement>): void =>
     onChange({ ...value, [key]: event.currentTarget.value });
   const who = firstName || 'The creator';
   return (
@@ -71,8 +72,14 @@ function DetailsFields({ value, onChange, errors, firstName }: DetailsFieldsProp
         <Field id="creator-share" label="Share (%)" error={errors?.share}>
           <input id="creator-share" class="cx-input" type="text" inputMode="numeric" autocomplete="off" value={value.share} aria-invalid={errors?.share ? 'true' : undefined} onInput={set('share')} />
         </Field>
-        <span class="cx-hint">Of what RePasito receives after tax and store fees, for each subscriber's first 12 months, counted from their first payment. It applies to subscribers who join from now on.</span>
+        <span class="cx-hint">It applies to subscribers who join from now on.</span>
       </div>
+      <Field id="creator-style" label="Dance style" hint="Picks the songs in their screenshots and recordings.">
+        <select id="creator-style" class="cx-input" value={value.style}
+          onChange={(event) => onChange({ ...value, style: DANCE_STYLES.find((style) => style === event.currentTarget.value) ?? value.style })}>
+          {DANCE_STYLES.map((style) => <option key={style} value={style}>{style.charAt(0).toUpperCase() + style.slice(1)}</option>)}
+        </select>
+      </Field>
     </>
   );
 }
@@ -90,7 +97,7 @@ type CodeStatus = { readonly kind: 'idle' } | { readonly kind: 'checking' } | { 
 
 export function AddCreatorForm({ api, offer, linksEnabled, links, onCreated }: AddProps): JSX.Element {
   const [code, setCode] = useState('');
-  const [details, setDetails] = useState<DetailsValue>({ name: '', email: '', instagram: '', share: '' });
+  const [details, setDetails] = useState<DetailsValue>({ name: '', email: '', instagram: '', share: '', style: 'mixed' });
   const [status, setStatus] = useState<CodeStatus>({ kind: 'idle' });
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -129,7 +136,7 @@ export function AddCreatorForm({ api, offer, linksEnabled, links, onCreated }: A
     setSaveError(null);
     try {
       onCreated(await api.adminCreate({
-        code: normalized, name: details.name.trim(), email: details.email.trim().toLowerCase(), instagram, sharePercent: share,
+        code: normalized, name: details.name.trim(), email: details.email.trim().toLowerCase(), instagram, sharePercent: share, style: details.style,
       }));
     } catch (error) {
       setSaveError(error instanceof ApiError && error.code === 'invalid'
@@ -179,7 +186,7 @@ interface EditProps {
 
 export function EditCreatorDialog({ api, creator, onClose, onSaved }: EditProps): JSX.Element {
   const [details, setDetails] = useState<DetailsValue>({
-    name: creator.name, email: creator.email, instagram: creator.instagram ? `@${creator.instagram}` : '', share: String(creator.sharePercent),
+    name: creator.name, email: creator.email, instagram: creator.instagram ? `@${creator.instagram}` : '', share: String(creator.sharePercent), style: creator.style,
   });
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -195,7 +202,7 @@ export function EditCreatorDialog({ api, creator, onClose, onSaved }: EditProps)
     setSaving(true);
     setFailed(false);
     try {
-      await api.adminUpdate(creator.id, { name: details.name.trim(), email: details.email.trim().toLowerCase(), instagram, sharePercent: share });
+      await api.adminUpdate(creator.id, { name: details.name.trim(), email: details.email.trim().toLowerCase(), instagram, sharePercent: share, style: details.style });
       onSaved();
     } catch {
       setFailed(true);

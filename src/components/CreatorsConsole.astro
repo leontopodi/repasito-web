@@ -26,7 +26,7 @@ const shell = {
 {
   app === 'creators' ? (
     <ConsoleLayout locale={locale} title={copy.pageTitle}>
-      <CreatorApp client:only="preact" {...shell} copy={copy} pagePath={localePath(locale, 'creators')} />
+      <CreatorApp client:only="preact" {...shell} copy={copy} pagePath={localePath(locale, 'creators')} locale={locale} />
     </ConsoleLayout>
   ) : (
     <ConsoleLayout locale={DEFAULT_LOCALE} title="Creators admin · RePasito">
