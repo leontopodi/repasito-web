@@ -5,7 +5,7 @@ export const pl: Dict = {
     storeName: 'RePasito: Ćwicz taniec',
     title: 'RePasito: Ćwicz taniec – zapętlaj, zwalniaj i nagrywaj układy',
     description:
-      'Zapętl dowolny fragment piosenki albo filmu z YouTube, puść go wolniej, odwróć jak w lustrze i nagraj każde podejście. Aplikacja do nauki choreografii na iPhone’a i Androida.',
+      'Zapętl dowolny fragment piosenki albo filmu z YouTube, puść go wolniej i nagraj każde podejście. Aplikacja do nauki choreografii na iPhone’a i Androida.',
   },
   nav: { language: 'Język', skip: 'Przejdź do treści' },
   hero: {
@@ -39,7 +39,7 @@ export const pl: Dict = {
     items: [
       { title: 'Pętla bez końca', body: 'Fragment leci w kółko, dopóki go nie zatrzymasz. Tańczysz dalej, zamiast co chwilę przewijać.' },
       { title: 'Dokładne tempo', body: 'Pół tempa na nowe kroki, prawie pełne tuż przed występem. W Pro ustawisz je co 0,05×.' },
-      { title: 'Lustrzane odbicie', body: 'Odwróć film jak w lustrze i tańcz razem z nim, tak jak za instruktorem na sali.' },
+      { title: 'Lustrzane odbicie', body: 'Odwróć jak w lustrze swoje nagrania i filmy z telefonu i tańcz razem z nimi, jak przed lustrem na sali.' },
       { title: 'Najwyższa jakość', body: 'W Pro nagrywasz w najwyższej jakości, żeby twój taniec wyglądał na nagraniu jak najlepiej.' },
       { title: 'Zostaje w telefonie', body: 'Twoje nagrania i filmy nigdzie nie są wysyłane.' },
     ],

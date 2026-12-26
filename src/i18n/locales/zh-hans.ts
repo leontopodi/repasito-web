@@ -5,7 +5,7 @@ export const zhHans: Dict = {
     storeName: 'RePasito：舞蹈练习',
     title: 'RePasito：舞蹈练习｜循环、慢放、录像，扒舞更快',
     description:
-      '把歌曲或 YouTube 视频里的任意一段单独循环、放慢、镜面翻转，每一遍都录下来。学编舞、扒舞用的舞蹈练习 App，支持 iPhone 和 Android。',
+      '把歌曲或 YouTube 视频里的任意一段单独循环、放慢，每一遍都录下来。学编舞、扒舞用的舞蹈练习 App，支持 iPhone 和 Android。',
   },
   nav: { language: '语言', skip: '跳到正文' },
   hero: {
@@ -39,7 +39,7 @@ export const zhHans: Dict = {
     items: [
       { title: '循环到你喊停', body: '这一段会一直循环，直到你停下来。不用每次跑回去倒带，接着跳就行。' },
       { title: '速度刚刚好', body: '新动作用 0.5 倍速，上台前接近原速。Pro 可以按 0.05 倍一档微调。' },
-      { title: '镜面翻转', body: '把视频镜面翻转，就像在练功房对着镜子跟老师跳。' },
+      { title: '镜面翻转', body: '录的视频和从手机导入的视频都能镜面翻转，就像在练功房对着镜子跳。' },
       { title: '最高画质', body: 'Pro 用最高画质录制，每一遍都把你的舞拍得清清楚楚。' },
       { title: '只存在你的手机里', body: '录的视频和导入的视频都不会上传到任何地方。' },
     ],

@@ -20,7 +20,7 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     `# ${SITE.storeName}`,
     '',
-    `> RePasito is a mobile app for practising dance choreography from any song or video: loop a section, slow it down (0.25x to 2x), mirror the reference video, and record every take. It runs on iPhone${SITE.playEnabled ? ' and Android' : ''}. The download is free; Pro is an optional subscription and is free for the first 3 practice days. Recordings stay on the device.`,
+    `> RePasito is a mobile app for practising dance choreography from any song or video: loop a section, slow it down (0.25x to 2x) and record every take. Recordings and videos imported from the phone can be mirrored. It runs on iPhone${SITE.playEnabled ? ' and Android' : ''}. The download is free; Pro is an optional subscription and is free for the first 3 practice days. Recordings stay on the device.`,
     '',
     'Key facts:',
     '',

@@ -5,7 +5,7 @@ export const en: Dict = {
     storeName: 'RePasito: Dance Practice',
     title: 'RePasito: Dance Practice App – Loop, Slow Down & Record',
     description:
-      'Loop any part of a song or YouTube video, slow it down, mirror it and record every take. The dance practice app for learning choreography on iPhone and Android.',
+      'Loop any part of a song or YouTube video, slow it down and record every take. The dance practice app for learning choreography on iPhone and Android.',
   },
   nav: { language: 'Language', skip: 'Skip to content' },
   hero: {
@@ -39,7 +39,7 @@ export const en: Dict = {
     items: [
       { title: 'Loops that keep going', body: 'The section repeats until you stop, so you keep dancing instead of tapping replay.' },
       { title: 'Exact speed', body: 'Half speed for new steps, almost full speed before the show. Pro adjusts speed in 0.05× steps.' },
-      { title: 'Mirror', body: 'Flip the reference video so you can follow it like a teacher in the studio mirror.' },
+      { title: 'Mirror', body: 'Flip your recordings and the videos you import from your phone, so you can follow them like in the studio mirror.' },
       { title: 'Highest quality', body: 'Pro records in the highest quality, so your dancing looks sharp in every take.' },
       { title: 'Stays on your phone', body: 'Your recordings and imported videos are not uploaded anywhere.' },
     ],
