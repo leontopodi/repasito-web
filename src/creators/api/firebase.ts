@@ -106,7 +106,7 @@ function createApi(functions: Functions): CreatorsApi {
     };
   };
   return {
-    dashboard: (period) => call<{ period: string }, Awaited<ReturnType<CreatorsApi['dashboard']>>>('creatorDashboard')({ period }),
+    dashboard: (period, locale) => call<{ period: string; locale: string }, Awaited<ReturnType<CreatorsApi['dashboard']>>>('creatorDashboard')({ period, locale }),
     adminList: () => call<Record<string, never>, Awaited<ReturnType<CreatorsApi['adminList']>>>('creatorAdminList')({}),
     adminCheckCode: (code) => call<{ code: string }, Awaited<ReturnType<CreatorsApi['adminCheckCode']>>>('creatorAdminCheckCode')({ code }),
     adminCreate: (input) => call<typeof input, Awaited<ReturnType<CreatorsApi['adminCreate']>>>('creatorAdminCreate')(input),

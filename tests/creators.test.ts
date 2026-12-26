@@ -196,18 +196,34 @@ describe('admin page state', () => {
   });
   it('states the follower deal the apps deliver: the discount alone while there is no free week', () => {
     expect(CREATOR_OFFER).toEqual({ trialDays: 0, percent: 20 });
-    expect(offerSentence(CREATOR_OFFER, CREATOR_COPY.en.offer, CREATOR_COPY.en.offerNoTrial)).toBe('Your followers get 20% off their first year of the yearly plan.');
-    expect(offerSentence({ trialDays: 7, percent: 20 }, CREATOR_COPY.en.offer, CREATOR_COPY.en.offerNoTrial)).toBe('Your followers get 7 days free, then 20% off their first year.');
+    expect(offerSentence(CREATOR_OFFER, CREATOR_COPY.en.inviteOffer, CREATOR_COPY.en.inviteOfferNoTrial)).toBe('Get 20% off your first year of the yearly plan.');
+    expect(offerSentence({ trialDays: 7, percent: 20 }, CREATOR_COPY.en.inviteOffer, CREATOR_COPY.en.inviteOfferNoTrial)).toBe('Get 7 days free, then 20% off your first year.');
     expect(followerDeal(CREATOR_OFFER)).toBe('20% off their first year of the yearly plan');
     expect(followerDeal({ trialDays: 7, percent: 20 })).toBe('7 days free, then 20% off their first year');
   });
-  it('has a deal sentence with one percent placeholder and no days in every language', () => {
+  it('has an invite sentence with one percent placeholder and no days in every language', () => {
     for (const [locale, copy] of Object.entries(CREATOR_COPY)) {
-      for (const sentence of [copy.offerNoTrial, copy.inviteOfferNoTrial]) {
-        expect(sentence.match(/\{percent\}/g), locale).toHaveLength(1);
-        expect(sentence, locale).not.toContain('{days}');
-      }
+      expect(copy.inviteOfferNoTrial.match(/\{percent\}/g), locale).toHaveLength(1);
+      expect(copy.inviteOfferNoTrial, locale).not.toContain('{days}');
     }
+  });
+  it('keeps the creator\'s terms out of the page\'s own wording: the backend states them', () => {
+    for (const [locale, copy] of Object.entries(CREATOR_COPY)) {
+      expect(Object.keys(copy).filter((key) => ['share12', 'offer', 'offerNoTrial', 'readyNote', 'pendingNote'].includes(key)), locale).toEqual([]);
+      // No sentence of the creator area carries a percentage or a payout rule.
+      const creatorArea = Object.entries(copy).filter(([key]) => !key.startsWith('invite')).map(([, text]) => text).join(' ');
+      expect(creatorArea, locale).not.toMatch(/\{percent\}|%/);
+    }
+  });
+  it('words the page with the screenshots in every language', () => {
+    for (const [locale, copy] of Object.entries(CREATOR_COPY)) {
+      for (const key of ['assetsTitle', 'assetsBody', 'assetsOpen', 'assetsBack', 'assetsLanguage', 'assetsArrows', 'assetsClean', 'assetsRecording', 'assetsScreenshots', 'assetsDownload', 'assetsPreparing'] as const) {
+        expect(copy[key].trim().length, `${locale}.${key}`).toBeGreaterThan(0);
+      }
+      expect(copy.assetsVersion.match(/\{version\}/g), locale).toHaveLength(1);
+    }
+    expect(CREATOR_COPY['es-es'].assetsBody).toContain('vídeos');
+    expect(CREATOR_COPY.es.assetsBody).toContain('videos');
   });
   it('carries the address of a sign-in link in the fragment of the page it returns to', () => {
     const returnUrl = withSignInEmail('https://repasito.app/creators/', ' Bob+Salsa@Example.com ');
@@ -229,12 +245,15 @@ describe('demo backend', () => {
     const backend = createDemoBackend(now, 0);
     const sessions: (Session | null)[] = [];
     backend.auth.subscribe((session) => sessions.push(session));
-    await expect(backend.api.dashboard('month')).rejects.toMatchObject({ code: 'unauthenticated' });
+    await expect(backend.api.dashboard('month', 'en')).rejects.toMatchObject({ code: 'unauthenticated' });
     await backend.auth.sendSignInLink('Bob@Example.com', 'https://repasito.app/creators/');
     await backend.auth.openDemoLink?.();
     expect(sessions).toEqual([null, BOB]);
-    const all = await backend.api.dashboard('all');
+    const all = await backend.api.dashboard('all', 'en');
     expect(all.creator?.code).toBe('SALSABOB');
+    // A creator's own page gets the sentences that state their terms; the demo's are stand-ins.
+    expect(Object.keys(all.terms ?? {}).sort()).toEqual(['offer', 'pendingNote', 'readyNote', 'share']);
+    expect(JSON.stringify(all.terms)).not.toMatch(/%/);
     expect(all.followers).toEqual({ added: 148, trials: 61, subscribed: 23, refunded: 1 });
     expect(all.weekly).toHaveLength(8);
     expect(all.weekly.reduce((sum, week) => sum + week.count, 0)).toBe(23);
@@ -245,7 +264,8 @@ describe('demo backend', () => {
     const backend = createDemoBackend(now, 0);
     await backend.auth.sendSignInLink('nobody@example.com', 'x');
     await backend.auth.openDemoLink?.();
-    expect((await backend.api.dashboard('month')).creator).toBeNull();
+    const unknown = await backend.api.dashboard('month', 'en');
+    expect([unknown.creator, unknown.terms]).toEqual([null, undefined]);
   });
   it('adds a creator, refuses duplicates and keeps totals consistent', async () => {
     const backend = createDemoBackend(now, 0);
@@ -255,13 +275,14 @@ describe('demo backend', () => {
     expect(await backend.api.adminCheckCode('salsa bob')).toEqual({ code: 'SALSABOB', available: false, reason: 'taken' });
     expect(await backend.api.adminCheckCode('rp-7k2m9')).toMatchObject({ available: false, reason: 'invite_form' });
     expect(await backend.api.adminCheckCode('tangomia')).toEqual({ code: 'TANGOMIA', available: true });
-    const input = { code: 'tangomia', name: 'Mia', email: 'Mia@Example.com', instagram: 'tangomia', sharePercent: 40 };
+    const input = { code: 'tangomia', name: 'Mia', email: 'Mia@Example.com', instagram: 'tangomia', sharePercent: 40, style: 'bachata' } as const;
     const created = await backend.api.adminCreate(input);
     expect(created.invitedAt).toBeNull();
     const invitation = await backend.api.adminSendInvitation(created.id);
     expect([invitation.status, invitation.invitedAt]).toEqual(['sent', now()]);
     expect((await backend.api.adminGet(created.id)).creator.invitedAt).toBe(now());
-    expect(created).toMatchObject({ id: 'tangomia', code: 'TANGOMIA', email: 'mia@example.com', state: 'active', sharePercent: 40, owedCents: 0 });
+    expect(created).toMatchObject({ id: 'tangomia', code: 'TANGOMIA', email: 'mia@example.com', state: 'active', sharePercent: 40, style: 'bachata', owedCents: 0 });
+    expect((await backend.api.adminUpdate(created.id, { style: 'salsa' })).style).toBe('salsa');
     await expect(backend.api.adminCreate(input)).rejects.toBeInstanceOf(ApiError);
     expect((await backend.api.adminList()).creators).toHaveLength(5);
   });

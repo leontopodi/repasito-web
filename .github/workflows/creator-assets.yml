@@ -1,23 +1,27 @@
 name: Creator assets
 
-# Draws one creator's "show your followers" screenshots and recordings (see creator-assets/README.md),
-# stores them with the "creator-assets" release, and rebuilds the site so they are served from it.
+# Draws creators' "show your followers" screenshots and recordings (see creator-assets/README.md), stores them
+# with the "creator-assets" release, and rebuilds the site so they are served from it.
+# Every hour it draws what is missing for the creators in the backend's public directory.
+# Started by hand with a code, it draws that one creator, in the directory or not.
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       code:
-        description: The creator's code, e.g. SALSABOB
-        required: true
+        description: One creator's code, e.g. SALSABOB. Empty draws whatever is missing.
+        default: ''
       name:
-        description: The creator's name as the app shows it, e.g. Bob
-        required: true
+        description: With a code, the creator's name as the app shows it, e.g. Bob
+        default: ''
       style:
-        description: Dance style for the songs on the home screen
-        required: true
+        description: With a code, the dance style for the songs on the home screen
         type: choice
-        options: [bachata, salsa, mixed]
+        options: [mixed, bachata, salsa]
+        default: mixed
       lang:
-        description: Languages, comma-separated, or "all"
+        description: With a code, languages, comma-separated, or "all"
         default: all
 
 permissions:
@@ -25,13 +29,13 @@ permissions:
   actions: write # starts the site deploy
 
 concurrency:
-  group: creator-assets-${{ inputs.code }}
-  cancel-in-progress: true
+  group: creator-assets
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: creator-assets
@@ -42,6 +46,8 @@ jobs:
       NAME: ${{ inputs.name }}
       STYLE: ${{ inputs.style }}
       LANGUAGES: ${{ inputs.lang }}
+      DIRECTORY_URL: ${{ vars.CREATOR_DIRECTORY_URL || 'https://europe-west1-rebailamos.cloudfunctions.net/creatorDirectory' }}
+      SITE_URL: https://repasito.app
     steps:
       - uses: actions/checkout@v4
 
@@ -51,22 +57,44 @@ jobs:
           cache: npm
           cache-dependency-path: creator-assets/package-lock.json
 
+      # Needs no packages: most hourly runs end here.
+      - name: See who needs a set
+        id: plan
+        run: |
+          if [ -n "$CODE" ]; then
+            echo "work=one" >> "$GITHUB_OUTPUT"
+          else
+            plan="$(node bin/sync.mjs --directory "$DIRECTORY_URL" --site "$SITE_URL" --plan)"
+            echo "$plan"
+            if [ "$(node -p 'JSON.parse(process.argv[1]).now.length' "$plan")" = "0" ]; then echo "work=none" >> "$GITHUB_OUTPUT"; else echo "work=missing" >> "$GITHUB_OUTPUT"; fi
+          fi
+
       - name: Install ffmpeg
+        if: steps.plan.outputs.work != 'none'
         run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
 
-      - run: npm ci
-      - run: npm test
+      - if: steps.plan.outputs.work != 'none'
+        run: npm ci && npm test
 
-      - name: Draw
+      - name: Draw one creator
+        if: steps.plan.outputs.work == 'one'
         run: node bin/creator-assets.mjs --code "$CODE" --name "$NAME" --style "$STYLE" --lang "$LANGUAGES" --out out
 
+      - name: Draw what is missing
+        if: steps.plan.outputs.work == 'missing'
+        run: node bin/sync.mjs --directory "$DIRECTORY_URL" --site "$SITE_URL" --out out
+
       - name: Store with the release
+        if: steps.plan.outputs.work != 'none'
         run: |
-          folder="$(ls out)"
-          tar -C out -cf "$folder.tar" "$folder"
           gh release view creator-assets >/dev/null 2>&1 || gh release create creator-assets --title "Creator assets" \
             --notes "Screenshots and recordings drawn for creators by the Creator assets workflow, one file per creator. The site build unpacks them into /creator-media/."
-          gh release upload creator-assets "$folder.tar" --clobber
+          for folder in out/*/; do
+            name="$(basename "$folder")"
+            tar -C out -cf "$name.tar" "$name"
+            gh release upload creator-assets "$name.tar" --clobber
+          done
 
       - name: Rebuild the site
+        if: steps.plan.outputs.work != 'none'
         run: gh workflow run deploy.yml --ref main

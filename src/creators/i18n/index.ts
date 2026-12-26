@@ -31,8 +31,6 @@ export interface CreatorCopy {
   hi: string;
   subtitle: string;
   yourCode: string;
-  offer: string;
-  offerNoTrial: string;
   bioLink: string;
   copyLink: string;
   copyCode: string;
@@ -40,9 +38,7 @@ export interface CreatorCopy {
   pausedNotice: string;
   endedNotice: string;
   ready: string;
-  readyNote: string;
   pending: string;
-  pendingNote: string;
   paidOut: string;
   followers: string;
   thisMonth: string;
@@ -60,7 +56,6 @@ export interface CreatorCopy {
   paid: string;
   due: string;
   open: string;
-  share12: string;
   totalsNote: string;
   loadFailed: string;
   retry: string;
@@ -69,6 +64,19 @@ export interface CreatorCopy {
   inviteOffer: string;
   inviteOfferNoTrial: string;
   inviteAfterInstall: string;
+  /** The page with a creator's screenshots and recordings. */
+  assetsTitle: string;
+  assetsBody: string;
+  assetsOpen: string;
+  assetsBack: string;
+  assetsLanguage: string;
+  assetsArrows: string;
+  assetsClean: string;
+  assetsRecording: string;
+  assetsScreenshots: string;
+  assetsDownload: string;
+  assetsPreparing: string;
+  assetsVersion: string;
 }
 
 const en: CreatorCopy = {
@@ -101,8 +109,6 @@ const en: CreatorCopy = {
   hi: 'Hi {name}',
   subtitle: 'Your code and what it has earned you.',
   yourCode: 'Your code',
-  offer: 'Your followers get {days} days free, then {percent}% off their first year.',
-  offerNoTrial: 'Your followers get {percent}% off their first year of the yearly plan.',
   bioLink: 'Link for your bio',
   copyLink: 'Copy link',
   copyCode: 'Copy code',
@@ -110,9 +116,7 @@ const en: CreatorCopy = {
   pausedNotice: "Your code is paused. New followers can't add it right now.",
   endedNotice: 'Your code has ended. What you earned stays here.',
   ready: 'Ready to pay out',
-  readyNote: 'Paid with your next monthly statement.',
   pending: 'Pending',
-  pendingNote: 'Inside the 14-day refund window',
   paidOut: 'Paid out so far',
   followers: 'Your followers',
   thisMonth: 'This month',
@@ -130,7 +134,6 @@ const en: CreatorCopy = {
   paid: 'Paid',
   due: 'Due',
   open: 'This month',
-  share12: "You earn {percent}% of what RePasito receives after tax and store fees, for each subscriber's first 12 months.",
   totalsNote: 'Totals only. Nobody sees who your followers are. Updated every hour.',
   loadFailed: "We couldn't load your numbers. Check your connection.",
   retry: 'Retry',
@@ -139,6 +142,18 @@ const en: CreatorCopy = {
   inviteOffer: 'Get {days} days free, then {percent}% off your first year.',
   inviteOfferNoTrial: 'Get {percent}% off your first year of the yearly plan.',
   inviteAfterInstall: 'After installing, tap this link again, or enter the code under View plans.',
+  assetsTitle: 'Show your followers',
+  assetsBody: 'Screenshots and a screen recording that show where to enter your code. Post them or use them in your videos.',
+  assetsOpen: 'See them',
+  assetsBack: 'Back to your numbers',
+  assetsLanguage: 'Language in the pictures',
+  assetsArrows: 'With arrows',
+  assetsClean: 'Without arrows',
+  assetsRecording: 'Screen recording',
+  assetsScreenshots: 'Screenshots',
+  assetsDownload: 'Download',
+  assetsPreparing: 'Your pictures are being made. Check again in about an hour.',
+  assetsVersion: 'Drawn from app version {version}.',
 };
 
 const es: CreatorCopy = {
@@ -171,8 +186,6 @@ const es: CreatorCopy = {
   hi: 'Hola, {name}',
   subtitle: 'Tu código y lo que has ganado con él.',
   yourCode: 'Tu código',
-  offer: 'Tus seguidores reciben {days} días gratis y luego {percent}% de descuento en su primer año.',
-  offerNoTrial: 'Tus seguidores reciben {percent}% de descuento en su primer año del plan anual.',
   bioLink: 'Enlace para tu bio',
   copyLink: 'Copiar enlace',
   copyCode: 'Copiar código',
@@ -180,9 +193,7 @@ const es: CreatorCopy = {
   pausedNotice: 'Tu código está en pausa. Por ahora nadie nuevo puede agregarlo.',
   endedNotice: 'Tu código terminó. Lo que ganaste sigue aquí.',
   ready: 'Listo para pagarte',
-  readyNote: 'Se paga con tu próximo estado mensual.',
   pending: 'Pendiente',
-  pendingNote: 'Dentro de los 14 días de reembolso',
   paidOut: 'Pagado hasta ahora',
   followers: 'Tus seguidores',
   thisMonth: 'Este mes',
@@ -200,7 +211,6 @@ const es: CreatorCopy = {
   paid: 'Pagado',
   due: 'Por pagar',
   open: 'Este mes',
-  share12: 'Ganas el {percent}% de lo que recibe RePasito después de impuestos y comisiones de la tienda, durante los primeros 12 meses de cada suscriptor.',
   totalsNote: 'Solo totales. Nadie ve quiénes son tus seguidores. Se actualiza cada hora.',
   loadFailed: 'No pudimos cargar tus números. Revisa tu conexión.',
   retry: 'Reintentar',
@@ -209,6 +219,18 @@ const es: CreatorCopy = {
   inviteOffer: 'Recibe {days} días gratis y luego {percent}% de descuento en tu primer año.',
   inviteOfferNoTrial: 'Recibe {percent}% de descuento en tu primer año del plan anual.',
   inviteAfterInstall: 'Después de instalar, toca este enlace otra vez o escribe el código en Ver planes.',
+  assetsTitle: 'Muéstraselo a tus seguidores',
+  assetsBody: 'Capturas y una grabación de pantalla que muestran dónde escribir tu código. Publícalas o úsalas en tus videos.',
+  assetsOpen: 'Verlas',
+  assetsBack: 'Volver a tus números',
+  assetsLanguage: 'Idioma de las imágenes',
+  assetsArrows: 'Con flechas',
+  assetsClean: 'Sin flechas',
+  assetsRecording: 'Grabación de pantalla',
+  assetsScreenshots: 'Capturas de pantalla',
+  assetsDownload: 'Descargar',
+  assetsPreparing: 'Estamos preparando tus imágenes. Vuelve a mirar en una hora, más o menos.',
+  assetsVersion: 'Hechas con la versión {version} de la app.',
 };
 
 const esEs: CreatorCopy = {
@@ -222,13 +244,11 @@ const esEs: CreatorCopy = {
   endedNotice: 'Tu código ha terminado. Lo que has ganado sigue aquí.',
   added: 'Añadieron tu código',
   statements: 'Extractos',
-  readyNote: 'Se paga con tu próximo extracto mensual.',
   loadFailed: 'No hemos podido cargar tus números. Revisa tu conexión.',
   inviteTitle: 'Te han invitado a RePasito',
   inviteOffer: 'Consigue {days} días gratis y luego un {percent}% de descuento en tu primer año.',
   inviteOfferNoTrial: 'Consigue un {percent}% de descuento en tu primer año del plan anual.',
-  offer: 'Tus seguidores consiguen {days} días gratis y luego un {percent}% de descuento en su primer año.',
-  offerNoTrial: 'Tus seguidores consiguen un {percent}% de descuento en su primer año del plan anual.',
+  assetsBody: 'Capturas y una grabación de pantalla que muestran dónde escribir tu código. Publícalas o úsalas en tus vídeos.',
 };
 
 const ptBr: CreatorCopy = {
@@ -261,8 +281,6 @@ const ptBr: CreatorCopy = {
   hi: 'Oi, {name}',
   subtitle: 'Seu código e o que ele já rendeu para você.',
   yourCode: 'Seu código',
-  offer: 'Seus seguidores ganham {days} dias grátis e depois {percent}% de desconto no primeiro ano.',
-  offerNoTrial: 'Seus seguidores ganham {percent}% de desconto no primeiro ano do plano anual.',
   bioLink: 'Link para a sua bio',
   copyLink: 'Copiar link',
   copyCode: 'Copiar código',
@@ -270,9 +288,7 @@ const ptBr: CreatorCopy = {
   pausedNotice: 'Seu código está pausado. Por enquanto, novos seguidores não podem adicioná-lo.',
   endedNotice: 'Seu código foi encerrado. O que você ganhou continua aqui.',
   ready: 'Pronto para pagamento',
-  readyNote: 'Pago com seu próximo extrato mensal.',
   pending: 'Pendente',
-  pendingNote: 'Dentro dos 14 dias de reembolso',
   paidOut: 'Pago até agora',
   followers: 'Seus seguidores',
   thisMonth: 'Este mês',
@@ -290,7 +306,6 @@ const ptBr: CreatorCopy = {
   paid: 'Pago',
   due: 'A pagar',
   open: 'Este mês',
-  share12: 'Você ganha {percent}% do que o RePasito recebe depois de impostos e taxas da loja, nos primeiros 12 meses de cada assinante.',
   totalsNote: 'Apenas totais. Ninguém vê quem são seus seguidores. Atualizado a cada hora.',
   loadFailed: 'Não foi possível carregar seus números. Verifique sua conexão.',
   retry: 'Tentar de novo',
@@ -299,6 +314,18 @@ const ptBr: CreatorCopy = {
   inviteOffer: 'Ganhe {days} dias grátis e depois {percent}% de desconto no primeiro ano.',
   inviteOfferNoTrial: 'Ganhe {percent}% de desconto no primeiro ano do plano anual.',
   inviteAfterInstall: 'Depois de instalar, toque neste link de novo ou digite o código em Ver planos.',
+  assetsTitle: 'Mostre aos seus seguidores',
+  assetsBody: 'Capturas e uma gravação de tela que mostram onde digitar o seu código. Publique ou use nos seus vídeos.',
+  assetsOpen: 'Ver',
+  assetsBack: 'Voltar aos seus números',
+  assetsLanguage: 'Idioma das imagens',
+  assetsArrows: 'Com setas',
+  assetsClean: 'Sem setas',
+  assetsRecording: 'Gravação de tela',
+  assetsScreenshots: 'Capturas de tela',
+  assetsDownload: 'Baixar',
+  assetsPreparing: 'Suas imagens estão sendo preparadas. Volte em cerca de uma hora.',
+  assetsVersion: 'Feitas com a versão {version} do app.',
 };
 
 const fr: CreatorCopy = {
@@ -331,8 +358,6 @@ const fr: CreatorCopy = {
   hi: 'Bonjour {name}',
   subtitle: "Votre code et ce qu'il vous a rapporté.",
   yourCode: 'Votre code',
-  offer: 'Vos abonnés reçoivent {days} jours gratuits, puis {percent} % de réduction la première année.',
-  offerNoTrial: 'Vos abonnés reçoivent {percent} % de réduction sur la première année du forfait annuel.',
   bioLink: 'Lien pour votre bio',
   copyLink: 'Copier le lien',
   copyCode: 'Copier le code',
@@ -340,9 +365,7 @@ const fr: CreatorCopy = {
   pausedNotice: "Votre code est en pause. Personne ne peut l'ajouter pour le moment.",
   endedNotice: 'Votre code est terminé. Vos gains restent ici.',
   ready: 'Prêt à être versé',
-  readyNote: 'Versé avec votre prochain relevé mensuel.',
   pending: 'En attente',
-  pendingNote: 'Pendant les 14 jours de remboursement',
   paidOut: 'Déjà versé',
   followers: 'Vos abonnés',
   thisMonth: 'Ce mois-ci',
@@ -360,7 +383,6 @@ const fr: CreatorCopy = {
   paid: 'Versé',
   due: 'À verser',
   open: 'Ce mois-ci',
-  share12: 'Vous gagnez {percent} % de ce que RePasito reçoit après taxes et frais de boutique, pendant les 12 premiers mois de chaque abonné.',
   totalsNote: 'Totaux uniquement. Personne ne voit qui sont vos abonnés. Mis à jour toutes les heures.',
   loadFailed: "Vos chiffres n'ont pas pu être chargés. Vérifiez votre connexion.",
   retry: 'Réessayer',
@@ -369,6 +391,18 @@ const fr: CreatorCopy = {
   inviteOffer: 'Profitez de {days} jours gratuits, puis de {percent} % de réduction la première année.',
   inviteOfferNoTrial: 'Profitez de {percent} % de réduction sur la première année du forfait annuel.',
   inviteAfterInstall: "Après l'installation, touchez à nouveau ce lien ou saisissez le code dans Voir les offres.",
+  assetsTitle: 'Montrez-le à vos abonnés',
+  assetsBody: 'Des captures et un enregistrement d\'écran qui montrent où saisir votre code. Publiez-les ou utilisez-les dans vos vidéos.',
+  assetsOpen: 'Les voir',
+  assetsBack: 'Retour à vos chiffres',
+  assetsLanguage: 'Langue des images',
+  assetsArrows: 'Avec flèches',
+  assetsClean: 'Sans flèches',
+  assetsRecording: 'Enregistrement d\'écran',
+  assetsScreenshots: 'Captures d\'écran',
+  assetsDownload: 'Télécharger',
+  assetsPreparing: 'Vos images sont en préparation. Revenez dans une heure environ.',
+  assetsVersion: 'Réalisées avec la version {version} de l\'app.',
 };
 
 const it: CreatorCopy = {
@@ -401,8 +435,6 @@ const it: CreatorCopy = {
   hi: 'Ciao {name}',
   subtitle: 'Il tuo codice e quanto ti ha fatto guadagnare.',
   yourCode: 'Il tuo codice',
-  offer: 'I tuoi follower ricevono {days} giorni gratis, poi il {percent}% di sconto sul primo anno.',
-  offerNoTrial: 'I tuoi follower ricevono il {percent}% di sconto sul primo anno del piano annuale.',
   bioLink: 'Link per la tua bio',
   copyLink: 'Copia link',
   copyCode: 'Copia codice',
@@ -410,9 +442,7 @@ const it: CreatorCopy = {
   pausedNotice: 'Il tuo codice è in pausa. Per ora nessuno può aggiungerlo.',
   endedNotice: 'Il tuo codice è terminato. Quello che hai guadagnato resta qui.',
   ready: 'Pronto per il pagamento',
-  readyNote: 'Pagato con il prossimo estratto mensile.',
   pending: 'In attesa',
-  pendingNote: 'Entro i 14 giorni di rimborso',
   paidOut: 'Pagato finora',
   followers: 'I tuoi follower',
   thisMonth: 'Questo mese',
@@ -430,7 +460,6 @@ const it: CreatorCopy = {
   paid: 'Pagato',
   due: 'Da pagare',
   open: 'Questo mese',
-  share12: 'Guadagni il {percent}% di quanto riceve RePasito dopo tasse e commissioni dello store, per i primi 12 mesi di ogni abbonato.',
   totalsNote: 'Solo totali. Nessuno vede chi sono i tuoi follower. Aggiornato ogni ora.',
   loadFailed: 'Non siamo riusciti a caricare i tuoi numeri. Controlla la connessione.',
   retry: 'Riprova',
@@ -439,6 +468,18 @@ const it: CreatorCopy = {
   inviteOffer: 'Ottieni {days} giorni gratis, poi il {percent}% di sconto sul primo anno.',
   inviteOfferNoTrial: 'Ottieni il {percent}% di sconto sul primo anno del piano annuale.',
   inviteAfterInstall: "Dopo l'installazione, tocca di nuovo questo link o inserisci il codice in Vedi i piani.",
+  assetsTitle: 'Mostralo ai tuoi follower',
+  assetsBody: 'Screenshot e una registrazione dello schermo che mostrano dove inserire il tuo codice. Pubblicali o usali nei tuoi video.',
+  assetsOpen: 'Guardali',
+  assetsBack: 'Torna ai tuoi numeri',
+  assetsLanguage: 'Lingua delle immagini',
+  assetsArrows: 'Con frecce',
+  assetsClean: 'Senza frecce',
+  assetsRecording: 'Registrazione dello schermo',
+  assetsScreenshots: 'Screenshot',
+  assetsDownload: 'Scarica',
+  assetsPreparing: 'Stiamo preparando le tue immagini. Riprova tra un\'ora circa.',
+  assetsVersion: 'Realizzate con la versione {version} dell\'app.',
 };
 
 const de: CreatorCopy = {
@@ -471,8 +512,6 @@ const de: CreatorCopy = {
   hi: 'Hallo {name}',
   subtitle: 'Dein Code und was er dir eingebracht hat.',
   yourCode: 'Dein Code',
-  offer: 'Deine Follower bekommen {days} Tage gratis, danach {percent} % Rabatt im ersten Jahr.',
-  offerNoTrial: 'Deine Follower bekommen {percent} % Rabatt im ersten Jahr des Jahresplans.',
   bioLink: 'Link für deine Bio',
   copyLink: 'Link kopieren',
   copyCode: 'Code kopieren',
@@ -480,9 +519,7 @@ const de: CreatorCopy = {
   pausedNotice: 'Dein Code ist pausiert. Neue Follower können ihn gerade nicht hinzufügen.',
   endedNotice: 'Dein Code ist beendet. Was du verdient hast, bleibt hier.',
   ready: 'Bereit zur Auszahlung',
-  readyNote: 'Wird mit deiner nächsten Monatsabrechnung ausgezahlt.',
   pending: 'Ausstehend',
-  pendingNote: 'Innerhalb der 14 Tage Erstattungsfrist',
   paidOut: 'Bisher ausgezahlt',
   followers: 'Deine Follower',
   thisMonth: 'Dieser Monat',
@@ -500,7 +537,6 @@ const de: CreatorCopy = {
   paid: 'Ausgezahlt',
   due: 'Offen',
   open: 'Dieser Monat',
-  share12: 'Du bekommst {percent} % von dem, was RePasito nach Steuern und Store-Gebühren erhält, für die ersten 12 Monate jedes Abos.',
   totalsNote: 'Nur Summen. Niemand sieht, wer deine Follower sind. Stündlich aktualisiert.',
   loadFailed: 'Deine Zahlen konnten nicht geladen werden. Prüfe deine Verbindung.',
   retry: 'Erneut versuchen',
@@ -509,6 +545,18 @@ const de: CreatorCopy = {
   inviteOffer: 'Hol dir {days} Tage gratis, danach {percent} % Rabatt im ersten Jahr.',
   inviteOfferNoTrial: 'Hol dir {percent} % Rabatt im ersten Jahr des Jahresplans.',
   inviteAfterInstall: 'Tippe nach der Installation noch einmal auf diesen Link oder gib den Code unter Abos ansehen ein.',
+  assetsTitle: 'Zeig es deinen Followern',
+  assetsBody: 'Screenshots und eine Bildschirmaufnahme, die zeigen, wo man deinen Code eingibt. Poste sie oder nutze sie in deinen Videos.',
+  assetsOpen: 'Ansehen',
+  assetsBack: 'Zurück zu deinen Zahlen',
+  assetsLanguage: 'Sprache der Bilder',
+  assetsArrows: 'Mit Pfeilen',
+  assetsClean: 'Ohne Pfeile',
+  assetsRecording: 'Bildschirmaufnahme',
+  assetsScreenshots: 'Screenshots',
+  assetsDownload: 'Herunterladen',
+  assetsPreparing: 'Deine Bilder werden gerade erstellt. Schau in etwa einer Stunde wieder vorbei.',
+  assetsVersion: 'Erstellt mit App-Version {version}.',
 };
 
 const pl: CreatorCopy = {
@@ -541,8 +589,6 @@ const pl: CreatorCopy = {
   hi: 'Cześć, {name}',
   subtitle: 'Twój kod i to, ile dzięki niemu zarobiłeś.',
   yourCode: 'Twój kod',
-  offer: 'Twoi obserwujący dostają {days} dni za darmo, a potem {percent}% zniżki na pierwszy rok.',
-  offerNoTrial: 'Twoi obserwujący dostają {percent}% zniżki na pierwszy rok planu rocznego.',
   bioLink: 'Link do Twojego bio',
   copyLink: 'Kopiuj link',
   copyCode: 'Kopiuj kod',
@@ -550,9 +596,7 @@ const pl: CreatorCopy = {
   pausedNotice: 'Twój kod jest wstrzymany. Nowe osoby nie mogą go teraz dodać.',
   endedNotice: 'Twój kod został zakończony. To, co zarobiłeś, zostaje tutaj.',
   ready: 'Gotowe do wypłaty',
-  readyNote: 'Wypłata z najbliższym rozliczeniem miesięcznym.',
   pending: 'Oczekujące',
-  pendingNote: 'W ciągu 14 dni na zwrot',
   paidOut: 'Wypłacono do tej pory',
   followers: 'Twoi obserwujący',
   thisMonth: 'Ten miesiąc',
@@ -570,7 +614,6 @@ const pl: CreatorCopy = {
   paid: 'Wypłacono',
   due: 'Do wypłaty',
   open: 'Ten miesiąc',
-  share12: 'Dostajesz {percent}% tego, co RePasito otrzymuje po podatkach i prowizji sklepu, przez pierwsze 12 miesięcy każdego subskrybenta.',
   totalsNote: 'Tylko sumy. Nikt nie widzi, kim są Twoi obserwujący. Aktualizacja co godzinę.',
   loadFailed: 'Nie udało się wczytać Twoich liczb. Sprawdź połączenie.',
   retry: 'Spróbuj ponownie',
@@ -579,6 +622,18 @@ const pl: CreatorCopy = {
   inviteOffer: 'Odbierz {days} dni za darmo, a potem {percent}% zniżki na pierwszy rok.',
   inviteOfferNoTrial: 'Odbierz {percent}% zniżki na pierwszy rok planu rocznego.',
   inviteAfterInstall: 'Po instalacji stuknij ten link jeszcze raz albo wpisz kod w Zobacz plany.',
+  assetsTitle: 'Pokaż swoim obserwującym',
+  assetsBody: 'Zrzuty ekranu i nagranie ekranu, które pokazują, gdzie wpisać Twój kod. Opublikuj je albo użyj w swoich filmach.',
+  assetsOpen: 'Zobacz',
+  assetsBack: 'Wróć do swoich liczb',
+  assetsLanguage: 'Język na obrazach',
+  assetsArrows: 'Ze strzałkami',
+  assetsClean: 'Bez strzałek',
+  assetsRecording: 'Nagranie ekranu',
+  assetsScreenshots: 'Zrzuty ekranu',
+  assetsDownload: 'Pobierz',
+  assetsPreparing: 'Twoje obrazy są właśnie przygotowywane. Zajrzyj ponownie za około godzinę.',
+  assetsVersion: 'Przygotowane na podstawie wersji {version} aplikacji.',
 };
 
 const ru: CreatorCopy = {
@@ -611,8 +666,6 @@ const ru: CreatorCopy = {
   hi: 'Привет, {name}',
   subtitle: 'Ваш код и сколько он вам принёс.',
   yourCode: 'Ваш код',
-  offer: 'Ваши подписчики получают {days} дней бесплатно, затем скидку {percent}% на первый год.',
-  offerNoTrial: 'Ваши подписчики получают скидку {percent}% на первый год годового плана.',
   bioLink: 'Ссылка для профиля',
   copyLink: 'Скопировать ссылку',
   copyCode: 'Скопировать код',
@@ -620,9 +673,7 @@ const ru: CreatorCopy = {
   pausedNotice: 'Ваш код на паузе. Сейчас его нельзя добавить.',
   endedNotice: 'Действие вашего кода завершено. Заработанное остаётся здесь.',
   ready: 'Готово к выплате',
-  readyNote: 'Выплата со следующим месячным отчётом.',
   pending: 'В ожидании',
-  pendingNote: 'В течение 14 дней на возврат',
   paidOut: 'Уже выплачено',
   followers: 'Ваши подписчики',
   thisMonth: 'Этот месяц',
@@ -640,7 +691,6 @@ const ru: CreatorCopy = {
   paid: 'Выплачено',
   due: 'К выплате',
   open: 'Этот месяц',
-  share12: 'Вы получаете {percent}% от того, что RePasito получает после налогов и комиссии магазина, за первые 12 месяцев каждой подписки.',
   totalsNote: 'Только итоги. Никто не видит, кто ваши подписчики. Обновляется каждый час.',
   loadFailed: 'Не удалось загрузить данные. Проверьте соединение.',
   retry: 'Повторить',
@@ -649,6 +699,18 @@ const ru: CreatorCopy = {
   inviteOffer: 'Получите {days} дней бесплатно, затем скидку {percent}% на первый год.',
   inviteOfferNoTrial: 'Получите скидку {percent}% на первый год годового плана.',
   inviteAfterInstall: 'После установки нажмите эту ссылку ещё раз или введите код в разделе «Смотреть планы».',
+  assetsTitle: 'Покажите подписчикам',
+  assetsBody: 'Скриншоты и запись экрана, которые показывают, где ввести ваш код. Опубликуйте их или используйте в своих видео.',
+  assetsOpen: 'Посмотреть',
+  assetsBack: 'Назад к вашим данным',
+  assetsLanguage: 'Язык на изображениях',
+  assetsArrows: 'Со стрелками',
+  assetsClean: 'Без стрелок',
+  assetsRecording: 'Запись экрана',
+  assetsScreenshots: 'Скриншоты',
+  assetsDownload: 'Скачать',
+  assetsPreparing: 'Ваши изображения готовятся. Загляните примерно через час.',
+  assetsVersion: 'Сделано по версии приложения {version}.',
 };
 
 const ja: CreatorCopy = {
@@ -681,8 +743,6 @@ const ja: CreatorCopy = {
   hi: '{name}さん、こんにちは',
   subtitle: 'あなたのコードと、これまでの収益です。',
   yourCode: 'あなたのコード',
-  offer: 'フォロワーは{days}日間無料、その後1年目が{percent}%オフになります。',
-  offerNoTrial: 'フォロワーは年間プランの1年目が{percent}%オフになります。',
   bioLink: 'プロフィール用リンク',
   copyLink: 'リンクをコピー',
   copyCode: 'コードをコピー',
@@ -690,9 +750,7 @@ const ja: CreatorCopy = {
   pausedNotice: 'コードは一時停止中です。現在は新しく追加できません。',
   endedNotice: 'コードは終了しました。これまでの収益はここに残ります。',
   ready: '支払い可能',
-  readyNote: '次回の月次明細と一緒に支払われます。',
   pending: '保留中',
-  pendingNote: '14日間の返金期間内',
   paidOut: '支払い済み',
   followers: 'あなたのフォロワー',
   thisMonth: '今月',
@@ -710,7 +768,6 @@ const ja: CreatorCopy = {
   paid: '支払い済み',
   due: '未払い',
   open: '今月',
-  share12: '税金とストア手数料を差し引いたRePasitoの受取額の{percent}%を、各登録者の最初の12か月分受け取れます。',
   totalsNote: '合計のみ表示します。フォロワーが誰かは誰にも見えません。1時間ごとに更新されます。',
   loadFailed: 'データを読み込めませんでした。接続を確認してください。',
   retry: '再試行',
@@ -719,6 +776,18 @@ const ja: CreatorCopy = {
   inviteOffer: '{days}日間無料、その後1年目が{percent}%オフ。',
   inviteOfferNoTrial: '年間プランの1年目が{percent}%オフ。',
   inviteAfterInstall: 'インストール後、このリンクをもう一度タップするか、「プランを見る」でコードを入力してください。',
+  assetsTitle: 'フォロワーに見せよう',
+  assetsBody: 'コードの入力場所がわかるスクリーンショットと画面収録です。そのまま投稿したり、動画に使ったりできます。',
+  assetsOpen: '見る',
+  assetsBack: '数字に戻る',
+  assetsLanguage: '画像の言語',
+  assetsArrows: '矢印あり',
+  assetsClean: '矢印なし',
+  assetsRecording: '画面収録',
+  assetsScreenshots: 'スクリーンショット',
+  assetsDownload: 'ダウンロード',
+  assetsPreparing: '画像を準備しています。1時間ほどしてからもう一度ご確認ください。',
+  assetsVersion: 'アプリのバージョン{version}をもとに作成しています。',
 };
 
 const ko: CreatorCopy = {
@@ -751,8 +820,6 @@ const ko: CreatorCopy = {
   hi: '{name}님, 안녕하세요',
   subtitle: '내 코드와 지금까지의 수익입니다.',
   yourCode: '내 코드',
-  offer: '팔로워는 {days}일 무료 이용 후 첫 1년 {percent}% 할인을 받습니다.',
-  offerNoTrial: '팔로워는 연간 요금제 첫 1년 {percent}% 할인을 받습니다.',
   bioLink: '프로필용 링크',
   copyLink: '링크 복사',
   copyCode: '코드 복사',
@@ -760,9 +827,7 @@ const ko: CreatorCopy = {
   pausedNotice: '코드가 일시 중지되었습니다. 지금은 새로 추가할 수 없습니다.',
   endedNotice: '코드가 종료되었습니다. 지금까지의 수익은 그대로 남습니다.',
   ready: '지급 가능',
-  readyNote: '다음 월간 정산과 함께 지급됩니다.',
   pending: '대기 중',
-  pendingNote: '14일 환불 기간 내',
   paidOut: '지금까지 지급액',
   followers: '내 팔로워',
   thisMonth: '이번 달',
@@ -780,7 +845,6 @@ const ko: CreatorCopy = {
   paid: '지급 완료',
   due: '지급 예정',
   open: '이번 달',
-  share12: '세금과 스토어 수수료를 뺀 RePasito 수령액의 {percent}%를 구독자별 첫 12개월 동안 받습니다.',
   totalsNote: '합계만 표시됩니다. 팔로워가 누구인지는 아무도 볼 수 없습니다. 매시간 업데이트됩니다.',
   loadFailed: '데이터를 불러오지 못했습니다. 연결을 확인하세요.',
   retry: '다시 시도',
@@ -789,6 +853,18 @@ const ko: CreatorCopy = {
   inviteOffer: '{days}일 무료 이용 후 첫 1년 {percent}% 할인.',
   inviteOfferNoTrial: '연간 요금제 첫 1년 {percent}% 할인.',
   inviteAfterInstall: '설치 후 이 링크를 다시 누르거나 플랜 보기에서 코드를 입력하세요.',
+  assetsTitle: '팔로워에게 보여 주세요',
+  assetsBody: '코드를 어디에 입력하는지 보여 주는 스크린샷과 화면 녹화입니다. 그대로 올리거나 영상에 사용하세요.',
+  assetsOpen: '보기',
+  assetsBack: '내 수치로 돌아가기',
+  assetsLanguage: '이미지 언어',
+  assetsArrows: '화살표 포함',
+  assetsClean: '화살표 없음',
+  assetsRecording: '화면 녹화',
+  assetsScreenshots: '스크린샷',
+  assetsDownload: '다운로드',
+  assetsPreparing: '이미지를 준비하고 있습니다. 한 시간쯤 뒤에 다시 확인해 주세요.',
+  assetsVersion: '앱 버전 {version} 기준으로 만들었습니다.',
 };
 
 const zhHans: CreatorCopy = {
@@ -821,8 +897,6 @@ const zhHans: CreatorCopy = {
   hi: '你好，{name}',
   subtitle: '你的代码和它为你带来的收益。',
   yourCode: '你的代码',
-  offer: '你的粉丝可免费使用 {days} 天，之后首年立减 {percent}%。',
-  offerNoTrial: '你的粉丝购买年付方案，首年立减 {percent}%。',
   bioLink: '主页链接',
   copyLink: '复制链接',
   copyCode: '复制代码',
@@ -830,9 +904,7 @@ const zhHans: CreatorCopy = {
   pausedNotice: '你的代码已暂停，目前无法被新用户添加。',
   endedNotice: '你的代码已结束，已获得的收益仍保留在这里。',
   ready: '可支付',
-  readyNote: '随下一份月度结算单支付。',
   pending: '待确认',
-  pendingNote: '处于 14 天退款期内',
   paidOut: '已支付',
   followers: '你的粉丝',
   thisMonth: '本月',
@@ -850,7 +922,6 @@ const zhHans: CreatorCopy = {
   paid: '已支付',
   due: '待支付',
   open: '本月',
-  share12: '在每位订阅者的前 12 个月内，你可获得 RePasito 扣除税费和商店佣金后收入的 {percent}%。',
   totalsNote: '仅显示汇总数据，任何人都看不到你的粉丝是谁。每小时更新。',
   loadFailed: '无法加载数据，请检查网络连接。',
   retry: '重试',
@@ -859,6 +930,18 @@ const zhHans: CreatorCopy = {
   inviteOffer: '免费使用 {days} 天，之后首年立减 {percent}%。',
   inviteOfferNoTrial: '购买年付方案，首年立减 {percent}%。',
   inviteAfterInstall: '安装后再次点按此链接，或在“查看方案”中输入代码。',
+  assetsTitle: '展示给你的粉丝',
+  assetsBody: '截图和一段录屏，展示在哪里输入你的代码。可以直接发布，也可以用在你的视频里。',
+  assetsOpen: '查看',
+  assetsBack: '返回你的数据',
+  assetsLanguage: '图片语言',
+  assetsArrows: '带箭头',
+  assetsClean: '不带箭头',
+  assetsRecording: '录屏',
+  assetsScreenshots: '截图',
+  assetsDownload: '下载',
+  assetsPreparing: '你的图片正在制作中，请大约一小时后再来查看。',
+  assetsVersion: '根据 App {version} 版本绘制。',
 };
 
 export const CREATOR_COPY: Record<LocaleSlug, CreatorCopy> = {

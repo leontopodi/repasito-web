@@ -5,6 +5,7 @@ import type { Backend } from '../api/types';
 import { isEmail } from '../logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, shownDashboard, type CreatorView } from '../logic/creatorMachine';
 import { fill } from '../logic/format';
+import { AssetsView } from './Assets';
 import { DashboardView } from './Dashboard';
 import { Brand, Field, siteUrlOf, Skeleton, useBackend, type ShellProps } from './shared';
 
@@ -12,7 +13,11 @@ interface Props extends ShellProps {
   readonly copy: CreatorCopy;
   /** Path of this page under the base path, e.g. `/es/creators/`. The sign-in link returns here. */
   readonly pagePath: string;
+  /** The page's language as the site names it, e.g. `es-es`. The backend words the creator's terms in it. */
+  readonly locale: string;
 }
+
+const ASSETS_HASH = '#assets';
 
 const RATES_URL = 'https://www.exchangerate-api.com';
 
@@ -32,9 +37,18 @@ export default function CreatorApp(props: Props): JSX.Element {
   );
 }
 
-function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath }: Props & { backend: Backend }): JSX.Element {
+function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath, locale }: Props & { backend: Backend }): JSX.Element {
   const [state, dispatch] = useReducer(creatorReducer, INITIAL_CREATOR_VIEW);
   const [reload, setReload] = useState(0);
+  // The screenshots are a second view of this page, kept in the address so the browser's Back button leaves it.
+  const [assetsOpen, setAssetsOpen] = useState(() => window.location.hash === ASSETS_HASH);
+  useEffect(() => {
+    const sync = (): void => setAssetsOpen(window.location.hash === ASSETS_HASH);
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const openAssets = (): void => { window.location.hash = ASSETS_HASH; window.scrollTo(0, 0); };
+  const closeAssets = (): void => { window.history.replaceState(null, '', window.location.pathname); setAssetsOpen(false); window.scrollTo(0, 0); };
   const siteUrl = siteUrlOf(config, basePath);
   const returnUrl = `${window.location.origin}${basePath}${pagePath}`;
   const siteHost = siteUrl.replace(/^https?:\/\//, '');
@@ -61,13 +75,13 @@ function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath }
     if (!email || !period || (!missing && reload === 0)) return;
     let live = true;
     dispatch({ type: 'loadStarted' });
-    backend.api.dashboard(period).then(
+    backend.api.dashboard(period, locale).then(
       (dashboard) => { if (live) dispatch({ type: 'loaded', period, dashboard }); },
       () => { if (live) dispatch({ type: 'loadFailed' }); },
     );
     return () => { live = false; };
     // `missing` is derived from state this effect fills, so it is read here and not a dependency.
-  }, [backend, email, period, reload]);
+  }, [backend, email, period, reload, locale]);
 
   const send = async (address: string, resend: boolean): Promise<void> => {
     const trimmed = address.trim().toLowerCase();
@@ -149,6 +163,10 @@ function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath }
     );
   }
 
+  if (assetsOpen) {
+    return <>{header}<AssetsView copy={copy} slug={dashboard.creator.slug} locale={locale} basePath={basePath} onBack={closeAssets} /></>;
+  }
+
   return (
     <>
       {header}
@@ -158,7 +176,7 @@ function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath }
       </div>
       {state.failed && <RetryNotice copy={copy} onRetry={() => setReload((count) => count + 1)} />}
       <DashboardView dashboard={dashboard} period={state.period} onPeriod={(next) => dispatch({ type: 'periodChosen', period: next })}
-        copy={copy} htmlLang={htmlLang} offer={config.offer} linksEnabled={config.linksEnabled} siteHost={siteHost} />
+        copy={copy} htmlLang={htmlLang} linksEnabled={config.linksEnabled} siteHost={siteHost} onOpenAssets={openAssets} />
       {footer}
     </>
   );

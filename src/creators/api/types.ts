@@ -6,6 +6,22 @@
 export type Period = 'month' | 'all';
 export type CreatorState = 'active' | 'paused' | 'ended';
 
+/** The dance style picks the songs in a creator's screenshots and recordings. */
+export const DANCE_STYLES = ['bachata', 'salsa', 'mixed'] as const;
+export type DanceStyle = (typeof DANCE_STYLES)[number];
+
+/**
+ * The sentences that state a creator's terms. The backend writes them in the page's language with the numbers
+ * filled in; this repository is public and holds none of them.
+ */
+export interface CreatorTerms {
+  readonly share: string;
+  /** What followers get; `null` while there is no follower deal. */
+  readonly offer: string | null;
+  readonly readyNote: string;
+  readonly pendingNote: string;
+}
+
 export interface CreatorOffer {
   readonly trialDays: number;
   readonly percent: number;
@@ -55,10 +71,13 @@ export interface Dashboard {
   readonly weekly: readonly WeekPoint[];
   readonly statements: readonly Statement[];
   readonly updatedAt: number;
+  /** Present on a creator's own page; the admin's view of a creator has none. */
+  readonly terms?: CreatorTerms;
 }
 
 export interface AdminCreator extends CreatorSummary, Followers {
   readonly email: string;
+  readonly style: DanceStyle;
   /** When the last invitation mail went out; `null` if none has. */
   readonly invitedAt: number | null;
   readonly instagram: string;
@@ -95,6 +114,7 @@ export interface CreatorInput {
   readonly email: string;
   readonly instagram: string;
   readonly sharePercent: number;
+  readonly style: DanceStyle;
 }
 
 /** `sent`: mailed. `failed`: the mail server refused it. `off`: no mailbox is set up. */
@@ -161,7 +181,8 @@ export interface AuthPort {
 }
 
 export interface CreatorsApi {
-  dashboard(period: Period): Promise<Dashboard>;
+  /** `locale` is the page's language: the terms come back in it. */
+  dashboard(period: Period, locale: string): Promise<Dashboard>;
   adminList(): Promise<AdminList>;
   adminCheckCode(code: string): Promise<CodeCheck>;
   adminCreate(input: CreatorInput): Promise<AdminCreator>;
