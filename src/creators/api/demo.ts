@@ -49,7 +49,7 @@ function monthKey(now: number, back: number): string {
 }
 
 function seed(now: number): DemoCreator[] {
-  const base = { sharePercent: 50, invitedAt: Date.UTC(2026, 10, 3), needsAttention: 0 };
+  const base = { sharePercent: 30, invitedAt: Date.UTC(2026, 10, 3), needsAttention: 0 };
   const paid = (id: string, amountCents: number, back: number): Payout => ({ id, amountCents, paidAt: now - back * 30 * 86_400_000, note: 'Bank transfer' });
   return [
     {
@@ -206,9 +206,9 @@ export function createDemoBackend(now: () => number = Date.now, delayMs = 250): 
       const invitedAt = now();
       creators = creators.map((entry) => (entry.id === creator.id ? { ...entry, invitedAt } : entry));
       return {
-        status: 'sent', invitedAt, subject: 'Marcin invited you to RePasito Creators',
-        text: [`Hi ${creator.name},`, 'Marcin invited you to the RePasito creator program.', `Your code: ${creator.code}`,
-          `Your numbers: https://repasito.app/creators\nSign in there with ${creator.email}.`].join('\n\n'),
+        // The real invitation is written and sent by the backend. Demo mode only needs something to show.
+        status: 'sent', invitedAt, subject: 'Demo invitation',
+        text: `Demo invitation for ${creator.name} with the code ${creator.code}.`,
       };
     }),
     adminRecordPayout: (id, amountCents, paidAt, note) => wait(() => {

@@ -2,7 +2,7 @@ import type { JSX, TargetedEvent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { ApiError, type AdminCreator, type CodeCheck, type CodeProblem, type CreatorOffer, type CreatorsApi } from '../api/types';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../logic/code';
-import { formatMoney } from '../logic/format';
+import { followerDeal, formatMoney } from '../logic/format';
 import { CheckIcon, Dialog, Field } from './shared';
 
 const CODE_PROBLEMS: Readonly<Record<CodeProblem, string>> = {
@@ -80,14 +80,15 @@ function DetailsFields({ value, onChange, errors, firstName }: DetailsFieldsProp
 interface AddProps {
   readonly api: CreatorsApi;
   /** The follower deal and bio link once they are live. */
-  readonly offer: CreatorOffer | null;
+  readonly offer: CreatorOffer;
+  readonly linksEnabled: boolean;
   readonly links: (slug: string) => { readonly invite: string };
   readonly onCreated: (creator: AdminCreator) => void;
 }
 
 type CodeStatus = { readonly kind: 'idle' } | { readonly kind: 'checking' } | { readonly kind: 'done'; readonly check: CodeCheck } | { readonly kind: 'failed' };
 
-export function AddCreatorForm({ api, offer, links, onCreated }: AddProps): JSX.Element {
+export function AddCreatorForm({ api, offer, linksEnabled, links, onCreated }: AddProps): JSX.Element {
   const [code, setCode] = useState('');
   const [details, setDetails] = useState<DetailsValue>({ name: '', email: '', instagram: '', share: '' });
   const [status, setStatus] = useState<CodeStatus>({ kind: 'idle' });
@@ -158,12 +159,10 @@ export function AddCreatorForm({ api, offer, links, onCreated }: AddProps): JSX.
           {codeNote}
         </div>
         <DetailsFields value={details} onChange={setDetails} errors={submitted ? errors : null} firstName={firstName} />
-        {offer && (
-          <div class="cx-soft">
-            <div class="cx-stack cx-stack--tight"><span class="cx-label">Their followers get</span><span class="cx-strong">{offer.trialDays} days free, then {offer.percent}% off their first year</span></div>
-            <div class="cx-stack cx-stack--tight"><span class="cx-label">Their link</span><span class="cx-strong cx-break">{links(creatorSlug(normalized || 'code')).invite}</span></div>
-          </div>
-        )}
+        <div class="cx-soft">
+          <div class="cx-stack cx-stack--tight"><span class="cx-label">Their followers get</span><span class="cx-strong">{followerDeal(offer)}</span></div>
+          {linksEnabled && <div class="cx-stack cx-stack--tight"><span class="cx-label">Their link</span><span class="cx-strong cx-break">{links(creatorSlug(normalized || 'code')).invite}</span></div>}
+        </div>
         {saveError && <p class="cx-notice cx-notice--error" role="alert">{saveError}</p>}
         <button type="submit" class="cx-btn cx-btn--primary cx-btn--block" disabled={saving || (submitted && !valid)}>Add creator</button>
       </form>

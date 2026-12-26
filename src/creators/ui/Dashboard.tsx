@@ -1,7 +1,7 @@
 import type { JSX } from 'preact';
 import type { CreatorCopy } from '../i18n';
 import type { CreatorOffer, Dashboard, Period } from '../api/types';
-import { chartBars, fill, formatCount, formatDay, formatMoney, formatMonth, funnelRows, visibleStatements } from '../logic/format';
+import { chartBars, fill, formatCount, formatDay, formatMoney, formatMonth, funnelRows, offerSentence, visibleStatements } from '../logic/format';
 import { CopyButton } from './shared';
 
 interface Props {
@@ -10,8 +10,10 @@ interface Props {
   readonly onPeriod: (period: Period) => void;
   readonly copy: CreatorCopy;
   readonly htmlLang: string;
-  /** The follower deal and bio link once they are live; `null` shows the code alone. */
-  readonly offer: CreatorOffer | null;
+  /** The deal followers get with this creator's code. */
+  readonly offer: CreatorOffer;
+  /** Whether creator links exist; without them the card shows the code alone, with no bio link. */
+  readonly linksEnabled: boolean;
   /** Host and base path without scheme, as a creator would type it. */
   readonly siteHost: string;
 }
@@ -23,7 +25,7 @@ export function shareSentence(copy: CreatorCopy, percent: number): string {
 const STATEMENT_CHIP = { paid: 'cx-chip', due: 'cx-chip cx-chip--amber', open: 'cx-chip cx-chip--muted' } as const;
 
 /** What a creator sees about their code. The admin page shows the same component for any creator. */
-export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, offer, siteHost }: Props): JSX.Element | null {
+export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, offer, linksEnabled, siteHost }: Props): JSX.Element | null {
   const { creator, earnings, followers } = dashboard;
   if (!creator) return null;
   const link = `${siteHost}/i/${creator.slug}`;
@@ -45,9 +47,9 @@ export function DashboardView({ dashboard, period, onPeriod, copy, htmlLang, off
           <span class="cx-label">{copy.yourCode}</span>
           <span class="cx-code">{creator.code}</span>
         </div>
-        {offer ? (
+        <p>{offerSentence(offer, copy.offer, copy.offerNoTrial)}</p>
+        {linksEnabled ? (
           <>
-            <p>{fill(copy.offer, { days: offer.trialDays, percent: offer.percent })}</p>
             <div class="cx-linkbox">
               <span>{copy.bioLink}</span>
               <span>{link}</span>

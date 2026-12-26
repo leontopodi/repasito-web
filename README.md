@@ -134,7 +134,7 @@ The pages are Preact apps under `src/creators/` and talk to the callables of the
 | --- | --- |
 | `PUBLIC_CREATORS_ENABLED=true` | Builds `/creators/` and `/admin/`. Needs the four `PUBLIC_FIREBASE_*` values |
 | `PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` | App Check for these pages |
-| `PUBLIC_CREATOR_LINKS_ENABLED=true` | Builds `/i/<name>/` from `PUBLIC_CREATOR_DIRECTORY_URL`. The build fails if the directory cannot be read |
+| `PUBLIC_CREATOR_LINKS_ENABLED=true` | Builds `/i/<name>/` from `PUBLIC_CREATOR_DIRECTORY_URL` and shows the link for a creator's bio. The build fails if the directory cannot be read |
 | `PUBLIC_FIREBASE_EMULATORS=true` | Local work against the Firebase emulators |
 | `PUBLIC_CREATORS_DEMO=true` | Sample data and a stand-in sign-in, no backend. The build refuses this together with a Firebase configuration |
 

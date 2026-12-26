@@ -15,7 +15,7 @@ export interface FirebaseWebConfig {
 export interface CreatorsConfig {
   readonly enabled: boolean;
   readonly demo: boolean;
-  /** Creator invite pages `/i/<slug>/`; stays off until the apps deliver the creator offer. */
+  /** Creator invite pages `/i/<slug>/` and the link for a creator's bio. Independent of the follower deal, which the apps deliver since 2.1.2. */
   readonly linksEnabled: boolean;
   readonly firebase: FirebaseWebConfig | null;
   readonly recaptchaSiteKey: string | null;
@@ -30,13 +30,11 @@ type Env = Readonly<Record<string, string | boolean | undefined>>;
 const text = (value: unknown): string | null => (typeof value === 'string' && value.trim() ? value.trim() : null);
 const flag = (value: unknown): boolean => value === 'true' || value === '1' || value === true;
 
-/** The creator offer shown on these pages. The apps and stores define what is actually charged. */
-export const CREATOR_OFFER: CreatorOffer = { trialDays: 7, percent: 20 };
-
-/** The follower deal and the bio link once the apps deliver them; `null` until then, and the pages show the code alone. */
-export function liveOffer(config: Pick<CreatorsConfig, 'linksEnabled' | 'offer'>): CreatorOffer | null {
-  return config.linksEnabled ? config.offer : null;
-}
+/**
+ * The follower deal shown on these pages. The apps and stores define what is actually charged.
+ * `trialDays: 0` means no store free week: the deal is the discount alone.
+ */
+export const CREATOR_OFFER: CreatorOffer = { trialDays: 0, percent: 20 };
 
 export function readCreatorsConfig(env: Env): CreatorsConfig {
   const demo = flag(env.PUBLIC_CREATORS_DEMO);
