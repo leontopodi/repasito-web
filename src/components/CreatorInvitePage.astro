@@ -8,7 +8,7 @@ import { STORE } from '../config/site';
 import { CREATOR_OFFER } from '../creators/config';
 import { CREATOR_COPY } from '../creators/i18n';
 import { creatorStoreLinks } from '../creators/inviteLinks';
-import { fill } from '../creators/logic/format';
+import { offerSentence } from '../creators/logic/format';
 import { REFERRALS } from '../i18n/referrals';
 import { getLocale, type LocaleSlug } from '../i18n';
 
@@ -21,7 +21,7 @@ interface Props {
 const { locale, slug, code } = Astro.props;
 const copy = CREATOR_COPY[locale];
 const shared = REFERRALS[locale];
-const offer = fill(copy.inviteOffer, { days: CREATOR_OFFER.trialDays, percent: CREATOR_OFFER.percent });
+const offer = offerSentence(CREATOR_OFFER, copy.inviteOffer, copy.inviteOfferNoTrial);
 const links = creatorStoreLinks(STORE, slug, code, getLocale(locale).playHl);
 const page = `i/${slug}`;
 ---
