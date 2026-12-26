@@ -5,7 +5,7 @@ export const ptBr: Dict = {
     storeName: 'RePasito: Treino de dança',
     title: 'RePasito: Treino de dança – coreografia em loop e mais devagar',
     description:
-      'Deixe em loop qualquer trecho de uma música ou de um vídeo do YouTube, diminua a velocidade, espelhe e grave todos os takes. O app pra aprender coreografia no iPhone e no Android.',
+      'Deixe em loop qualquer trecho de uma música ou de um vídeo do YouTube, diminua a velocidade e grave todos os takes. O app pra aprender coreografia no iPhone e no Android.',
   },
   nav: { language: 'Idioma', skip: 'Pular para o conteúdo' },
   hero: {
@@ -39,7 +39,7 @@ export const ptBr: Dict = {
     items: [
       { title: 'Loop sem parar', body: 'O trecho se repete até você parar. Você continua dançando em vez de ficar voltando o vídeo.' },
       { title: 'A velocidade exata', body: 'Metade da velocidade pros passos novos, quase a velocidade normal antes da apresentação. Com o Pro, você ajusta de 0,05× em 0,05×.' },
-      { title: 'Espelhar', body: 'Espelhe o vídeo e acompanhe como se estivesse de frente pro espelho da sala de dança.' },
+      { title: 'Espelhar', body: 'Espelhe suas gravações e os vídeos que você importa do celular, e acompanhe como se estivesse de frente pro espelho da sala de dança.' },
       { title: 'Qualidade máxima', body: 'Com o Pro você grava na qualidade máxima, e a sua dança fica nítida em todos os takes.' },
       { title: 'Fica no seu celular', body: 'Suas gravações e seus vídeos não são enviados pra lugar nenhum.' },
     ],

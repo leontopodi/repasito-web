@@ -6,7 +6,7 @@ export const es: Dict = {
     storeName: 'RePasito: Practica tu baile',
     title: 'RePasito: Practica tu baile – repite, ralentiza y graba tus coreos',
     description:
-      'Pon en loop cualquier parte de una canción o un video de YouTube, bájale la velocidad, voltéalo en espejo y graba cada intento. La app para aprenderte coreos en iPhone y Android.',
+      'Pon en loop cualquier parte de una canción o un video de YouTube, bájale la velocidad y graba cada intento. La app para aprenderte coreos en iPhone y Android.',
   },
   nav: { language: 'Idioma', skip: 'Ir al contenido' },
   hero: {
@@ -40,7 +40,7 @@ export const es: Dict = {
     items: [
       { title: 'Loop sin parar', body: 'La parte se repite hasta que tú la detengas. Sigues bailando en vez de regresar el video cada vez.' },
       { title: 'La velocidad exacta', body: 'A media velocidad para los pasos nuevos, casi a velocidad normal antes de la presentación. Con Pro la ajustas de 0.05× en 0.05×.' },
-      { title: 'Espejo', body: 'Voltea el video en espejo y síguelo como si bailaras frente al espejo del salón.' },
+      { title: 'Espejo', body: 'Voltea en espejo tus grabaciones y los videos que importes de tu celular, y síguelos como si bailaras frente al espejo del salón.' },
       { title: 'Máxima calidad', body: 'Con Pro grabas en la máxima calidad, para que tu baile se vea nítido en cada toma.' },
       { title: 'Se queda en tu celular', body: 'Tus grabaciones y tus videos no se suben a ningún lado.' },
     ],

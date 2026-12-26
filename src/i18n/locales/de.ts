@@ -5,7 +5,7 @@ export const de: Dict = {
     storeName: 'RePasito: Tanzen üben',
     title: 'RePasito: Tanzen üben – Loop, Zeitlupe & Video für jede Choreo',
     description:
-      'Lass jede Stelle eines Songs oder YouTube-Videos in Dauerschleife laufen, nimm das Tempo raus, spiegle das Video und film jeden Take. Die App zum Choreo-Lernen für iPhone und Android.',
+      'Lass jede Stelle eines Songs oder YouTube-Videos in Dauerschleife laufen, nimm das Tempo raus und film jeden Take. Die App zum Choreo-Lernen für iPhone und Android.',
   },
   nav: { language: 'Sprache', skip: 'Zum Inhalt springen' },
   hero: {
@@ -39,7 +39,7 @@ export const de: Dict = {
     items: [
       { title: 'Dauerschleife', body: 'Die Stelle läuft so lange, bis du stoppst. Du tanzt einfach weiter, statt ständig zurückzuspulen.' },
       { title: 'Genau dein Tempo', body: 'Halbes Tempo für neue Schritte, fast Originaltempo kurz vor dem Auftritt. Mit Pro stellst du es in 0,05×-Schritten ein.' },
-      { title: 'Spiegeln', body: 'Spiegle das Video und tanz mit, als würdest du im Studio vorm Spiegel stehen.' },
+      { title: 'Spiegeln', body: 'Spiegle deine Aufnahmen und die Videos von deinem Handy und tanz mit, als würdest du im Studio vorm Spiegel stehen.' },
       { title: 'Beste Qualität', body: 'Mit Pro filmst du in höchster Qualität. So sieht dein Tanz in jedem Take gestochen scharf aus.' },
       { title: 'Bleibt auf deinem Handy', body: 'Deine Aufnahmen und Videos werden nirgends hochgeladen.' },
     ],

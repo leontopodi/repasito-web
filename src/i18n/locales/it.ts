@@ -5,7 +5,7 @@ export const it: Dict = {
     storeName: 'RePasito: Pratica di danza',
     title: 'RePasito: Pratica di danza – coreografie in loop e al rallentatore',
     description:
-      'Metti in loop qualsiasi pezzo di una canzone o di un video YouTube, rallentalo, specchialo e registra ogni prova. L’app per imparare le coreografie su iPhone e Android.',
+      'Metti in loop qualsiasi pezzo di una canzone o di un video YouTube, rallentalo e registra ogni prova. L’app per imparare le coreografie su iPhone e Android.',
   },
   nav: { language: 'Lingua', skip: 'Vai al contenuto' },
   hero: {
@@ -39,7 +39,7 @@ export const it: Dict = {
     items: [
       { title: 'Loop senza fine', body: 'Il pezzo si ripete finché non lo fermi tu. Continui a ballare invece di tornare indietro ogni volta.' },
       { title: 'La velocità giusta', body: 'A metà velocità per i passi nuovi, quasi a velocità normale prima di salire sul palco. Con Pro la regoli di 0,05× alla volta.' },
-      { title: 'Specchio', body: 'Specchia il video e seguilo come se fossi davanti allo specchio della sala.' },
+      { title: 'Specchio', body: 'Specchia le tue registrazioni e i video che importi dal telefono, e seguili come se fossi davanti allo specchio della sala.' },
       { title: 'Massima qualità', body: 'Con Pro registri alla massima qualità, così il tuo ballo è nitido in ogni prova.' },
       { title: 'Resta sul tuo telefono', body: 'Le tue registrazioni e i tuoi video non vengono caricati da nessuna parte.' },
     ],

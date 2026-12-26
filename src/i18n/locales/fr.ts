@@ -5,7 +5,7 @@ export const fr: Dict = {
     storeName: 'RePasito : Pratique de danse',
     title: 'RePasito : Pratique de danse – tes chorés en boucle et au ralenti',
     description:
-      'Mets en boucle n’importe quel passage d’un morceau ou d’une vidéo YouTube, ralentis-le, passe-le en miroir et filme chaque essai. L’app pour apprendre tes chorés sur iPhone et Android.',
+      'Mets en boucle n’importe quel passage d’un morceau ou d’une vidéo YouTube, ralentis-le et filme chaque essai. L’app pour apprendre tes chorés sur iPhone et Android.',
   },
   nav: { language: 'Langue', skip: 'Aller au contenu' },
   hero: {
@@ -39,7 +39,7 @@ export const fr: Dict = {
     items: [
       { title: 'En boucle, sans s’arrêter', body: 'Le passage tourne jusqu’à ce que tu l’arrêtes. Tu continues à danser au lieu de revenir en arrière à chaque fois.' },
       { title: 'La bonne vitesse', body: 'À 0,5× pour les nouveaux pas, presque au vrai tempo avant de monter sur scène. Avec Pro, tu la règles par pas de 0,05×.' },
-      { title: 'Miroir', body: 'Passe la vidéo en miroir et suis-la comme si tu étais face au miroir du studio.' },
+      { title: 'Miroir', body: 'Passe en miroir tes prises et les vidéos importées de ton téléphone, et suis-les comme si tu étais face au miroir du studio.' },
       { title: 'Qualité maximale', body: 'Avec Pro, tu filmes en qualité maximale : ta danse est nette sur chaque prise.' },
       { title: 'Reste sur ton téléphone', body: 'Tes prises et tes vidéos ne sont envoyées nulle part.' },
     ],
