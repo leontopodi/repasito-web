@@ -2,8 +2,8 @@ import type { Dict } from '../types';
 
 export const fr: Dict = {
   meta: {
-    storeName: 'RePasito : Pratique de danse',
-    title: 'RePasito : Pratique de danse – tes chorés en boucle et au ralenti',
+    storeName: 'RePasito : Pratique de danse',
+    title: 'RePasito : Pratique de danse – tes chorés en boucle et au ralenti',
     description:
       'Mets en boucle n’importe quel passage d’un morceau ou d’une vidéo YouTube, ralentis-le et filme chaque essai. L’app pour apprendre tes chorés sur iPhone et Android.',
   },
