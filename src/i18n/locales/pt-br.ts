@@ -28,7 +28,7 @@ export const ptBr: Dict = {
   steps: {
     title: 'Como é um treino',
     items: [
-      { title: 'Escolha a música ou o vídeo', body: 'Busque no YouTube sem sair do app, cole um link do YouTube ou do Instagram, ou use suas próprias músicas e vídeos.' },
+      { title: 'Escolha a música ou o vídeo', body: 'Busque no YouTube sem sair do app, cole um link do YouTube ou use suas próprias músicas e vídeos.' },
       { title: 'Marque o trecho', body: 'Defina onde o loop começa e onde termina. Dá pra adicionar mais trechos e pular de um pro outro enquanto você aprende a coreografia.' },
       { title: 'Ajuste a velocidade', body: 'Diminua pra pegar os passos e vá acelerando aos poucos até a velocidade normal.' },
       { title: 'Dance, grave e reveja', body: 'Apoie o celular e dance. Cada take é gravado e você assiste logo em seguida. Os melhores você salva na galeria.' },
@@ -57,7 +57,7 @@ export const ptBr: Dict = {
   faq: {
     title: 'Perguntas frequentes',
     items: [
-      { q: 'Como deixo em loop um trecho de um vídeo de dança do YouTube ou do Instagram?', a: 'Busque o vídeo no RePasito ou cole o link de um vídeo do YouTube ou de um Reel do Instagram. Depois, arraste os marcadores do loop até o trecho que você quer treinar. Ele se repete até você parar.' },
+      { q: 'Como deixo em loop um trecho de um vídeo de dança do YouTube?', a: 'Busque o vídeo no RePasito ou cole o link de um vídeo do YouTube. Depois, arraste os marcadores do loop até o trecho que você quer treinar. Ele se repete até você parar.' },
       { q: 'Dá pra deixar um vídeo de dança mais lento?', a: 'Dá. Com o Pro, você treina em qualquer velocidade entre 0,25× e 2×, de 0,05× em 0,05×. Ver suas próprias gravações mais devagar é grátis.' },
       { q: 'O RePasito é grátis?', a: 'É. Você baixa e treina de graça: músicas e vídeos tocam na velocidade normal, os takes são gravados em 1080p com marca-d’água, e você pode rever, editar e salvar. O Pro acrescenta o loop, qualquer velocidade de 0,25× a 2×, 4K a 60 fps e takes sem marca-d’água. Seu primeiro treino já vem com todos os recursos do Pro, e depois você pode testar o Pro grátis por 7 dias com o plano anual.' },
       { q: 'Tem RePasito pra Android?', a: 'Tem. O RePasito está na App Store pra iPhone e no Google Play pra Android. O Apple Music só funciona no iPhone.', android: true },

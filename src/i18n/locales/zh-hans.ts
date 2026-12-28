@@ -28,7 +28,7 @@ export const zhHans: Dict = {
   steps: {
     title: '这样练',
     items: [
-      { title: '选歌或选视频', body: '在 App 里直接搜 YouTube，粘贴 YouTube 或 Instagram 链接，或者用自己的音乐和视频。' },
+      { title: '选歌或选视频', body: '在 App 里直接搜 YouTube，粘贴 YouTube 链接，或者用自己的音乐和视频。' },
       { title: '选好要练的那一段', body: '设好循环的起点和终点。还可以多加几段，边学边切换。' },
       { title: '调好速度', body: '先放慢把动作扒清楚，再慢慢提回原速。' },
       { title: '跳、录、回看', body: '把手机架好就开跳。每一遍都会录下来，跳完马上能回看，满意的存进相册。' },
@@ -57,7 +57,7 @@ export const zhHans: Dict = {
   faq: {
     title: '常见问题',
     items: [
-      { q: '怎样循环播放 YouTube 或 Instagram 舞蹈视频里的某一段？', a: '在 RePasito 里搜索视频，或者粘贴 YouTube 视频或 Instagram Reels 的链接，再把循环标记拖到想练的那一段。它会一直循环，直到你停下来。' },
+      { q: '怎样循环播放 YouTube 舞蹈视频里的某一段？', a: '在 RePasito 里搜索视频，或者粘贴 YouTube 视频的链接，再把循环标记拖到想练的那一段。它会一直循环，直到你停下来。' },
       { q: '舞蹈视频可以慢放吗？', a: '可以。使用 Pro，可以在 0.25 倍速到 2 倍速之间，按 0.05 倍一档选择练习速度。慢放自己录的视频是免费的。' },
       { q: 'RePasito 免费吗？', a: '可以免费下载、免费练习。免费版按原速播放歌曲和视频，录制的是带水印的 1080p 视频，录完可以回看、编辑和保存。Pro 增加循环播放、0.25 到 2 倍速、4K 60 帧录制和无水印视频。第一次练习可以使用 Pro 的全部功能，之后选择年付套餐可免费试用 7 天。' },
       { q: 'RePasito 有 Android 版吗？', a: '有。iPhone 版在 App Store 下载，Android 版在 Google Play 下载。Apple Music 仅支持 iPhone。', android: true },

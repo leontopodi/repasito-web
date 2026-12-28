@@ -28,7 +28,7 @@ export const de: Dict = {
   steps: {
     title: 'So läuft dein Training',
     items: [
-      { title: 'Song oder Video aussuchen', body: 'Such direkt in der App auf YouTube, füg einen YouTube- oder Instagram-Link ein oder nimm deine eigene Musik und deine Videos.' },
+      { title: 'Song oder Video aussuchen', body: 'Such direkt in der App auf YouTube, füg einen YouTube-Link ein oder nimm deine eigene Musik und deine Videos.' },
       { title: 'Stelle markieren', body: 'Leg fest, wo der Loop anfängt und aufhört. Du kannst weitere Abschnitte anlegen und zwischen ihnen wechseln, während du die Choreo lernst.' },
       { title: 'Tempo einstellen', body: 'Nimm das Tempo raus, bis die Schritte sitzen, und steigere dich dann bis zum Originaltempo.' },
       { title: 'Tanzen, filmen, anschauen', body: 'Stell dein Handy auf und tanz los. Jeder Take wird gefilmt und danach direkt abgespielt. Die guten speicherst du in deiner Galerie.' },
@@ -57,7 +57,7 @@ export const de: Dict = {
   faq: {
     title: 'Häufige Fragen',
     items: [
-      { q: 'Wie lasse ich eine Stelle aus einem Tanzvideo von YouTube oder Instagram in Dauerschleife laufen?', a: 'Such das Video in RePasito oder füg den Link zu einem YouTube-Video oder Instagram-Reel ein. Dann ziehst du die Loop-Marker auf die Stelle, die du üben willst. Sie läuft, bis du stoppst.' },
+      { q: 'Wie lasse ich eine Stelle aus einem Tanzvideo von YouTube in Dauerschleife laufen?', a: 'Such das Video in RePasito oder füg den Link zu einem YouTube-Video ein. Dann ziehst du die Loop-Marker auf die Stelle, die du üben willst. Sie läuft, bis du stoppst.' },
       { q: 'Kann ich ein Tanzvideo langsamer abspielen?', a: 'Ja. Mit Pro übst du in jedem Tempo von 0,25× bis 2×, einstellbar in 0,05×-Schritten. Deine eigenen Takes kannst du kostenlos langsamer abspielen.' },
       { q: 'Ist RePasito kostenlos?', a: 'Ja, du kannst RePasito kostenlos laden und damit üben: Musik und Videos laufen im Originaltempo, deine Takes werden in 1080p mit Wasserzeichen aufgenommen, und du kannst sie ansehen, bearbeiten und speichern. Mit Pro kommen Dauerschleife, jedes Tempo von 0,25× bis 2×, 4K mit 60 fps und Takes ohne Wasserzeichen dazu. Bei deinem ersten Training sind alle Pro-Funktionen dabei, danach kannst du Pro mit dem Jahresabo 7 Tage gratis testen.' },
       { q: 'Gibt es RePasito für Android?', a: 'Ja. RePasito gibt es im App Store fürs iPhone und bei Google Play für Android. Apple Music funktioniert nur auf dem iPhone.', android: true },

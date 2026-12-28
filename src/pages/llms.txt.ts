@@ -24,7 +24,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     'Key facts:',
     '',
-    '- Music and video sources: YouTube search and YouTube links inside the app, Instagram Reel links, Apple Music (iPhone only), and your own music and video files.',
+    '- Music and video sources: YouTube search and YouTube links inside the app, Apple Music (iPhone only), and your own music and video files.',
     '- Free plan: practice at normal speed, record in 1080p with a watermark, review, edit and save takes.',
     '- Pro: looping, any speed from 0.25x to 2x in 0.05x steps, 4K at 60 fps, no watermark.',
     '- Privacy: recordings and imported videos are not uploaded.',

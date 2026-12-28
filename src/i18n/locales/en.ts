@@ -28,7 +28,7 @@ export const en: Dict = {
   steps: {
     title: 'How a practice session goes',
     items: [
-      { title: 'Pick the music or video', body: 'Search YouTube in the app, paste a YouTube or Instagram link, or open your own music and videos.' },
+      { title: 'Pick the music or video', body: 'Search YouTube in the app, paste a YouTube link, or open your own music and videos.' },
       { title: 'Mark the section', body: 'Set where the loop starts and ends. Add more sections and move between them as you learn the routine.' },
       { title: 'Set the speed', body: 'Slow it down to learn the steps, then bring it back up to tempo.' },
       { title: 'Dance, record, review', body: 'Prop up your phone and dance. Each take is recorded and played back, and you save the good ones to your gallery.' },
@@ -57,7 +57,7 @@ export const en: Dict = {
   faq: {
     title: 'Questions',
     items: [
-      { q: 'How do I loop part of a YouTube or Instagram dance video?', a: 'Search YouTube in RePasito or paste a YouTube or Instagram Reel link, then drag the loop markers to the part you want. It repeats until you stop it.' },
+      { q: 'How do I loop part of a YouTube dance video?', a: 'Search YouTube in RePasito or paste a YouTube link, then drag the loop markers to the part you want. It repeats until you stop it.' },
       { q: 'Can I slow down a dance video?', a: 'Yes. With Pro you can practice at any speed from 0.25× to 2×, in 0.05× steps. Slowing down your own takes is free.' },
       { q: 'Is RePasito free?', a: 'Yes, you can download it and practice for free: music and videos play at normal speed, takes are recorded in 1080p with a watermark, and you can review, edit and save them. Pro adds looping, any speed from 0.25× to 2×, 4K at 60 fps and takes without a watermark. Your first practice includes every Pro feature, and after that you can try Pro free for 7 days with the yearly plan.' },
       { q: 'Is RePasito on Android?', a: 'Yes. RePasito is on the App Store for iPhone and on Google Play for Android. Apple Music is available on iPhone only.', android: true },

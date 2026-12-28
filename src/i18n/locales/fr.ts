@@ -28,7 +28,7 @@ export const fr: Dict = {
   steps: {
     title: 'Comment se passe une séance',
     items: [
-      { title: 'Choisis le morceau ou la vidéo', body: 'Cherche sur YouTube sans quitter l’app, colle un lien YouTube ou Instagram, ou utilise ta propre musique et tes vidéos.' },
+      { title: 'Choisis le morceau ou la vidéo', body: 'Cherche sur YouTube sans quitter l’app, colle un lien YouTube ou utilise ta propre musique et tes vidéos.' },
       { title: 'Repère le passage', body: 'Place le début et la fin de la boucle. Tu peux ajouter d’autres passages et passer de l’un à l’autre pendant que tu apprends la choré.' },
       { title: 'Règle la vitesse', body: 'Ralentis pour décortiquer les pas, puis accélère petit à petit jusqu’au vrai tempo.' },
       { title: 'Danse, filme, regarde', body: 'Pose ton téléphone et danse. Chaque essai est filmé et tu le revois juste après. Tu gardes les meilleures prises dans ta galerie.' },
@@ -57,7 +57,7 @@ export const fr: Dict = {
   faq: {
     title: 'Questions fréquentes',
     items: [
-      { q: 'Comment mettre en boucle un passage d’une vidéo de danse YouTube ou Instagram ?', a: 'Cherche la vidéo dans RePasito ou colle le lien d’une vidéo YouTube ou d’un Reel Instagram. Fais ensuite glisser les repères de la boucle sur le passage à travailler. Il se répète jusqu’à ce que tu l’arrêtes.' },
+      { q: 'Comment mettre en boucle un passage d’une vidéo de danse YouTube ?', a: 'Cherche la vidéo dans RePasito ou colle le lien d’une vidéo YouTube. Fais ensuite glisser les repères de la boucle sur le passage à travailler. Il se répète jusqu’à ce que tu l’arrêtes.' },
       { q: 'Est-ce que je peux ralentir une vidéo de danse ?', a: 'Oui. Avec Pro, tu t’entraînes à la vitesse que tu veux entre 0,25× et 2×, par pas de 0,05×. Ralentir tes propres prises est gratuit.' },
       { q: 'Est-ce que RePasito est gratuit ?', a: 'Oui, tu peux le télécharger et t’entraîner gratuitement : la musique et les vidéos passent à vitesse normale, tes prises sont filmées en 1080p avec un filigrane, et tu peux les revoir, les modifier et les enregistrer. Pro ajoute la lecture en boucle, toutes les vitesses de 0,25× à 2×, la 4K à 60 i/s et les prises sans filigrane. Ton premier entraînement inclut toutes les fonctionnalités Pro, et ensuite tu peux essayer Pro gratuitement pendant 7 jours avec l’abonnement annuel.' },
       { q: 'Est-ce que RePasito existe sur Android ?', a: 'Oui. RePasito est sur l’App Store pour iPhone et sur Google Play pour Android. Apple Music ne fonctionne que sur iPhone.', android: true },

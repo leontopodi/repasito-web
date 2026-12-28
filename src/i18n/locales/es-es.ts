@@ -29,7 +29,7 @@ export const esEs: Dict = {
   steps: {
     title: 'Así es un ensayo con RePasito',
     items: [
-      { title: 'Elige la canción o el vídeo', body: 'Busca en YouTube sin salir de la app, pega un enlace de YouTube o Instagram, o usa tu música y tus vídeos.' },
+      { title: 'Elige la canción o el vídeo', body: 'Busca en YouTube sin salir de la app, pega un enlace de YouTube o usa tu música y tus vídeos.' },
       { title: 'Marca la parte', body: 'Elige dónde empieza y dónde acaba el bucle. Puedes añadir más partes y pasar de una a otra mientras te sacas la coreo.' },
       { title: 'Ajusta la velocidad', body: 'Bájala para pillar los pasos y ve subiéndola hasta bailar a ritmo normal.' },
       { title: 'Baila, grábate y mírate', body: 'Coloca el móvil y baila. Cada pasada se graba y la ves al terminar. Las mejores tomas las guardas en tu galería.' },
@@ -58,7 +58,7 @@ export const esEs: Dict = {
   faq: {
     title: 'Preguntas frecuentes',
     items: [
-      { q: '¿Cómo pongo en bucle una parte de un vídeo de baile de YouTube o Instagram?', a: 'Busca el vídeo en RePasito o pega el enlace de un vídeo de YouTube o de un Reel de Instagram. Después arrastra los marcadores del bucle hasta la parte que quieres ensayar. Se repite hasta que la pares.' },
+      { q: '¿Cómo pongo en bucle una parte de un vídeo de baile de YouTube?', a: 'Busca el vídeo en RePasito o pega el enlace de un vídeo de YouTube. Después arrastra los marcadores del bucle hasta la parte que quieres ensayar. Se repite hasta que la pares.' },
       { q: '¿Puedo ver un vídeo de baile a cámara lenta?', a: 'Sí. Con Pro practicas a la velocidad que quieras entre 0,25× y 2×, de 0,05× en 0,05×. Ver tus propias grabaciones a cámara lenta es gratis.' },
       { q: '¿RePasito es gratis?', a: 'Sí, te la descargas y practicas gratis: la música y los vídeos se reproducen a velocidad normal, te grabas en 1080p con marca de agua y puedes ver, editar y guardar tus grabaciones. Pro añade el bucle, cualquier velocidad entre 0,25× y 2×, vídeo 4K a 60 fps y grabaciones sin marca de agua. Tu primera práctica incluye todas las funciones Pro y después puedes probar Pro 7 días gratis con el plan anual.' },
       { q: '¿RePasito está en Android?', a: 'Sí. Está en el App Store para iPhone y en Google Play para Android. Apple Music solo funciona en iPhone.', android: true },

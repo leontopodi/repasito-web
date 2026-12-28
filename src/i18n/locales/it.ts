@@ -28,7 +28,7 @@ export const it: Dict = {
   steps: {
     title: 'Come funziona un allenamento',
     items: [
-      { title: 'Scegli la canzone o il video', body: 'Cerca su YouTube direttamente nell’app, incolla un link di YouTube o Instagram, oppure usa la tua musica e i tuoi video.' },
+      { title: 'Scegli la canzone o il video', body: 'Cerca su YouTube direttamente nell’app, incolla un link di YouTube oppure usa la tua musica e i tuoi video.' },
       { title: 'Segna il pezzo', body: 'Imposta dove inizia e dove finisce il loop. Puoi aggiungere altri pezzi e passare dall’uno all’altro mentre impari la coreografia.' },
       { title: 'Regola la velocità', body: 'Rallenta per vedere bene ogni passo, poi aumenta piano piano fino alla velocità normale.' },
       { title: 'Balla, registra, riguardati', body: 'Appoggia il telefono e balla. Ogni prova viene registrata e la rivedi subito dopo. Le migliori le salvi nella galleria.' },
@@ -57,7 +57,7 @@ export const it: Dict = {
   faq: {
     title: 'Domande frequenti',
     items: [
-      { q: 'Come metto in loop un pezzo di un video di ballo di YouTube o Instagram?', a: 'Cerca il video in RePasito oppure incolla il link di un video YouTube o di un Reel di Instagram. Poi trascina i marcatori del loop sul pezzo che vuoi provare. Si ripete finché non lo fermi.' },
+      { q: 'Come metto in loop un pezzo di un video di ballo di YouTube?', a: 'Cerca il video in RePasito oppure incolla il link di un video YouTube. Poi trascina i marcatori del loop sul pezzo che vuoi provare. Si ripete finché non lo fermi.' },
       { q: 'Posso rallentare un video di ballo?', a: 'Sì. Con Pro ti alleni alla velocità che vuoi tra 0,25× e 2×, di 0,05× alla volta. Rallentare le tue registrazioni è gratis.' },
       { q: 'RePasito è gratis?', a: 'Sì, la scarichi e ti alleni gratis: musica e video vanno a velocità normale, le prove si registrano in 1080p con filigrana e puoi rivederle, modificarle e salvarle. Pro aggiunge il loop, qualsiasi velocità da 0,25× a 2×, il 4K a 60 fps e le registrazioni senza filigrana. Nel tuo primo allenamento hai tutte le funzioni Pro, poi puoi provare Pro gratis per 7 giorni con il piano annuale.' },
       { q: 'RePasito c’è anche per Android?', a: 'Sì. RePasito è su App Store per iPhone e su Google Play per Android. Apple Music funziona solo su iPhone.', android: true },

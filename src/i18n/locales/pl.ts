@@ -28,7 +28,7 @@ export const pl: Dict = {
   steps: {
     title: 'Jak wygląda trening',
     items: [
-      { title: 'Wybierz piosenkę albo film', body: 'Szukaj na YouTube bez wychodzenia z aplikacji, wklej link z YouTube lub Instagrama albo dodaj własną muzykę i filmy.' },
+      { title: 'Wybierz piosenkę albo film', body: 'Szukaj na YouTube bez wychodzenia z aplikacji, wklej link z YouTube albo dodaj własną muzykę i filmy.' },
       { title: 'Zaznacz fragment', body: 'Ustaw początek i koniec pętli. Możesz dodać kolejne fragmenty i przeskakiwać między nimi, kiedy uczysz się układu.' },
       { title: 'Ustaw tempo', body: 'Puść wolniej, żeby wyłapać każdy krok, a potem stopniowo podkręcaj do normalnego tempa.' },
       { title: 'Tańcz, nagrywaj, oglądaj', body: 'Postaw telefon i tańcz. Każde podejście się nagrywa i od razu możesz je obejrzeć. Najlepsze zapisujesz w galerii.' },
@@ -57,7 +57,7 @@ export const pl: Dict = {
   faq: {
     title: 'Częste pytania',
     items: [
-      { q: 'Jak zapętlić fragment tanecznego filmu z YouTube albo Instagrama?', a: 'Wyszukaj film w RePasito albo wklej link do filmu z YouTube lub rolki z Instagrama, a potem przeciągnij znaczniki pętli na fragment, który chcesz ćwiczyć. Będzie się powtarzał, dopóki go nie zatrzymasz.' },
+      { q: 'Jak zapętlić fragment tanecznego filmu z YouTube?', a: 'Wyszukaj film w RePasito albo wklej link do filmu z YouTube, a potem przeciągnij znaczniki pętli na fragment, który chcesz ćwiczyć. Będzie się powtarzał, dopóki go nie zatrzymasz.' },
       { q: 'Czy mogę zwolnić film z tańcem?', a: 'Tak. W Pro ćwiczysz w dowolnym tempie od 0,25× do 2×, ustawianym co 0,05×. Własne nagrania zwolnisz za darmo.' },
       { q: 'Czy RePasito jest darmowe?', a: 'Tak, pobierasz aplikację i ćwiczysz za darmo: muzyka i filmy lecą w normalnym tempie, podejścia nagrywasz w 1080p ze znakiem wodnym i możesz je oglądać, edytować i zapisywać. Pro dodaje zapętlanie, dowolne tempo od 0,25× do 2×, 4K przy 60 kl./s i nagrania bez znaku wodnego. Pierwszy trening masz ze wszystkimi funkcjami Pro, a potem możesz wypróbować Pro przez 7 dni za darmo w planie rocznym.' },
       { q: 'Czy RePasito jest na Androida?', a: 'Tak. RePasito pobierzesz z App Store na iPhone’a i z Google Play na Androida. Apple Music działa tylko na iPhonie.', android: true },

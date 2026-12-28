@@ -29,7 +29,7 @@ export const es: Dict = {
   steps: {
     title: 'Así es una práctica',
     items: [
-      { title: 'Elige la canción o el video', body: 'Busca en YouTube sin salir de la app, pega un link de YouTube o Instagram, o usa tu propia música y tus videos.' },
+      { title: 'Elige la canción o el video', body: 'Busca en YouTube sin salir de la app, pega un link de YouTube o usa tu propia música y tus videos.' },
       { title: 'Marca la parte', body: 'Elige dónde empieza y dónde termina el loop. Puedes agregar más partes y pasar de una a otra mientras te aprendes la coreo.' },
       { title: 'Ajusta la velocidad', body: 'Bájale para sacar los pasos y ve subiéndole hasta llegar a la velocidad normal.' },
       { title: 'Baila, graba y revisa', body: 'Acomoda el celular y baila. Cada intento se graba y lo ves al terminar. Los mejores los guardas en tu galería.' },
@@ -58,7 +58,7 @@ export const es: Dict = {
   faq: {
     title: 'Preguntas frecuentes',
     items: [
-      { q: '¿Cómo pongo en loop una parte de un video de baile de YouTube o Instagram?', a: 'Busca el video en RePasito o pega el link de un video de YouTube o de un Reel de Instagram. Luego arrastra los marcadores del loop a la parte que quieres practicar. Se repite hasta que la detengas.' },
+      { q: '¿Cómo pongo en loop una parte de un video de baile de YouTube?', a: 'Busca el video en RePasito o pega el link de un video de YouTube. Luego arrastra los marcadores del loop a la parte que quieres practicar. Se repite hasta que la detengas.' },
       { q: '¿Puedo ver un video de baile más lento?', a: 'Sí. Con Pro practicas a la velocidad que quieras entre 0.25× y 2×, de 0.05× en 0.05×. Ver tus propias grabaciones más lento es gratis.' },
       { q: '¿RePasito es gratis?', a: 'Sí, la descargas y practicas gratis: la música y los videos se reproducen a velocidad normal, te grabas en 1080p con marca de agua y puedes ver, editar y guardar tus grabaciones. Pro agrega el loop, cualquier velocidad entre 0.25× y 2×, video 4K a 60 fps y grabaciones sin marca de agua. Tu primera práctica incluye todas las funciones Pro y después puedes probar Pro 7 días gratis con el plan anual.' },
       { q: '¿RePasito está en Android?', a: 'Sí. Está en el App Store para iPhone y en Google Play para Android. Apple Music solo funciona en iPhone.', android: true },
