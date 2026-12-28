@@ -1,0 +1,9 @@
+node_modules
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+public/badges/
+# Sets drawn for `npm run dev:demo`
+public/creator-media/

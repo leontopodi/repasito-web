@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CreatorInvitePage from '../../../components/CreatorInvitePage.astro';
+import { CREATORS } from '../../../creators/config';
+import { DEFAULT_LOCALE, LOCALES, type LocaleSlug } from '../../../i18n';
+
+/** See `src/pages/i/[creator].astro`. */
+export const getStaticPaths = (() => (CREATORS.linksEnabled
+  ? LOCALES.filter((l) => l.slug !== DEFAULT_LOCALE).map((l) => ({ params: { lang: l.slug, creator: 'creator' } })) : [])) satisfies GetStaticPaths;
+
+const { lang } = Astro.params;
+---
+
+<CreatorInvitePage locale={lang as LocaleSlug} />

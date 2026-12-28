@@ -1,0 +1,70 @@
+name: Creator assets
+
+# Draws creators' "show your followers" screenshots and recordings (see creator-assets/README.md) and stores them in
+# the backend, which shows each creator their own after sign-in.
+# This repository and its logs are public. The list of creators is not: the backend gives it to this workflow alone,
+# which proves itself with GitHub's identity token, and no step prints a code or a name. Nothing drawn is kept here.
+# It draws what is missing or out of date: a creator is new or changed a setting, or the pictures, songs, prices or
+# screens changed in this repository. It is started:
+# - by the backend, when a creator is added or changes their name, state or a setting (needs the backend's
+#   CREATOR_SITE_TOKEN, see firebase/CREATORS.md in the app repository);
+# - by a merge to main that changes what sets are drawn from;
+# - by hand, to catch up if a start by the backend was ever refused.
+on:
+  push:
+    branches: [main]
+    paths:
+      - creator-assets/art/**
+      - creator-assets/data/**
+      - creator-assets/skins/**
+      - creator-assets/src/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # proves to the backend that this workflow is asking
+
+concurrency:
+  group: creator-assets
+  cancel-in-progress: false
+
+jobs:
+  render:
+    # The backend answers this workflow on main alone.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: creator-assets
+    env:
+      BACKEND_URL: https://europe-west1-rebailamos.cloudfunctions.net/creatorDirectory
+      # Sets drawn per run, about a minute each. More than that wait for the next run.
+      LIMIT: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: creator-assets/package-lock.json
+
+      # Needs no packages: a run with nothing to draw ends here.
+      - name: See how many sets to draw
+        id: plan
+        run: |
+          plan="$(node bin/sync.mjs --backend "$BACKEND_URL" --limit "$LIMIT" --plan)"
+          echo "$plan"
+          echo "count=$(node -p 'JSON.parse(process.argv[1]).now' "$plan")" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg
+        if: steps.plan.outputs.count != '0'
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
+      - if: steps.plan.outputs.count != '0'
+        run: npm ci && npm test
+
+      - name: Draw and store them
+        if: steps.plan.outputs.count != '0'
+        run: node bin/sync.mjs --backend "$BACKEND_URL" --limit "$LIMIT"

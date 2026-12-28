@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CreatorInvitePage from '../../components/CreatorInvitePage.astro';
+import { CREATORS } from '../../creators/config';
+import { DEFAULT_LOCALE } from '../../i18n';
+
+/** `/i/creator/?c=<code>`: one page for every creator's followers. It exists only while creator links are switched on. */
+export const getStaticPaths = (() => (CREATORS.linksEnabled ? [{ params: { creator: 'creator' } }] : [])) satisfies GetStaticPaths;
+---
+
+<CreatorInvitePage locale={DEFAULT_LOCALE} />

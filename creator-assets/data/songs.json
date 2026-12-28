@@ -1,0 +1,62 @@
+{
+  "note": "Three songs per dance style for the drawn Library: one from YouTube, one from Apple Music, one local video. Titles are real and current (checked December 2026): salsa and bachata from Billboard's tropical charts and dance videos on YouTube; K-pop, hip hop and heels from TikTok's 2026 year-end lists and Billboard's year-end charts; Bollywood from 2026 reel roundups, with the film in place of the artist, as those songs are known. The tile pictures come from art/tiles/. `default` is the style of a creator whose style is not listed here.",
+  "default": "mixed",
+  "styles": {
+    "bachata": {
+      "label": "Bachata",
+      "songs": [
+        { "title": "Dardos", "artist": "Romeo Santos & Prince Royce", "source": "youtube" },
+        { "title": "Amnesia", "artist": "Dalvin La Melodia", "source": "appleMusic" },
+        { "title": "Vaivén", "artist": "Pinto Picasso & DJ York", "source": "video" }
+      ]
+    },
+    "salsa": {
+      "label": "Salsa",
+      "songs": [
+        { "title": "BAILE INoLVIDABLE", "artist": "Bad Bunny", "source": "youtube" },
+        { "title": "Loco x Volver (Versión Salsa)", "artist": "Maluma & Grupo Niche", "source": "appleMusic" },
+        { "title": "Die With A Smile (Salsa)", "artist": "Lady Gaga & Bruno Mars", "source": "video" }
+      ]
+    },
+    "kpop": {
+      "label": "K-pop",
+      "songs": [
+        { "title": "REDRED", "artist": "CORTIS", "source": "youtube" },
+        { "title": "PINKY UP", "artist": "KATSEYE", "source": "appleMusic" },
+        { "title": "Angel Bite", "artist": "TXT", "source": "video" }
+      ]
+    },
+    "hiphop": {
+      "label": "Hip hop",
+      "songs": [
+        { "title": "Raindance", "artist": "Dave & Tems", "source": "youtube" },
+        { "title": "Spend Dat", "artist": "Yung Miami", "source": "appleMusic" },
+        { "title": "Cinderella", "artist": "Mac Miller", "source": "video" }
+      ]
+    },
+    "heels": {
+      "label": "Heels",
+      "songs": [
+        { "title": "Housewife", "artist": "Tate McRae", "source": "youtube" },
+        { "title": "Stateside", "artist": "PinkPantheress & Zara Larsson", "source": "appleMusic" },
+        { "title": "Lush Life", "artist": "Zara Larsson", "source": "video" }
+      ]
+    },
+    "bollywood": {
+      "label": "Bollywood",
+      "songs": [
+        { "title": "Bahli Sohni", "artist": "Baaghi 4", "source": "youtube" },
+        { "title": "Aaj Ki Raat", "artist": "Stree 2", "source": "appleMusic" },
+        { "title": "Kala Chashma", "artist": "Baar Baar Dekho", "source": "video" }
+      ]
+    },
+    "mixed": {
+      "label": "Mixed",
+      "songs": [
+        { "title": "Dardos", "artist": "Romeo Santos & Prince Royce", "source": "youtube" },
+        { "title": "BAILE INoLVIDABLE", "artist": "Bad Bunny", "source": "appleMusic" },
+        { "title": "REDRED", "artist": "CORTIS", "source": "video" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1232 @@
+{
+ "note": "What the drawn plans screen shows per App Store country: prices as Apple writes them, and the rounded discount the app shows. Built by scripts/build-prices.py; do not edit by hand.",
+ "read": "2026-12-26",
+ "default": "US",
+ "countries": {
+  "AE": {
+   "currency": "AED",
+   "monthly": "AED 39.99",
+   "yearly": "AED 229.99",
+   "creatorFirstYear": "AED 183.99",
+   "discountPercent": 20
+  },
+  "AF": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "AG": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "AI": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "AL": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "AM": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "AO": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "AR": {
+   "currency": "USD",
+   "monthly": "USD 3.99",
+   "yearly": "USD 23.99",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "AT": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "AU": {
+   "currency": "AUD",
+   "monthly": "$14.99",
+   "yearly": "$99.99",
+   "creatorFirstYear": "$79.99",
+   "discountPercent": 20
+  },
+  "AZ": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "BA": {
+   "currency": "EUR",
+   "monthly": "5,49 €",
+   "yearly": "38,49 €",
+   "creatorFirstYear": "30,49 €",
+   "discountPercent": 21
+  },
+  "BB": {
+   "currency": "USD",
+   "monthly": "USD 11.99",
+   "yearly": "USD 69.99",
+   "creatorFirstYear": "USD 55.99",
+   "discountPercent": 20
+  },
+  "BE": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "BF": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "BG": {
+   "currency": "EUR",
+   "monthly": "4,99 €",
+   "yearly": "37,99 €",
+   "creatorFirstYear": "30,00 €",
+   "discountPercent": 21
+  },
+  "BH": {
+   "currency": "USD",
+   "monthly": "$9.99",
+   "yearly": "$69.99",
+   "creatorFirstYear": "$55.99",
+   "discountPercent": 20
+  },
+  "BJ": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "BM": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "BN": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "BO": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "BR": {
+   "currency": "BRL",
+   "monthly": "R$ 32,90",
+   "yearly": "R$ 197,90",
+   "creatorFirstYear": "R$ 157,90",
+   "discountPercent": 20
+  },
+  "BS": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 69.99",
+   "creatorFirstYear": "USD 55.99",
+   "discountPercent": 20
+  },
+  "BT": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "BW": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "BY": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "BZ": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "CA": {
+   "currency": "CAD",
+   "monthly": "$12.99",
+   "yearly": "$79.99",
+   "creatorFirstYear": "$63.99",
+   "discountPercent": 20
+  },
+  "CD": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "CG": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "CH": {
+   "currency": "CHF",
+   "monthly": "CHF 11.00",
+   "yearly": "CHF 74.00",
+   "creatorFirstYear": "CHF 59.00",
+   "discountPercent": 20
+  },
+  "CI": {
+   "currency": "USD",
+   "monthly": "4,79 $US",
+   "yearly": "28,00 $US",
+   "creatorFirstYear": "22,00 $US",
+   "discountPercent": 21
+  },
+  "CL": {
+   "currency": "CLP",
+   "monthly": "$4.990",
+   "yearly": "$31.990",
+   "creatorFirstYear": "$25.490",
+   "discountPercent": 20
+  },
+  "CM": {
+   "currency": "USD",
+   "monthly": "4,79 $US",
+   "yearly": "28,00 $US",
+   "creatorFirstYear": "22,00 $US",
+   "discountPercent": 21
+  },
+  "CN": {
+   "currency": "CNY",
+   "monthly": "¥37.00",
+   "yearly": "¥219.00",
+   "creatorFirstYear": "¥175.00",
+   "discountPercent": 20
+  },
+  "CO": {
+   "currency": "COP",
+   "monthly": "$ 12.900,00",
+   "yearly": "$ 77.900,00",
+   "creatorFirstYear": "$ 61.900,00",
+   "discountPercent": 21
+  },
+  "CR": {
+   "currency": "USD",
+   "monthly": "USD 4.99",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "CV": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "CY": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "CZ": {
+   "currency": "CZK",
+   "monthly": "179,00 Kč",
+   "yearly": "1 280,00 Kč",
+   "creatorFirstYear": "1 020,00 Kč",
+   "discountPercent": 20
+  },
+  "DE": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "DK": {
+   "currency": "DKK",
+   "monthly": "89,00 kr",
+   "yearly": "499,00 kr",
+   "creatorFirstYear": "399,00 kr",
+   "discountPercent": 20
+  },
+  "DM": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "DO": {
+   "currency": "USD",
+   "monthly": "USD 3.99",
+   "yearly": "USD 23.99",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "DZ": {
+   "currency": "USD",
+   "monthly": "$5.49",
+   "yearly": "$32.99",
+   "creatorFirstYear": "$26.00",
+   "discountPercent": 21
+  },
+  "EC": {
+   "currency": "USD",
+   "monthly": "USD 3.99",
+   "yearly": "USD 23.99",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "EE": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "EG": {
+   "currency": "EGP",
+   "monthly": "EGP 200.00",
+   "yearly": "EGP 1,199.99",
+   "creatorFirstYear": "EGP 959.99",
+   "discountPercent": 20
+  },
+  "ES": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "FI": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "FJ": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "FM": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "FR": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "GA": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "GB": {
+   "currency": "GBP",
+   "monthly": "£9.99",
+   "yearly": "£59.99",
+   "creatorFirstYear": "£47.99",
+   "discountPercent": 20
+  },
+  "GD": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "GE": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "GH": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "GM": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "GR": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "GT": {
+   "currency": "USD",
+   "monthly": "USD 3.99",
+   "yearly": "USD 23.99",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "GW": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "GY": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "HK": {
+   "currency": "HKD",
+   "monthly": "HK$ 88.00",
+   "yearly": "HK$ 488.00",
+   "creatorFirstYear": "HK$ 390.00",
+   "discountPercent": 20
+  },
+  "HN": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "HR": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "HU": {
+   "currency": "HUF",
+   "monthly": "HUF1,990.00",
+   "yearly": "HUF14,290.00",
+   "creatorFirstYear": "HUF11,390.00",
+   "discountPercent": 20
+  },
+  "ID": {
+   "currency": "IDR",
+   "monthly": "Rp 69ribu",
+   "yearly": "Rp 439ribu",
+   "creatorFirstYear": "Rp 350ribu",
+   "discountPercent": 20
+  },
+  "IE": {
+   "currency": "EUR",
+   "monthly": "€9.99",
+   "yearly": "€69.99",
+   "creatorFirstYear": "€55.99",
+   "discountPercent": 20
+  },
+  "IL": {
+   "currency": "ILS",
+   "monthly": "₪34.90",
+   "yearly": "₪199.90",
+   "creatorFirstYear": "₪159.90",
+   "discountPercent": 20
+  },
+  "IN": {
+   "currency": "INR",
+   "monthly": "₹ 369",
+   "yearly": "₹ 2,249",
+   "creatorFirstYear": "₹ 1,799",
+   "discountPercent": 20
+  },
+  "IQ": {
+   "currency": "USD",
+   "monthly": "$5.49",
+   "yearly": "$32.99",
+   "creatorFirstYear": "$26.00",
+   "discountPercent": 21
+  },
+  "IS": {
+   "currency": "USD",
+   "monthly": "USD 11.99",
+   "yearly": "USD 69.99",
+   "creatorFirstYear": "USD 55.99",
+   "discountPercent": 20
+  },
+  "IT": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "JM": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "JO": {
+   "currency": "USD",
+   "monthly": "$4.00",
+   "yearly": "$24.00",
+   "creatorFirstYear": "$19.00",
+   "discountPercent": 21
+  },
+  "JP": {
+   "currency": "JPY",
+   "monthly": "¥1,200",
+   "yearly": "¥7,200",
+   "creatorFirstYear": "¥5,700",
+   "discountPercent": 21
+  },
+  "KE": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "KG": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "KH": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "KN": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "KR": {
+   "currency": "KRW",
+   "monthly": "￦10,000",
+   "yearly": "￦61,000",
+   "creatorFirstYear": "￦48,500",
+   "discountPercent": 20
+  },
+  "KW": {
+   "currency": "USD",
+   "monthly": "$9.99",
+   "yearly": "$59.99",
+   "creatorFirstYear": "$47.99",
+   "discountPercent": 20
+  },
+  "KY": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "KZ": {
+   "currency": "KZT",
+   "monthly": "3,290.00₸",
+   "yearly": "19,290.00₸",
+   "creatorFirstYear": "15,390.00₸",
+   "discountPercent": 20
+  },
+  "LA": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "LB": {
+   "currency": "USD",
+   "monthly": "$4.00",
+   "yearly": "$24.00",
+   "creatorFirstYear": "$19.00",
+   "discountPercent": 21
+  },
+  "LC": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "LK": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "LR": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "LT": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "LU": {
+   "currency": "EUR",
+   "monthly": "9,99 €",
+   "yearly": "69,99 €",
+   "creatorFirstYear": "55,99 €",
+   "discountPercent": 20
+  },
+  "LV": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "LY": {
+   "currency": "USD",
+   "monthly": "$5.49",
+   "yearly": "$32.99",
+   "creatorFirstYear": "$26.00",
+   "discountPercent": 21
+  },
+  "MA": {
+   "currency": "USD",
+   "monthly": "$4.79",
+   "yearly": "$28.00",
+   "creatorFirstYear": "$22.00",
+   "discountPercent": 21
+  },
+  "MD": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "ME": {
+   "currency": "EUR",
+   "monthly": "5,49 €",
+   "yearly": "32,99 €",
+   "creatorFirstYear": "26,00 €",
+   "discountPercent": 21
+  },
+  "MG": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "MK": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "ML": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "MM": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "MN": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "MO": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "MR": {
+   "currency": "USD",
+   "monthly": "$4.00",
+   "yearly": "$24.00",
+   "creatorFirstYear": "$19.00",
+   "discountPercent": 21
+  },
+  "MS": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "MT": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "MU": {
+   "currency": "USD",
+   "monthly": "USD 6.59",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "MV": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "MW": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "MX": {
+   "currency": "MXN",
+   "monthly": "$109.00",
+   "yearly": "$639.00",
+   "creatorFirstYear": "$510.00",
+   "discountPercent": 20
+  },
+  "MY": {
+   "currency": "MYR",
+   "monthly": "RM22.90",
+   "yearly": "RM135.90",
+   "creatorFirstYear": "RM108.00",
+   "discountPercent": 21
+  },
+  "MZ": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "NA": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "NE": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "NG": {
+   "currency": "NGN",
+   "monthly": "₦ 6,000.00",
+   "yearly": "₦ 40,000.00",
+   "creatorFirstYear": "₦ 32,000.00",
+   "discountPercent": 20
+  },
+  "NI": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "NL": {
+   "currency": "EUR",
+   "monthly": "€ 9,99",
+   "yearly": "€ 69,99",
+   "creatorFirstYear": "€ 55,99",
+   "discountPercent": 20
+  },
+  "NO": {
+   "currency": "NOK",
+   "monthly": "129,00 kr",
+   "yearly": "799,00 kr",
+   "creatorFirstYear": "639,00 kr",
+   "discountPercent": 20
+  },
+  "NP": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "NR": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "NZ": {
+   "currency": "NZD",
+   "monthly": "$19.99",
+   "yearly": "$99.99",
+   "creatorFirstYear": "$79.99",
+   "discountPercent": 20
+  },
+  "OM": {
+   "currency": "USD",
+   "monthly": "$9.99",
+   "yearly": "$59.99",
+   "creatorFirstYear": "$47.99",
+   "discountPercent": 20
+  },
+  "PA": {
+   "currency": "USD",
+   "monthly": "USD 4.99",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "PE": {
+   "currency": "PEN",
+   "monthly": "S/ 13.90",
+   "yearly": "S/ 81.90",
+   "creatorFirstYear": "S/ 65.00",
+   "discountPercent": 21
+  },
+  "PG": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "PH": {
+   "currency": "PHP",
+   "monthly": "₱ 259.00",
+   "yearly": "₱ 1,530.00",
+   "creatorFirstYear": "₱ 1,220.00",
+   "discountPercent": 20
+  },
+  "PK": {
+   "currency": "PKR",
+   "monthly": "Rs 1,150.00",
+   "yearly": "Rs 5,999.00",
+   "creatorFirstYear": "Rs 4,799.00",
+   "discountPercent": 20
+  },
+  "PL": {
+   "currency": "PLN",
+   "monthly": "23,99 zł",
+   "yearly": "171,99 zł",
+   "creatorFirstYear": "136,99 zł",
+   "discountPercent": 20
+  },
+  "PT": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "PW": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "PY": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "QA": {
+   "currency": "QAR",
+   "monthly": "QAR 39.99",
+   "yearly": "QAR 199.99",
+   "creatorFirstYear": "QAR 159.99",
+   "discountPercent": 20
+  },
+  "RO": {
+   "currency": "RON",
+   "monthly": "28,99 lei",
+   "yearly": "204,99 lei",
+   "creatorFirstYear": "163,99 lei",
+   "discountPercent": 20
+  },
+  "RS": {
+   "currency": "EUR",
+   "monthly": "5,49 €",
+   "yearly": "38,49 €",
+   "creatorFirstYear": "30,49 €",
+   "discountPercent": 21
+  },
+  "RU": {
+   "currency": "RUB",
+   "monthly": "899,00 ₽",
+   "yearly": "4 990,00 ₽",
+   "creatorFirstYear": "3 990,00 ₽",
+   "discountPercent": 20
+  },
+  "RW": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "SA": {
+   "currency": "SAR",
+   "monthly": "SAR 39.99",
+   "yearly": "SAR 249.99",
+   "creatorFirstYear": "SAR 199.99",
+   "discountPercent": 20
+  },
+  "SB": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "SC": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "SE": {
+   "currency": "SEK",
+   "monthly": "129,00 kr",
+   "yearly": "799,00 kr",
+   "creatorFirstYear": "639,00 kr",
+   "discountPercent": 20
+  },
+  "SG": {
+   "currency": "SGD",
+   "monthly": "S$ 14.98",
+   "yearly": "S$ 89.98",
+   "creatorFirstYear": "S$ 71.98",
+   "discountPercent": 20
+  },
+  "SI": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "SK": {
+   "currency": "EUR",
+   "monthly": "6,99 €",
+   "yearly": "51,99 €",
+   "creatorFirstYear": "41,49 €",
+   "discountPercent": 20
+  },
+  "SL": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "SN": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "SR": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 38.49",
+   "creatorFirstYear": "USD 30.49",
+   "discountPercent": 21
+  },
+  "ST": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "SV": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "SZ": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "TC": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "TD": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "TH": {
+   "currency": "THB",
+   "monthly": "฿189.00",
+   "yearly": "฿1,120.00",
+   "creatorFirstYear": "฿890.00",
+   "discountPercent": 21
+  },
+  "TJ": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "TM": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "TN": {
+   "currency": "USD",
+   "monthly": "$4.00",
+   "yearly": "$24.00",
+   "creatorFirstYear": "$19.00",
+   "discountPercent": 21
+  },
+  "TO": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "TR": {
+   "currency": "TRY",
+   "monthly": "₺219,99",
+   "yearly": "₺1.549,99",
+   "creatorFirstYear": "₺1.239,99",
+   "discountPercent": 20
+  },
+  "TT": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "TW": {
+   "currency": "TWD",
+   "monthly": "$320.00",
+   "yearly": "$1,990.00",
+   "creatorFirstYear": "$1,590.00",
+   "discountPercent": 20
+  },
+  "TZ": {
+   "currency": "TZS",
+   "monthly": "12,000.00 TZS",
+   "yearly": "71,900.00 TZS",
+   "creatorFirstYear": "56,900.00 TZS",
+   "discountPercent": 21
+  },
+  "UA": {
+   "currency": "USD",
+   "monthly": "6,59 USD",
+   "yearly": "38,49 USD",
+   "creatorFirstYear": "30,49 USD",
+   "discountPercent": 21
+  },
+  "UG": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "US": {
+   "currency": "USD",
+   "monthly": "$9.99",
+   "yearly": "$59.99",
+   "creatorFirstYear": "$47.99",
+   "discountPercent": 20
+  },
+  "UY": {
+   "currency": "USD",
+   "monthly": "USD 4.99",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "UZ": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "VC": {
+   "currency": "USD",
+   "monthly": "USD 5.49",
+   "yearly": "USD 32.99",
+   "creatorFirstYear": "USD 26.00",
+   "discountPercent": 21
+  },
+  "VE": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "VG": {
+   "currency": "USD",
+   "monthly": "USD 9.99",
+   "yearly": "USD 59.99",
+   "creatorFirstYear": "USD 47.99",
+   "discountPercent": 20
+  },
+  "VN": {
+   "currency": "VND",
+   "monthly": "120.000đ",
+   "yearly": "800.000đ",
+   "creatorFirstYear": "640.000đ",
+   "discountPercent": 20
+  },
+  "VU": {
+   "currency": "USD",
+   "monthly": "USD 4.00",
+   "yearly": "USD 24.00",
+   "creatorFirstYear": "USD 19.00",
+   "discountPercent": 21
+  },
+  "XK": {
+   "currency": "EUR",
+   "monthly": "5,49 €",
+   "yearly": "38,49 €",
+   "creatorFirstYear": "30,49 €",
+   "discountPercent": 21
+  },
+  "YE": {
+   "currency": "USD",
+   "monthly": "$4.00",
+   "yearly": "$24.00",
+   "creatorFirstYear": "$19.00",
+   "discountPercent": 21
+  },
+  "ZA": {
+   "currency": "ZAR",
+   "monthly": "R99.99",
+   "yearly": "R579.99",
+   "creatorFirstYear": "R459.99",
+   "discountPercent": 21
+  },
+  "ZM": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  },
+  "ZW": {
+   "currency": "USD",
+   "monthly": "USD 4.79",
+   "yearly": "USD 28.00",
+   "creatorFirstYear": "USD 22.00",
+   "discountPercent": 21
+  }
+ }
+}

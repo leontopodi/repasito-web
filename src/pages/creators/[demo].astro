@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CreatorsConsole from '../../components/CreatorsConsole.astro';
+import { CREATORS } from '../../creators/config';
+import { DEFAULT_LOCALE } from '../../i18n';
+
+/** `/creators/demo/`: the creator page with example data. It exists in builds that enable the creator pages. */
+export const getStaticPaths = (() => (CREATORS.enabled ? [{ params: { demo: 'demo' } }] : [])) satisfies GetStaticPaths;
+---
+
+<CreatorsConsole app="example" locale={DEFAULT_LOCALE} />

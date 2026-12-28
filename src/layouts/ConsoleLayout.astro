@@ -1,0 +1,35 @@
+---
+import '../creators/console.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { getLocale, type LocaleSlug } from '../i18n';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  locale: LocaleSlug;
+  title: string;
+}
+
+const { locale, title } = Astro.props;
+const def = getLocale(locale);
+---
+
+<!doctype html>
+<html lang={def.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <!-- Signed-in pages: never indexed, never sending their address elsewhere, never loading analytics. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f4f6f5" />
+    <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+  </head>
+  <body>
+    <noscript><p style="padding: 1rem">This page needs JavaScript.</p></noscript>
+    <slot />
+  </body>
+</html>

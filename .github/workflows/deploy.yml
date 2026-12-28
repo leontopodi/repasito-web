@@ -1,0 +1,79 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+
+      - name: Fetch official store badges
+        run: npm run badges
+
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: https://repasito.app
+          BASE_PATH: /
+          PUBLIC_APPLE_PROVIDER_TOKEN: ${{ vars.APPLE_PROVIDER_TOKEN }}
+          PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          PUBLIC_PLAY_ENABLED: ${{ vars.PLAY_ENABLED || 'true' }}
+          # Creator and admin pages: built once the repository variable FIREBASE_API_KEY is set (see README). All of
+          # these values are public: the pages send them to every browser.
+          PUBLIC_CREATORS_ENABLED: ${{ vars.FIREBASE_API_KEY && 'true' || '' }}
+          PUBLIC_CREATOR_LINKS_ENABLED: ${{ vars.CREATOR_LINKS_ENABLED }}
+          PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          PUBLIC_FIREBASE_AUTH_DOMAIN: rebailamos.firebaseapp.com
+          PUBLIC_FIREBASE_PROJECT_ID: rebailamos
+          PUBLIC_FIREBASE_APP_ID: '1:952930718860:web:6383a7489ad8ed913917a9'
+          PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY: 6Lc71UwuAAAAANuPDQ4zurC9OBxxDcv5uQmu0Hwa
+
+      # The site is public. Sample creators are for local use, and a creator's pictures come from the backend after
+      # sign-in: neither belongs in it.
+      - name: Check that no creator's data is published
+        run: "! grep -rlE 'bailalucia|popkenji' dist && ! ls -d dist/creator-media"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - uses: actions/checkout@v4
+
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs https://repasito.app/

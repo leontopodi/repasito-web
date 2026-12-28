@@ -1,0 +1,17 @@
+{
+  "id": "2.2.0",
+  "appVersion": "2.2.0",
+  "viewport": {
+    "width": 402,
+    "height": 874,
+    "scale": 3
+  },
+  "fps": 30,
+  "freeWeek": true,
+  "steps": [
+    "home",
+    "plans",
+    "code",
+    "deal"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2.1.2",
+  "appVersion": "2.1.2",
+  "viewport": {
+    "width": 402,
+    "height": 874,
+    "scale": 3
+  },
+  "fps": 30,
+  "trial": {
+    "day": 1,
+    "days": 3
+  },
+  "steps": [
+    "home",
+    "settings",
+    "plans",
+    "code",
+    "deal"
+  ]
+}
