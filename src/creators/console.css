@@ -94,7 +94,7 @@ a { color: var(--cx-green); text-underline-offset: 0.2em; }
 .cx-card--flush { padding: 0; gap: 0; overflow: hidden; }
 .cx-card--list { padding-block: 0.4rem; gap: 0; }
 .cx-card--slim { padding-block: 0.875rem; gap: 0.875rem; }
-.cx-card--row { padding-block: 0; border-radius: 0.875rem; gap: 0; }
+.cx-card__foot { margin-bottom: -0.875rem; border-top: 1px solid var(--cx-line); }
 .cx-code { font-size: 1.375rem; font-weight: 760; font-stretch: 112%; line-height: 1.2; letter-spacing: 0.01em; overflow-wrap: anywhere; }
 .cx-soft { background: var(--cx-green-soft); color: #0b3a2b; border-radius: 0.875rem; padding: 0.875rem 1rem; display: grid; gap: 0.6rem; }
 .cx-soft .cx-label { color: var(--cx-green); }

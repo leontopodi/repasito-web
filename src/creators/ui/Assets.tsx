@@ -59,14 +59,14 @@ interface PicturesProps {
   readonly onOpen: () => void;
 }
 
-/** A closed row on the creator page. Opened, it shows three of the pictures and the way to all of them. */
+/** The lower part of the code card, closed at first. Opened, it shows three of the pictures and the way to all of them. */
 export function FollowerPictures({ copy, loadSet, language, onOpen }: PicturesProps): JSX.Element {
   const [open, setOpen] = useState(false);
   const [load] = useSet(loadSet, open);
   const stills = load.status === 'ready' ? assetSet(load.manifest, initialLanguage(load.manifest, language), 'arrows', load.base).stills : [];
   const shown = stills.slice(-PREVIEWED);
   return (
-    <section class="cx-card cx-card--row">
+    <div class="cx-card__foot">
       <button type="button" class="cx-disclosure" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span>{copy.assetsWhere}</span><Chevron open={open} />
       </button>
@@ -78,7 +78,7 @@ export function FollowerPictures({ copy, loadSet, language, onOpen }: PicturesPr
           <button type="button" class="cx-linkbtn" onClick={onOpen}>{copy.assetsAll}</button>
         </div>
       )}
-    </section>
+    </div>
   );
 }
 

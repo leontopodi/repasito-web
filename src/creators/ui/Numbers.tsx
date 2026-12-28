@@ -28,15 +28,15 @@ export function NumbersView({ code, state, numbers, copy, htmlLang, link, pictur
   return (
     <>
       {state !== 'active' && <p class="cx-notice" role="status">{state === 'paused' ? copy.pausedNotice : copy.endedNotice}</p>}
-      <CodeCard code={code} link={link} copy={copy} />
-      {pictures && <FollowerPictures copy={copy} {...pictures} />}
+      <CodeCard code={code} link={link} copy={copy} pictures={pictures} />
       <MoneyCard earnings={numbers.earnings} note={numbers.terms?.payoutNote} copy={copy} htmlLang={htmlLang} />
       <Months numbers={numbers} copy={copy} htmlLang={htmlLang} onOpenVideos={onOpenVideos} />
     </>
   );
 }
 
-function CodeCard({ code, link, copy }: Pick<Props, 'code' | 'link' | 'copy'>): JSX.Element {
+/** The code, and below it in the same card how to show followers where to enter it. */
+function CodeCard({ code, link, copy, pictures }: Pick<Props, 'code' | 'link' | 'copy' | 'pictures'>): JSX.Element {
   return (
     <section class="cx-card cx-card--slim">
       <div class="cx-row">
@@ -55,6 +55,7 @@ function CodeCard({ code, link, copy }: Pick<Props, 'code' | 'link' | 'copy'>): 
           <CopyButton class="cx-btn cx-btn--small" text={`https://${link}`} label={copy.copyLink} copiedLabel={copy.copied} />
         </div>
       )}
+      {pictures && <FollowerPictures copy={copy} {...pictures} />}
     </section>
   );
 }
