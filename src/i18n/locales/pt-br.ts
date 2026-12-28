@@ -11,7 +11,7 @@ export const ptBr: Dict = {
   hero: {
     title: 'Deixe em loop os 8 tempos que não estão entrando.',
     lede: 'O RePasito repete qualquer trecho de uma música ou de um vídeo na velocidade que você escolher e grava todos os takes. Assim você ensaia a coreografia sem ficar indo e voltando até o celular.',
-    trial: 'Baixe grátis. Experimente todos os recursos do Pro nos seus 3 primeiros dias de treino.',
+    trial: 'Baixe grátis. Seu primeiro treino já vem com todos os recursos do Pro. Depois, teste o Pro grátis por 7 dias com o plano anual.',
   },
   demo: {
     label: 'Demonstração interativa: 8 tempos em loop',
@@ -58,8 +58,8 @@ export const ptBr: Dict = {
     title: 'Perguntas frequentes',
     items: [
       { q: 'Como deixo em loop um trecho de um vídeo de dança do YouTube ou do Instagram?', a: 'Busque o vídeo no RePasito ou cole o link de um vídeo do YouTube ou de um Reel do Instagram. Depois, arraste os marcadores do loop até o trecho que você quer treinar. Ele se repete até você parar.' },
-      { q: 'Dá pra deixar um vídeo de dança mais lento?', a: 'Dá. Você escolhe qualquer velocidade entre 0,25× e 2×. Com o Pro, ajusta de 0,05× em 0,05×.' },
-      { q: 'O RePasito é grátis?', a: 'Você baixa grátis e já pode começar a treinar. O Pro libera loop, revisão e salvamento sem limite, e você experimenta grátis nos seus 3 primeiros dias de treino.' },
+      { q: 'Dá pra deixar um vídeo de dança mais lento?', a: 'Dá. Com o Pro, você treina em qualquer velocidade entre 0,25× e 2×, de 0,05× em 0,05×. Ver suas próprias gravações mais devagar é grátis.' },
+      { q: 'O RePasito é grátis?', a: 'É. Você baixa e treina de graça: músicas e vídeos tocam na velocidade normal, os takes são gravados em 1080p com marca-d’água, e você pode rever, editar e salvar. O Pro acrescenta o loop, qualquer velocidade de 0,25× a 2×, 4K a 60 fps e takes sem marca-d’água. Seu primeiro treino já vem com todos os recursos do Pro, e depois você pode testar o Pro grátis por 7 dias com o plano anual.' },
       { q: 'Tem RePasito pra Android?', a: 'Tem. O RePasito está na App Store pra iPhone e no Google Play pra Android. O Apple Music só funciona no iPhone.', android: true },
       { q: 'Meus vídeos são enviados pra algum lugar?', a: 'Não. Suas gravações e seus vídeos ficam no seu aparelho.' },
     ],

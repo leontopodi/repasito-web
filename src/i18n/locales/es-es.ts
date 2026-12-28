@@ -12,7 +12,7 @@ export const esEs: Dict = {
   hero: {
     title: 'Pon en bucle los 8 tiempos que no te salen.',
     lede: 'RePasito repite cualquier parte de una canción o un vídeo a la velocidad que elijas y te graba en cada pasada. Así ensayas la coreo sin ir y venir al móvil.',
-    trial: 'Descárgala gratis. Prueba todas las funciones Pro en tus 3 primeros días de práctica.',
+    trial: 'Descárgala gratis. Tu primera práctica incluye todas las funciones Pro. Después, prueba Pro 7 días gratis con el plan anual.',
   },
   demo: {
     label: 'Demo interactiva: 8 tiempos en bucle',
@@ -59,8 +59,8 @@ export const esEs: Dict = {
     title: 'Preguntas frecuentes',
     items: [
       { q: '¿Cómo pongo en bucle una parte de un vídeo de baile de YouTube o Instagram?', a: 'Busca el vídeo en RePasito o pega el enlace de un vídeo de YouTube o de un Reel de Instagram. Después arrastra los marcadores del bucle hasta la parte que quieres ensayar. Se repite hasta que la pares.' },
-      { q: '¿Puedo ver un vídeo de baile a cámara lenta?', a: 'Sí. Eliges la velocidad que quieras entre 0,25× y 2×. Con Pro la ajustas de 0,05× en 0,05×.' },
-      { q: '¿RePasito es gratis?', a: 'Te la descargas gratis y puedes empezar a practicar al momento. Pro te da bucles, revisión y guardado sin límite, y lo pruebas gratis en tus 3 primeros días de práctica.' },
+      { q: '¿Puedo ver un vídeo de baile a cámara lenta?', a: 'Sí. Con Pro practicas a la velocidad que quieras entre 0,25× y 2×, de 0,05× en 0,05×. Ver tus propias grabaciones a cámara lenta es gratis.' },
+      { q: '¿RePasito es gratis?', a: 'Sí, te la descargas y practicas gratis: la música y los vídeos se reproducen a velocidad normal, te grabas en 1080p con marca de agua y puedes ver, editar y guardar tus grabaciones. Pro añade el bucle, cualquier velocidad entre 0,25× y 2×, vídeo 4K a 60 fps y grabaciones sin marca de agua. Tu primera práctica incluye todas las funciones Pro y después puedes probar Pro 7 días gratis con el plan anual.' },
       { q: '¿RePasito está en Android?', a: 'Sí. Está en el App Store para iPhone y en Google Play para Android. Apple Music solo funciona en iPhone.', android: true },
       { q: '¿Se suben mis vídeos a algún sitio?', a: 'No. Tus grabaciones y tus vídeos se quedan en tu dispositivo.' },
     ],

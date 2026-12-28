@@ -12,7 +12,7 @@ export const es: Dict = {
   hero: {
     title: 'Pon en loop los 8 tiempos que no te salen.',
     lede: 'RePasito repite cualquier parte de una canción o un video a la velocidad que elijas y graba cada intento. Así practicas tu coreo sin ir y venir al celular.',
-    trial: 'Descárgala gratis. Prueba todas las funciones Pro en tus primeros 3 días de práctica.',
+    trial: 'Descárgala gratis. Tu primera práctica incluye todas las funciones Pro. Después, prueba Pro 7 días gratis con el plan anual.',
   },
   demo: {
     label: 'Demo interactiva: 8 tiempos en loop',
@@ -59,8 +59,8 @@ export const es: Dict = {
     title: 'Preguntas frecuentes',
     items: [
       { q: '¿Cómo pongo en loop una parte de un video de baile de YouTube o Instagram?', a: 'Busca el video en RePasito o pega el link de un video de YouTube o de un Reel de Instagram. Luego arrastra los marcadores del loop a la parte que quieres practicar. Se repite hasta que la detengas.' },
-      { q: '¿Puedo ver un video de baile más lento?', a: 'Sí. Eliges la velocidad que quieras entre 0.25× y 2×. Con Pro la ajustas de 0.05× en 0.05×.' },
-      { q: '¿RePasito es gratis?', a: 'La descargas gratis y puedes empezar a practicar de inmediato. Pro te da loops, revisión y guardado sin límite, y lo pruebas gratis en tus primeros 3 días de práctica.' },
+      { q: '¿Puedo ver un video de baile más lento?', a: 'Sí. Con Pro practicas a la velocidad que quieras entre 0.25× y 2×, de 0.05× en 0.05×. Ver tus propias grabaciones más lento es gratis.' },
+      { q: '¿RePasito es gratis?', a: 'Sí, la descargas y practicas gratis: la música y los videos se reproducen a velocidad normal, te grabas en 1080p con marca de agua y puedes ver, editar y guardar tus grabaciones. Pro agrega el loop, cualquier velocidad entre 0.25× y 2×, video 4K a 60 fps y grabaciones sin marca de agua. Tu primera práctica incluye todas las funciones Pro y después puedes probar Pro 7 días gratis con el plan anual.' },
       { q: '¿RePasito está en Android?', a: 'Sí. Está en el App Store para iPhone y en Google Play para Android. Apple Music solo funciona en iPhone.', android: true },
       { q: '¿Mis videos se suben a algún lado?', a: 'No. Tus grabaciones y tus videos se quedan en tu dispositivo.' },
     ],

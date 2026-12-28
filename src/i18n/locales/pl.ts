@@ -11,7 +11,7 @@ export const pl: Dict = {
   hero: {
     title: 'Zapętl ósemkę, która ci nie wychodzi.',
     lede: 'RePasito powtarza dowolny fragment piosenki albo filmu w tempie, które wybierzesz, i nagrywa każde podejście. Ćwiczysz układ bez biegania do telefonu.',
-    trial: 'Pobierz za darmo. Przez pierwsze 3 dni treningowe wypróbujesz wszystkie funkcje Pro.',
+    trial: 'Pobierz za darmo. Pierwszy trening masz ze wszystkimi funkcjami Pro. Potem możesz wypróbować Pro przez 7 dni za darmo w planie rocznym.',
   },
   demo: {
     label: 'Interaktywne demo: zapętlona ósemka',
@@ -58,8 +58,8 @@ export const pl: Dict = {
     title: 'Częste pytania',
     items: [
       { q: 'Jak zapętlić fragment tanecznego filmu z YouTube albo Instagrama?', a: 'Wyszukaj film w RePasito albo wklej link do filmu z YouTube lub rolki z Instagrama, a potem przeciągnij znaczniki pętli na fragment, który chcesz ćwiczyć. Będzie się powtarzał, dopóki go nie zatrzymasz.' },
-      { q: 'Czy mogę zwolnić film z tańcem?', a: 'Tak. Tempo ustawisz w zakresie od 0,25× do 2×, a w Pro nawet co 0,05×.' },
-      { q: 'Czy RePasito jest darmowe?', a: 'Aplikację pobierzesz za darmo i od razu możesz ćwiczyć. Pro odblokowuje zapętlanie, oglądanie i zapisywanie bez limitów. Przez pierwsze 3 dni treningowe masz Pro za darmo.' },
+      { q: 'Czy mogę zwolnić film z tańcem?', a: 'Tak. W Pro ćwiczysz w dowolnym tempie od 0,25× do 2×, ustawianym co 0,05×. Własne nagrania zwolnisz za darmo.' },
+      { q: 'Czy RePasito jest darmowe?', a: 'Tak, pobierasz aplikację i ćwiczysz za darmo: muzyka i filmy lecą w normalnym tempie, podejścia nagrywasz w 1080p ze znakiem wodnym i możesz je oglądać, edytować i zapisywać. Pro dodaje zapętlanie, dowolne tempo od 0,25× do 2×, 4K przy 60 kl./s i nagrania bez znaku wodnego. Pierwszy trening masz ze wszystkimi funkcjami Pro, a potem możesz wypróbować Pro przez 7 dni za darmo w planie rocznym.' },
       { q: 'Czy RePasito jest na Androida?', a: 'Tak. RePasito pobierzesz z App Store na iPhone’a i z Google Play na Androida. Apple Music działa tylko na iPhonie.', android: true },
       { q: 'Czy moje nagrania są gdzieś wysyłane?', a: 'Nie. Nagrania i filmy zostają na twoim urządzeniu.' },
     ],
