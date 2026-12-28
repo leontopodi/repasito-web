@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const SITE_PUBLIC = path.join(path.dirname(ROOT), 'public');
-export const DEFAULT_SKIN = '2.2.0';
+export const DEFAULT_SKIN = '2.3.0';
 export const DEFAULT_LANGUAGE = 'en';
 export const TILES_DIR = path.join(ROOT, 'art', 'tiles');
 /** Website languages that use another language's app wording: the app has one Spanish. */
