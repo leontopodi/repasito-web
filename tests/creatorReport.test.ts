@@ -31,7 +31,7 @@ describe('periods of the creator page', () => {
     expect([total.earnedCents, total.paidCents, total.subscribers, total.payout]).toEqual([900, 400, 6, 'part']);
     expect(total.videos).toEqual({ count: 3, views: 1000, likes: 88, shares: 8 });
     expect(total.countries.map(({ country, subscribers, earnedCents }) => [country, subscribers, earnedCents])).toEqual([['MX', 3, 400], ['US', 2, 400]]);
-    expect(total.otherCountries).toEqual({ subscribers: 1, earnedCents: 100 });
+    expect(total.otherCountries).toEqual({ subscribers: 1, earnedCents: 100, countries: [{ country: 'ZZ', subscribers: 1, earnedCents: 100, prices: null }] });
     expect(total.bars.map((bar) => bar.count)).toEqual([1, 0, 2, 3]);
     expect(periodReport(data, { kind: 'recent', months: 3 }, NOW)).toMatchObject({ earnedCents: 800, subscribers: 5, otherCountries: null });
     expect(['2027-01', '2026-12', '2026-11'].map((name) => periodReport(data, { kind: 'month', month: name }, NOW).payout)).toEqual(['open', 'paid', 'none']);
@@ -46,14 +46,19 @@ describe('periods of the creator page', () => {
     expect(days('2028-02', Date.UTC(2028, 5, 1))[4]).toEqual([29, 29]);
   });
 
-  it('names five countries and puts the rest in one row, unless that row would be a single country', () => {
+  it('shows five countries and lists the rest under "other countries", an unknown one last', () => {
     const with_ = (count: number): Report => report(month('2027-01', { countries: Array.from({ length: count }, (_, index) => row(`A${String.fromCharCode(65 + index)}`, 20 - index)) }));
     const shown = (count: number): readonly [number, number | undefined] => {
       const { countries, otherCountries } = periodReport(with_(count), { kind: 'total' }, NOW);
       return [countries.length, otherCountries?.subscribers];
     };
-    expect(shown(6)).toEqual([6, undefined]);
+    expect(shown(5)).toEqual([5, undefined]);
+    expect(shown(6)).toEqual([5, 15]);
     expect(shown(8)).toEqual([5, 15 + 14 + 13]);
+    const mixed = report(month('2027-01', { countries: [row('ZZ', 30), ...['US', 'MX', 'ES', 'CO', 'DE', 'PT', 'AR'].map((country, index) => row(country, 9 - index))] }));
+    const { countries, otherCountries } = periodReport(mixed, { kind: 'total' }, NOW);
+    expect(countries.map(({ country }) => country)).toEqual(['US', 'MX', 'ES', 'CO', 'DE']);
+    expect(otherCountries).toMatchObject({ subscribers: 4 + 3 + 30, countries: [{ country: 'PT' }, { country: 'AR' }, { country: 'ZZ' }] });
   });
 
   it('puts the grid lines on round numbers above the tallest bar', () => {

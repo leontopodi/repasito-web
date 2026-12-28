@@ -89,8 +89,8 @@ function seed(now: number): DemoCreator[] {
 
 /** Invented prices, amounts and videos. Nothing here follows the program's terms: this repository states none. */
 const DEMO_PRICES: Report['prices'] = {
-  US: { currency: 'USD', yearly: { local: 10_000, usdCents: 1000 }, follower: { local: 8000, usdCents: 800 }, net: { local: 7000, usdCents: 700 }, earnsCents: 100 },
-  MX: { currency: 'MXN', yearly: { local: 200_000, usdCents: 1000 }, follower: { local: 160_000, usdCents: 800 }, net: { local: 140_000, usdCents: 700 }, earnsCents: 100 },
+  US: { currency: 'USD', yearly: { local: 10_000, usdCents: 1000 }, follower: { local: 8000, usdCents: 800 }, net: { local: 7000, usdCents: 700 }, earnsLocal: 1000, earnsCents: 100 },
+  MX: { currency: 'MXN', yearly: { local: 200_000, usdCents: 1000 }, follower: { local: 160_000, usdCents: 800 }, net: { local: 140_000, usdCents: 700 }, earnsLocal: 20_000, earnsCents: 100 },
 };
 const NO_VIDEOS = { count: 0, views: 0, likes: 0, shares: 0 };
 

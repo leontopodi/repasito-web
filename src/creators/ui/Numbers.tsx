@@ -197,9 +197,15 @@ function Chart({ bars, weeks, copy, htmlLang }: { bars: readonly Bar[]; weeks: b
 
 function Countries({ report, percent, copy, htmlLang }: { report: PeriodReport; percent: number; copy: CreatorCopy; htmlLang: string }): JSX.Element {
   const [open, setOpen] = useState<string | null>(null);
+  const [othersOpen, setOthersOpen] = useState(false);
   const cells = (row: { readonly subscribers: number; readonly earnedCents: number }): JSX.Element => (
     <><span class="cx-small cx-muted">{formatCount(row.subscribers, htmlLang)}</span><strong class="cx-country__money">{formatMoney(row.earnedCents, htmlLang)}</strong></>
   );
+  const rows = (countries: readonly PeriodCountry[]): readonly JSX.Element[] => countries.map((row) => (
+    <CountryRow key={row.country} row={row} cells={cells(row)} open={open === row.country} percent={percent} copy={copy} htmlLang={htmlLang}
+      onToggle={() => setOpen(open === row.country ? null : row.country)} />
+  ));
+  const others = report.otherCountries;
   return (
     <div class="cx-divider">
       <div class="cx-country cx-country--head">
@@ -208,10 +214,14 @@ function Countries({ report, percent, copy, htmlLang }: { report: PeriodReport; 
         <span class="cx-country__money cx-tiny cx-muted">{copy.earned}</span>
         <span class="cx-country__end" />
       </div>
-      {report.countries.map((row) => <CountryRow key={row.country} row={row} cells={cells(row)} open={open === row.country} percent={percent} copy={copy} htmlLang={htmlLang}
-        onToggle={() => setOpen(open === row.country ? null : row.country)} />)}
-      {report.otherCountries && (
-        <div class="cx-country"><span class="cx-strong">{copy.otherCountries}</span>{cells(report.otherCountries)}<span class="cx-country__end" /></div>
+      {rows(report.countries)}
+      {others && (
+        <div class="cx-country-block">
+          <button type="button" class="cx-country" aria-expanded={othersOpen} onClick={() => setOthersOpen(!othersOpen)}>
+            <span class="cx-strong">{copy.otherCountries}</span>{cells(others)}<Chevron open={othersOpen} />
+          </button>
+          {othersOpen && <div class="cx-country-others">{rows(others.countries)}</div>}
+        </div>
       )}
     </div>
   );
@@ -228,7 +238,7 @@ interface CountryRowProps {
 }
 
 function CountryRow({ row, cells, open, percent, copy, htmlLang, onToggle }: CountryRowProps): JSX.Element {
-  const name = <span class="cx-strong">{formatCountry(row.country, htmlLang)}</span>;
+  const name = <span class="cx-strong">{capitalized(formatCountry(row.country, htmlLang), htmlLang)}</span>;
   if (!row.prices) return <div class="cx-country">{name}{cells}<span class="cx-country__end" /></div>;
   return (
     <div class="cx-country-block">
@@ -256,7 +266,7 @@ function PriceTable({ prices, percent, copy, htmlLang }: { prices: CountryPrices
           <tr key={label}><th scope="row">{label}</th>{foreign && <td>{formatLocal(amount.local, prices.currency, whole, htmlLang)}</td>}<td>{formatMoney(amount.usdCents, htmlLang)}</td></tr>
         ))}
       </tbody>
-      <tfoot><tr><th scope="row" colSpan={foreign ? 2 : 1}>{copy.priceEarn}</th><td>{formatMoney(prices.earnsCents, htmlLang)}</td></tr></tfoot>
+      <tfoot><tr><th scope="row">{copy.priceEarn}</th>{foreign && <td>{formatLocal(prices.earnsLocal, prices.currency, whole, htmlLang)}</td>}<td>{formatMoney(prices.earnsCents, htmlLang)}</td></tr></tfoot>
     </table>
   );
 }

@@ -94,6 +94,8 @@ export interface CountryPrices {
   readonly follower: Amount | null;
   /** After tax and the store fee. */
   readonly net: Amount;
+  /** The creator's part, in thousandths of the country's currency and in US cents. */
+  readonly earnsLocal: number;
   readonly earnsCents: number;
 }
 

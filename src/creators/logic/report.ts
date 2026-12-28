@@ -5,10 +5,10 @@ import type { CountryMonth, CountryPrices, MonthReport, Report, VideoTotals } fr
  * the sum of its months, so every period describes the same payments.
  */
 
-/** Countries listed by name; the rest are one row. */
+/** Countries shown at once; the rest are listed under "Other countries". */
 const COUNTRIES_SHOWN = 5;
-/** The backend's code for a country that is not known, or that an example keeps together. */
-const OTHER_COUNTRY = 'ZZ';
+/** The backend's code for a country that is not known. */
+const UNKNOWN_COUNTRY = 'ZZ';
 const RECENT = [3, 6] as const;
 
 export type Period = { readonly kind: 'total' } | { readonly kind: 'recent'; readonly months: number } | { readonly kind: 'month'; readonly month: string };
@@ -43,8 +43,10 @@ export interface PeriodReport {
   readonly subscribers: number;
   readonly payout: PayoutState;
   readonly videos: VideoTotals;
+  /** The countries with the most subscribers. */
   readonly countries: readonly PeriodCountry[];
-  readonly otherCountries: { readonly subscribers: number; readonly earnedCents: number } | null;
+  /** All others, and what they add up to; `null` when there are none. */
+  readonly otherCountries: { readonly subscribers: number; readonly earnedCents: number; readonly countries: readonly PeriodCountry[] } | null;
   /** New subscribers: a bar for each month of a longer period, or for the weeks of a single month. */
   readonly bars: readonly Bar[];
 }
@@ -84,20 +86,18 @@ export function periodReport(report: Report, period: Period, now: number): Perio
     const total = totals.get(row.country) ?? { subscribers: 0, earnedCents: 0 };
     totals.set(row.country, { subscribers: total.subscribers + row.subscribers, earnedCents: total.earnedCents + row.earnedCents });
   }
-  const named = [...totals].filter(([country]) => country !== OTHER_COUNTRY)
-    .map(([country, total]): PeriodCountry => ({ country, ...total, prices: prices[country] ?? null }))
+  const ranked = [...totals].map(([country, total]): PeriodCountry => ({ country, ...total, prices: prices[country] ?? null }))
     .sort((a, b) => b.subscribers - a.subscribers || b.earnedCents - a.earnedCents || a.country.localeCompare(b.country));
-  const unknown = totals.get(OTHER_COUNTRY);
-  // One country more than the limit gets its own row: "other countries" would take the same space and say less.
-  const shown = named.length <= COUNTRIES_SHOWN + 1 && !unknown ? named : named.slice(0, COUNTRIES_SHOWN);
-  const rest = [...named.slice(shown.length), ...(unknown ? [unknown] : [])];
+  // An unknown country never takes the place of a known one.
+  const named = ranked.filter((row) => row.country !== UNKNOWN_COUNTRY), shown = named.slice(0, COUNTRIES_SHOWN);
+  const rest = [...named.slice(COUNTRIES_SHOWN), ...ranked.filter((row) => row.country === UNKNOWN_COUNTRY)];
   const only = months.length === 1 ? months[0] : undefined;
   return {
     earnedCents, paidCents, subscribers: sum(months, (month) => month.subscribers), payout: payoutState(earnedCents, paidCents),
     videos: { count: sum(months, (month) => month.videos.count), views: sum(months, (month) => month.videos.views),
       likes: sum(months, (month) => month.videos.likes), shares: sum(months, (month) => month.videos.shares) },
     countries: shown,
-    otherCountries: rest.length > 0 ? { subscribers: sum(rest, (row) => row.subscribers), earnedCents: sum(rest, (row) => row.earnedCents) } : null,
+    otherCountries: rest.length > 0 ? { subscribers: sum(rest, (row) => row.subscribers), earnedCents: sum(rest, (row) => row.earnedCents), countries: rest } : null,
     bars: only ? weekBars(only, now) : [...months].reverse().map((month) => ({ from: monthStart(month.month), to: monthEnd(month.month), count: month.subscribers })),
   };
 }
