@@ -5,9 +5,8 @@
  * in the artwork's 1024×1024 coordinate space.
  */
 
-const INK = '#060708';
-const WHITE = '#F2F4F3';
-const MINT = '#2BD9A0';
+const BODY = '#FBF8F2';
+const ACCENT = '#4DBB95';
 
 /** Length of one groove cycle in seconds, as in the app. */
 export const GROOVE_SECONDS = 3;
@@ -130,22 +129,26 @@ function paths(): Record<keyof typeof PATHS, Path2D> {
 export function drawDancer(ctx: CanvasRenderingContext2D, pose: DancePose): void {
   const shapes = paths();
 
+  // As in the app, the outlines are cut out, so the stage behind the canvas shows through them.
+  const cut = (stroke: () => void) => {
+    ctx.globalCompositeOperation = 'destination-out';
+    stroke();
+    ctx.globalCompositeOperation = 'source-over';
+  };
   const shape = (path: Path2D, color: string) => {
     ctx.fillStyle = color;
     ctx.fill(path);
-    ctx.strokeStyle = INK;
     ctx.lineWidth = 6;
     ctx.lineJoin = 'round';
-    ctx.stroke(path);
+    cut(() => ctx.stroke(path));
   };
   const limb = (a: Point, b: Point, width: number, color: string) => {
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.lineTo(b.x, b.y);
-    ctx.strokeStyle = INK;
     ctx.lineWidth = width + 7;
-    ctx.stroke();
+    cut(() => ctx.stroke());
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     ctx.stroke();
@@ -163,38 +166,38 @@ export function drawDancer(ctx: CanvasRenderingContext2D, pose: DancePose): void
     ctx.restore();
   };
 
-  shoe(shapes.mintShoe, pose.mintAnkle, pose.mintFootAngle, MINT);
-  limb(pose.hip, pose.mintKnee, 51, MINT);
-  limb(pose.mintKnee, pose.mintAnkle, 45, MINT);
-  joint(pose.mintKnee, 27, MINT);
-  joint(pose.mintAnkle, 25, MINT);
+  shoe(shapes.mintShoe, pose.mintAnkle, pose.mintFootAngle, ACCENT);
+  limb(pose.hip, pose.mintKnee, 51, ACCENT);
+  limb(pose.mintKnee, pose.mintAnkle, 45, ACCENT);
+  joint(pose.mintKnee, 27, ACCENT);
+  joint(pose.mintAnkle, 25, ACCENT);
 
-  shoe(shapes.whiteShoe, pose.whiteAnkle, pose.whiteFootAngle, WHITE);
-  limb(pose.hip, pose.whiteKnee, 51, WHITE);
-  limb(pose.whiteKnee, pose.whiteAnkle, 43, WHITE);
-  joint(pose.whiteKnee, 26, WHITE);
-  joint(pose.whiteAnkle, 26, WHITE);
+  shoe(shapes.whiteShoe, pose.whiteAnkle, pose.whiteFootAngle, BODY);
+  limb(pose.hip, pose.whiteKnee, 51, BODY);
+  limb(pose.whiteKnee, pose.whiteAnkle, 43, BODY);
+  joint(pose.whiteKnee, 26, BODY);
+  joint(pose.whiteAnkle, 26, BODY);
 
-  limb(pose.rearShoulder, pose.rearElbow, 45, WHITE);
-  limb(pose.rearElbow, pose.raisedHand, 40, WHITE);
-  joint(pose.rearElbow, 25, WHITE);
-  joint(pose.raisedHand, 26, WHITE);
+  limb(pose.rearShoulder, pose.rearElbow, 45, BODY);
+  limb(pose.rearElbow, pose.raisedHand, 40, BODY);
+  joint(pose.rearElbow, 25, BODY);
+  joint(pose.raisedHand, 26, BODY);
 
   // Torso, shirt and head move with the hip and rotate around it.
   ctx.save();
   ctx.translate(pose.hip.x, pose.hip.y);
   ctx.rotate(pose.angle);
   ctx.translate(-555, -491);
-  shape(shapes.torso, MINT);
-  shape(shapes.shirt, WHITE);
+  shape(shapes.torso, ACCENT);
+  shape(shapes.shirt, BODY);
   ctx.restore();
 
-  joint(pose.hip, 28, WHITE);
-  limb(pose.shoulder, pose.frontElbow, 43, WHITE);
-  limb(pose.frontElbow, pose.frontHand, 40, WHITE);
-  joint(pose.frontElbow, 25, WHITE);
-  joint(pose.shoulder, 25, WHITE);
-  joint(pose.frontHand, 25, WHITE);
+  joint(pose.hip, 28, BODY);
+  limb(pose.shoulder, pose.frontElbow, 43, BODY);
+  limb(pose.frontElbow, pose.frontHand, 40, BODY);
+  joint(pose.frontElbow, 25, BODY);
+  joint(pose.shoulder, 25, BODY);
+  joint(pose.frontHand, 25, BODY);
 
   ctx.save();
   ctx.translate(pose.hip.x, pose.hip.y);
@@ -203,16 +206,15 @@ export function drawDancer(ctx: CanvasRenderingContext2D, pose: DancePose): void
   ctx.translate(482, 265);
   ctx.rotate(pose.nod);
   ctx.translate(-482, -265);
-  shape(shapes.head, MINT);
-  shape(shapes.cap, WHITE);
+  shape(shapes.head, ACCENT);
+  shape(shapes.cap, BODY);
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(461, 161);
   ctx.lineTo(607, 211);
-  ctx.strokeStyle = INK;
   ctx.lineWidth = 12;
-  ctx.stroke();
-  ctx.strokeStyle = WHITE;
+  cut(() => ctx.stroke());
+  ctx.strokeStyle = BODY;
   ctx.lineWidth = 6;
   ctx.stroke();
   ctx.restore();

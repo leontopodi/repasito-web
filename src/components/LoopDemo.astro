@@ -14,6 +14,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
 
 <figure class="demo" data-loop-demo data-start={start} data-end={end} style={`--start:${start};--end:${end};`}>
   <div class="demo__stage" role="img" aria-label={dict.demo.label}>
+    <span class="demo__light" aria-hidden="true"></span>
     <canvas class="demo__dancer" data-dancer width="1024" height="1024"></canvas>
   </div>
 
@@ -78,8 +79,9 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     --cells: 8;
     margin: 0;
     padding: clamp(1rem, 2.5vw, 1.5rem);
-    background: var(--stage);
+    background: var(--card);
     border-radius: var(--radius-l);
+    box-shadow: var(--shadow);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -94,11 +96,29 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     place-items: center;
     overflow: hidden;
     border-radius: 12px;
-    /* The launch screen's spotlight. */
-    background: radial-gradient(ellipse 58% 72% at 50% 52%, #123f33 0%, #0b211c 46%, var(--ink) 100%);
+    /* The app's launch stage: a warm light from above and its pool on the floor. */
+    background:
+      radial-gradient(ellipse 46% 9% at 50% 85%, rgb(246 214 150 / 0.36), transparent),
+      linear-gradient(var(--stage-top), var(--stage-bottom));
+  }
+
+  /* The blur sits on the parent, so it softens the cone's edges after they are cut. */
+  .demo__light {
+    position: absolute;
+    inset: -6% 14% 15%;
+    filter: blur(12px);
+  }
+
+  .demo__light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(246 214 150 / 0.03), rgb(246 214 150 / 0.26));
+    clip-path: polygon(42% 0, 58% 0, 92% 100%, 8% 100%);
   }
 
   .demo__dancer {
+    position: relative;
     width: min(78%, 420px);
     aspect-ratio: 1;
     transition: transform 160ms ease-out;
@@ -128,8 +148,8 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     place-items: center;
     height: 48px;
     border-radius: var(--radius-s);
-    background: var(--stage-raised);
-    color: var(--haze);
+    background: var(--field);
+    color: var(--muted);
     font-weight: 700;
     font-stretch: 80%;
     font-size: var(--step-1);
@@ -137,13 +157,13 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   .demo__counts li.is-in-loop {
-    background: var(--mint-deep);
-    color: var(--chalk);
+    background: var(--section);
+    color: var(--section-ink);
   }
 
   .demo__counts li.is-current {
-    background: var(--mint);
-    color: var(--ink);
+    background: var(--jade);
+    color: #fff;
   }
 
   .demo__loop {
@@ -152,7 +172,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     bottom: -6px;
     left: calc((var(--start) - 1) / var(--cells) * 100%);
     width: calc((var(--end) - var(--start) + 1) / var(--cells) * 100%);
-    border: 2px solid var(--mint);
+    border: 2px solid var(--section-ink);
     border-radius: 10px;
     pointer-events: none;
   }
@@ -163,7 +183,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     width: 14px;
     height: 40px;
     translate: 0 -50%;
-    background: var(--mint);
+    background: var(--section-ink);
     border-radius: 6px;
     pointer-events: auto;
     cursor: ew-resize;
@@ -173,7 +193,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     content: '';
     position: absolute;
     inset: 11px 5px;
-    border-inline: 1.5px solid var(--ink);
+    border-inline: 1.5px solid var(--section);
   }
 
   .demo__handle--start {
@@ -199,7 +219,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: transparent;
-    color: var(--chalk);
+    color: var(--text);
     font: inherit;
     font-weight: 600;
     font-size: var(--step--1);
@@ -211,6 +231,9 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
     display: grid;
     place-items: center;
     padding: 0;
+    background: var(--jade);
+    border-color: var(--jade);
+    color: #fff;
   }
 
   .demo__play svg {
@@ -249,13 +272,13 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
 
   .demo__speed input:checked + span,
   .demo__mirror[aria-pressed='true'] {
-    background: var(--chalk);
-    border-color: var(--chalk);
-    color: var(--ink);
+    background: var(--gold-fill);
+    border-color: var(--gold-line);
+    color: var(--gold-ink);
   }
 
   .demo__speed input:focus-visible + span {
-    outline: 2px solid var(--mint);
+    outline: 2px solid var(--jade-ink);
     outline-offset: 3px;
   }
 
@@ -265,7 +288,7 @@ const groupName = `speed-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   .demo__hint {
-    color: var(--haze);
+    color: var(--muted);
     font-size: var(--step--1);
   }
 </style>

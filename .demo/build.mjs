@@ -24,7 +24,7 @@ writeFileSync(`${out}/index.html`, `<!DOCTYPE html>
 <link rel="stylesheet" href="app.css">
 <style>
 .demo-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.5rem .75rem;background:#0e1211;color:#fff;font-size:.8125rem}
-.demo-tag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2bd9a0}
+.demo-tag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a7356}
 .demo-tabs{display:flex;gap:.25rem;background:rgb(255 255 255/.1);border-radius:.6rem;padding:.2rem}
 .demo-tabs button{min-height:2.25rem;padding:0 .75rem;border:0;border-radius:.45rem;background:transparent;color:#fff;font-weight:650}
 .demo-tabs button[aria-pressed=true]{background:#fff;color:#0e1211}

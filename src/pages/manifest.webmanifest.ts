@@ -9,8 +9,8 @@ export const GET: APIRoute = () =>
       short_name: 'RePasito',
       start_url: withBase('/'),
       display: 'browser',
-      background_color: '#060708',
-      theme_color: '#060708',
+      background_color: '#fdfbf7',
+      theme_color: '#fdfbf7',
       icons: [
         { src: withBase('/icons/icon-192.png'), sizes: '192x192', type: 'image/png' },
         { src: withBase('/icons/icon-512.png'), sizes: '512x512', type: 'image/png' },

@@ -20,7 +20,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const outDir = join(root, 'public', 'og');
 const font = pathToFileURL(join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'));
 const fontExt = pathToFileURL(join(root, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2'));
-const logo = pathToFileURL(join(root, 'scripts/og/logo.png'));
+const dancer = pathToFileURL(join(root, 'scripts/og/dancer.svg'));
 
 const CHROME = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(
   (path): path is string => !!path && existsSync(path),
@@ -64,29 +64,33 @@ function page(title: string, storeName: string, lang: string): string {
   body {
     display: grid; grid-template-columns: 1fr 470px; align-items: center;
     padding: 0 0 0 72px;
-    background: radial-gradient(ellipse 420px 520px at 965px 330px, #123f33 0%, #0b211c 46%, #060708 100%), #060708;
-    color: #f2f4f3;
+    background: linear-gradient(#fdfbf7, #f5f0e6);
+    color: #1b1612;
     font-family: Archivo, ${fallback}sans-serif;
   }
   .copy { display: grid; gap: 34px; }
   .brand { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
-  .brand span { width: 14px; height: 14px; border-radius: 50%; background: #2bd9a0; }
   h1 {
     font-size: ${headlineSize(title, lang)}px; font-weight: 850; font-stretch: 122%;
     line-height: ${lang in FALLBACK && lang !== 'ru' ? 1.22 : 1.02}; letter-spacing: ${lang in FALLBACK ? 0 : '-0.025em'};
     text-wrap: balance; word-break: ${lang in FALLBACK && lang !== 'ru' ? 'keep-all' : 'normal'}; overflow-wrap: anywhere;
   }
   p { display: grid; gap: 8px; font-size: 28px; font-weight: 600; }
-  small { font-size: 22px; font-weight: 500; color: #9ba7a2; }
-  img { width: 470px; height: 470px; mix-blend-mode: lighten; }
+  small { font-size: 22px; font-weight: 500; color: #6a6158; }
+  /* The app's launch stage: warm black, a light from above, its pool on the floor. */
+  .stage { position: relative; width: 430px; height: 550px; border-radius: 36px; overflow: hidden;
+    background: radial-gradient(ellipse 210px 46px at 50% 462px, rgb(246 214 150 / 0.36), transparent), linear-gradient(#2a231d, #16110e); }
+  .light { position: absolute; inset: -20px 40px 88px; filter: blur(12px); }
+  .light::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(246 214 150 / 0.03), rgb(246 214 150 / 0.26)); clip-path: polygon(41% 0, 59% 0, 96% 100%, 4% 100%); }
+  .stage img { position: absolute; left: -32px; top: 14px; width: 494px; height: 494px; }
 </style>
 <body>
   <div class="copy">
-    <div class="brand"><span></span>RePasito</div>
+    <div class="brand">RePasito</div>
     <h1>${headlineHtml(title, lang)}</h1>
     <p>${escapeHtml(storeName.replace(/^RePasito\s*[:：]\s*/, ''))}<small>iPhone &amp; Android</small></p>
   </div>
-  <img src="${logo}" alt="">
+  <div class="stage"><div class="light"></div><img src="${dancer}" alt=""></div>
 </body>
 </html>`;
 }
