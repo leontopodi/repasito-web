@@ -2,7 +2,7 @@
 // LibraryView, LibrarySubscriptionViews (LibraryProPill), PaywallView, PaywallComparison, PaywallPlanRow,
 // MediaSetupSpeedGauge, ReceiveReferralView (ReferralCodePopup).
 // The flow a follower takes: Library's "Try Pro free" pill, the plans, "Have a code?", the code, the creator's deal.
-import { fill, percent } from '/src/strings.mjs';
+import { fill } from '/src/strings.mjs';
 import { dividePrice } from '/src/money.mjs';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -10,7 +10,14 @@ export const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ESCAPE
 
 /** Which glyph stands for a source. The app uses plain glyphs too, not the services' logos. */
 const SOURCE_ICON = { youtube: 'square-play', video: 'video', appleMusic: 'music' };
-const KEY_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+/** Letter rows of the iPhone keyboard in the app's language (the Simulator shows QWERTZ for German, AZERTY for French). */
+const KEY_ROWS = {
+  de: ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', 'YXCVBNM'],
+  fr: ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'],
+  default: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
+};
+/** The app writes a discount as "%lld%%" in every language: "20%", never "20 %". */
+const percent = (value) => `${value}%`;
 /** The app's Speed dial (MediaSetupSpeedGauge) on the 24 pt grid: an arc over the top and a needle. */
 const SPEED_GAUGE = '<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19A10 10 0 1 1 20.66 19"/><path d="M12 14L16 10"/></svg></span>';
 
@@ -24,9 +31,8 @@ export function renderApp(input, icon) {
   <section class="screen cover" id="plans"><div class="backdrop"></div>${plans(input, icon)}</section>
   <div class="dim" id="dim"></div>
   ${popups(input)}
-  ${keyboard(icon)}
+  ${keyboard(icon, input.lang)}
   ${statusBar()}
-  <div class="home-indicator"></div>
   <div class="overlay" id="overlay"><svg class="arrows" id="arrows"></svg><div class="callout" id="callout"><i></i><span></span></div><div class="tap" id="tap"></div></div>
 </div>`;
 }
@@ -38,7 +44,7 @@ export function calloutTexts(input) {
     home: s.tryProFree,
     plans: s.haveCode,
     code: s.apply,
-    deal: fill(s.offFirstYear, percent(input.lang, input.discountPercent)),
+    deal: fill(s.offFirstYear, percent(input.discountPercent)),
   };
 }
 
@@ -95,17 +101,17 @@ function plans({ strings: s, prices, code, name, lang, discountPercent }, icon) 
     <span class="offer__price"><b>${esc(prices.yearly)}</b><small>${perYear}</small></span></div>`;
   const creatorYearly = `<div class="offer is-on" data-when="after" data-target="deal"><span class="offer__lead">${selected}<span class="offer__name">${esc(s.yearly)}${badge}</span></span>
     <span class="offer__price"><span class="offer__deal"><s>${esc(prices.yearly)}</s><b>${esc(prices.creatorFirstYear)}</b></span>
-    <small><s>${esc(fill(s.monthlyEquivalent, dividePrice(prices.yearly, 12)))}</s>${equivalent(prices.creatorFirstYear)}</small></span></div>`;
+    <small><s>${esc(dividePrice(prices.yearly, 12))}</s>${equivalent(prices.creatorFirstYear)}</small></span></div>`;
   const monthly = `<div class="offer"><span class="offer__lead">${radio}<span class="offer__name">${esc(s.monthly)}</span></span>
     <span class="offer__price"><b>${esc(prices.monthly)}</b><small>${esc(s.perMonth)}</small></span></div>`;
-  const line = esc(fill(s.creatorLine, name, percent(lang, discountPercent), '\u0000')).replace('\u0000', `<strong>${esc(code)}</strong>`);
+  const line = esc(fill(s.creatorLine, name, percent(discountPercent), '\u0000')).replace('\u0000', `<strong>${esc(code)}</strong>`);
   return `<div class="close">${icon('x')}</div><div class="eyebrow">${esc(s.proTitle)}</div>
   <div class="plans">
     <h1><span data-fit="0.65">${esc(s.paywallTitle)}</span></h1>
     ${comparison(s, icon)}
     <div class="offers">${yearly}${creatorYearly}${monthly}</div>
     <div class="have-code" data-when="before"><span data-target="have-code">${icon('gift')}${esc(s.haveCode)}</span></div>
-    <div class="code-line" data-when="after"><i class="dot">${icon('check')}</i><span>${line}</span><em>${esc(s.change)}</em></div>
+    <div class="code-line" data-when="after"><i class="tick">${icon('check')}</i><span>${line}</span><em>${esc(s.change)}</em></div>
   </div>
   <div class="checkout">
     <div class="primary">${esc(s.tryFreeWeek)}</div>
@@ -131,12 +137,15 @@ function popups({ strings: s, code, name }) {
     </div></div>`;
 }
 
-function keyboard(icon) {
+function keyboard(icon, lang) {
+  const rows = KEY_ROWS[lang] ?? KEY_ROWS.default;
   const letters = (row) => [...row].map((letter) => `<span class="key" data-key="${letter}">${letter}</span>`).join('');
   return `<div class="keyboard" id="keyboard">
-    <div class="keys">${letters(KEY_ROWS[0])}</div>
-    <div class="keys">${letters(KEY_ROWS[1])}</div>
-    <div class="keys"><span class="key key--wide key--shift">${icon('arrow-big-up', 'fill')}</span>${letters(KEY_ROWS[2])}<span class="key key--wide key--delete">${icon('delete')}</span></div>
-    <div class="keys keys--bottom"><span class="key key--mode">123</span><span class="key key--space"></span><span class="key key--go">${icon('corner-down-left')}</span></div>
+    <div class="suggestions"><span></span><span></span></div>
+    <div class="keys">${letters(rows[0])}</div>
+    <div class="keys">${letters(rows[1])}</div>
+    <div class="keys"><span class="key key--wide key--shift">${icon('arrow-big-up', 'fill')}</span>${letters(rows[2])}<span class="key key--wide key--delete">${icon('delete')}</span></div>
+    <div class="keys keys--bottom"><span class="key key--mode">123</span><span class="key key--space"></span><span class="key key--go">${icon('arrow-right')}</span></div>
+    <div class="keyboard__extras">${icon('smile')}${icon('mic')}</div>
   </div>`;
 }

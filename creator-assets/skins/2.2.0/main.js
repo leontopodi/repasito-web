@@ -4,7 +4,7 @@ import { renderApp, calloutTexts } from './screens.js';
 import { buildTimeline, stateAt } from './timeline.js';
 import { createOverlay } from './callouts.js';
 
-const ICONS = ['layout-grid', 'settings', 'plus', 'gift', 'check', 'x', 'sparkle', 'repeat', 'badge', 'square-play', 'video', 'music',
+const ICONS = ['layout-grid', 'settings', 'plus', 'gift', 'check', 'x', 'sparkle', 'arrow-right', 'smile', 'mic', 'repeat', 'badge', 'square-play', 'video', 'music',
   'delete', 'arrow-big-up', 'corner-down-left'];
 /** The Latin face stands in for the iPhone's system font; each East Asian language adds its own face behind it. */
 const EXTRA_FONT = { ja: 'noto-sans-jp', ko: 'noto-sans-kr', 'zh-hans': 'noto-sans-sc' };
@@ -55,7 +55,7 @@ function createApply(root, input, timeline, overlay) {
   const $ = (selector) => root.querySelector(selector);
   const phone = $('#phone');
   const parts = {
-    plans: $('#plans'), dim: $('#dim'), entry: $('#popup-entry'), done: $('#popup-done'),
+    plans: $('#plans'), checkout: $('#plans .checkout'), dim: $('#dim'), entry: $('#popup-entry'), done: $('#popup-done'),
     keyboard: $('#keyboard'), typed: $('#typed'), placeholder: $('#placeholder'), apply: $('#apply'), spinner: $('#spinner'),
   };
   const keys = new Map([...root.querySelectorAll('[data-key]')].map((key) => [key.dataset.key, key]));
@@ -70,6 +70,8 @@ function createApply(root, input, timeline, overlay) {
 
     const lift = state.keyboard * (keyboardHeight - safeBottom);
     parts.keyboard.style.transform = `translateY(${(1 - state.keyboard) * 100}%)`;
+    // As in the app, the keyboard lifts the plans' pinned button and terms above it.
+    parts.checkout.style.bottom = `${17 + lift}px`;
     parts.entry.style.display = state.popup === 'entry' ? '' : 'none';
     parts.entry.style.bottom = `${safeBottom + lift}px`;
     parts.entry.style.opacity = String(state.popupOpacity);
