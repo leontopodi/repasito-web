@@ -52,12 +52,12 @@ Token convention: `<channel>_<placement>`, lowercase, at most 40 characters (App
 
 ## App Store screenshots
 
-Each home page shows that language's App Store screenshots below the hero: five across on wide screens, a strip that scrolls sideways on narrow ones. Both Spanish pages use the same set.
+Each home page shows that language's App Store screenshots below the hero: five across on wide screens, a strip that scrolls sideways on narrow ones.
 
 The WebP files in `public/screens/<set>/` are generated from the store originals. After the store screenshots change:
 
 ```sh
-npm run screenshots -- "<path to the 'RePasito App Store screenshots' folder>"
+npm run screenshots -- "<path to the folder of store originals, e.g. v231-function-set>"
 ```
 
 The captions printed on the screenshots are the `screens` strings of each language in `src/i18n/locales/`; they are the images' alt text and their captions in the structured data. Panels, widths and file paths are defined in `src/config/screenshots.ts`, and each locale names its set in `src/i18n/locales.ts`.
