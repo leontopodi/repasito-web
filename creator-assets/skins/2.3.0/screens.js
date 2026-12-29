@@ -8,8 +8,13 @@ import { dividePrice } from '/src/money.mjs';
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
 
-/** Which glyph stands for a source. The app uses plain glyphs too, not the services' logos. */
-const SOURCE_ICON = { youtube: 'square-play', video: 'video', appleMusic: 'music' };
+/** The app's own source icons (LibrarySourceGlyph): the shapes of SF Symbols play.rectangle.fill and video, and Apple's
+    published Apple Music icon in the app's gold (docs/design/media-source-assets.md in the app repository). */
+const SOURCE_ICON = {
+  youtube: '<span class="icon"><svg aria-hidden="true" viewBox="0 0 77 77" fill="currentColor"><path fill-rule="evenodd" d="M10 8.5H67a10 10 0 0 1 10 10V58.5a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10V18.5a10 10 0 0 1 10-10ZM29 28.1V48.7a3 3 0 0 0 4.5 2.6L51.3 41a3 3 0 0 0 0-5.2L33.5 25.5a3 3 0 0 0-4.5 2.6Z"/></svg></span>',
+  video: '<span class="icon"><svg aria-hidden="true" viewBox="0 0 77 77" fill="none" stroke="currentColor" stroke-width="5.3" stroke-linejoin="round"><rect x="2.7" y="15.4" width="50.8" height="46.1" rx="9"/><path d="M53.5 34 L68.6 21.3 Q74.2 17.2 74.2 23.6 V53.3 Q74.2 59.7 68.6 55.6 L53.5 43"/></svg></span>',
+  appleMusic: '<img class="icon" src="/skins/2.3.0/apple-music.png" alt="">',
+};
 /** Letter rows of the iPhone keyboard in the app's language (the Simulator shows QWERTZ for German, AZERTY for French). */
 const KEY_ROWS = {
   de: ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', 'YXCVBNM'],
@@ -57,8 +62,10 @@ function statusBar() {
 }
 
 function library({ strings: s, songs }, icon) {
-  const tiles = songs.map((song) => {
-    const glyph = icon(SOURCE_ICON[song.source]);
+  // The Apple Music song comes last, so that the first label does not lie over Apple's icon.
+  const ordered = [...songs].sort((a, b) => (a.source === 'appleMusic') - (b.source === 'appleMusic'));
+  const tiles = ordered.map((song) => {
+    const glyph = SOURCE_ICON[song.source];
     // As in the app: a video shows a picture with a small source badge; a song shows the source glyph alone.
     const picture = song.source === 'appleMusic' ? glyph : `<img class="art" src="${esc(song.picture)}" alt=""><span class="tile__badge">${glyph}</span>`;
     return `<div class="tile"><div class="tile__picture">${picture}</div><div class="tile__title">${esc(song.title)} · ${esc(song.artist)}</div></div>`;
