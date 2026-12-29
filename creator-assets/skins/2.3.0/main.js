@@ -5,7 +5,7 @@ import { buildTimeline, stateAt } from './timeline.js';
 import { createOverlay } from './callouts.js';
 import { createLiquid, lightTick } from './liquid.js';
 
-const ICONS = ['layout-grid', 'settings', 'plus', 'gift', 'check', 'x', 'sparkle', 'arrow-right', 'smile', 'mic', 'repeat', 'badge', 'square-play', 'video', 'music',
+const ICONS = ['layout-grid', 'settings', 'plus', 'gift', 'check', 'x', 'sparkle', 'arrow-right', 'smile', 'mic', 'repeat', 'badge', 'video',
   'delete', 'arrow-big-up', 'corner-down-left'];
 /** The Latin face stands in for the iPhone's system font; each East Asian language adds its own face behind it. */
 const EXTRA_FONT = { ja: 'noto-sans-jp', ko: 'noto-sans-kr', 'zh-hans': 'noto-sans-sc' };
