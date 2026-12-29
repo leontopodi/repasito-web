@@ -25,7 +25,7 @@ test('words the price line and the percent as the language does', () => {
   assert.match(percent('de', 20), /^20\s%$/);
 });
 
-for (const id of ['2.1.2', '2.2.0']) test(`every language of skin ${id} has every string, with the same blanks as English`, async () => {
+for (const id of ['2.1.2', '2.2.0', '2.3.0']) test(`every language of skin ${id} has every string, with the same blanks as English`, async () => {
   const skin = await loadSkin(id);
   const keys = Object.keys(JSON.parse(await readFile(path.join(skin.dir, 'keys.json'), 'utf8'))).sort();
   const blanks = (text) => [...text.matchAll(/\{(\d+)\}/g)].map((match) => match[1]).sort().join();

@@ -72,6 +72,7 @@ The captions printed on the screenshots are the `screens` strings of each langua
 - After each deploy, `scripts/indexnow.mjs` submits the sitemap URLs to IndexNow (Bing, Yandex, Naver, Seznam, Yep). The key is the 32-character `.txt` file in `public/`.
 - The sitemap's `lastmod` and each page's `dateModified` are the date of the commit being built.
 - Share images: `npm run og` renders one 1200×630 image per language into `public/og/` with the localized headline. Run it after changing a hero title; it needs Chrome plus Inter and Noto Sans CJK fonts.
+- Colours: `src/styles/global.css` (site) and `src/creators/console.css` (creator pages) hold the app's palette since 2.3.0: cream page, jade for what you press, gold for the section you repeat. The dancer on its dark stage is the app's launch screen.
 
 ## Content
 

@@ -94,16 +94,17 @@ const playBadge = badge(`google-play-${def.playBadge}.png`, 'google-play-en.png'
   /* Text fallback when the official badge artwork is not available at build time. */
   .badge span {
     padding: 0.7rem 1.1rem;
-    border: 1px solid var(--chalk);
+    border: 1px solid var(--text);
     border-radius: 10px;
     font-weight: 650;
     font-stretch: 104%;
     line-height: 1.2;
-    background: var(--ink);
+    background: var(--text);
+    color: var(--ground);
   }
 
   .badge:hover span {
-    background: var(--chalk);
-    color: var(--ink);
+    background: var(--card);
+    color: var(--text);
   }
 </style>

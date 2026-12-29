@@ -48,6 +48,7 @@ const current = LOCALES.find((l) => l.slug === locale)!;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
     padding-block: 1.25rem;
   }
 
@@ -58,7 +59,7 @@ const current = LOCALES.find((l) => l.slug === locale)!;
     text-decoration: none;
     font-weight: 800;
     font-stretch: 112%;
-    font-size: var(--step-1);
+    font-size: clamp(1.1rem, 5vw, var(--step-1));
     letter-spacing: -0.01em;
   }
 
@@ -68,6 +69,7 @@ const current = LOCALES.find((l) => l.slug === locale)!;
 
   .lang {
     position: relative;
+    min-width: 0;
   }
 
   .lang summary {
@@ -77,11 +79,12 @@ const current = LOCALES.find((l) => l.slug === locale)!;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding-inline: 0.9rem;
+    padding-inline: clamp(0.65rem, 2.6vw, 0.9rem);
     border: 1px solid var(--rule);
     border-radius: 999px;
-    font-size: var(--step--1);
+    font-size: clamp(0.75rem, 3.3vw, var(--step--1));
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .lang summary::-webkit-details-marker {
@@ -112,10 +115,10 @@ const current = LOCALES.find((l) => l.slug === locale)!;
     padding: 0.4rem;
     list-style: none;
     min-width: 13rem;
-    background: var(--stage-raised);
+    background: var(--card);
     border: 1px solid var(--rule);
     border-radius: 12px;
-    box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+    box-shadow: 0 16px 40px rgb(80 60 30 / 0.18);
   }
 
   .lang a {
@@ -127,10 +130,11 @@ const current = LOCALES.find((l) => l.slug === locale)!;
   }
 
   .lang a:hover {
-    background: rgb(242 244 243 / 0.07);
+    background: var(--field);
   }
 
   .lang a[aria-current] {
-    color: var(--mint);
+    color: var(--jade-ink);
+    font-weight: 700;
   }
 </style>

@@ -39,7 +39,7 @@ jobs:
         working-directory: creator-assets
     env:
       BACKEND_URL: https://europe-west1-rebailamos.cloudfunctions.net/creatorDirectory
-      # Sets drawn per run, about a minute each. More than that wait for the next run.
+      # Sets drawn per run, about a minute and a half each. More than that wait for the next run.
       LIMIT: 40
     steps:
       - uses: actions/checkout@v4

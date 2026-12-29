@@ -1,20 +1,29 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 /*
- * Tokens. Brand colors come from the app icon masters.
- * Mint has one meaning on this site: the part you are repeating (the loop,
- * the active count). It is never used for decoration.
+ * Tokens. The app's new look (2.3.0): cream page, jade for what you press, gold for the section you repeat.
+ * Jade fills carry only large, bold white words (3.9:1). Small jade words use --jade-ink, small gold words --gold-ink.
  */
 :root {
-  color-scheme: dark;
-  --ink: #060708;
-  --stage: #0e1211;
-  --stage-raised: #161b1a;
-  --chalk: #f2f4f3;
-  --haze: #9ba7a2;
-  --mint: #2bd9a0;
-  --mint-deep: #0b3a2b;
-  --rule: rgb(242 244 243 / 0.12);
+  color-scheme: light;
+  --ground: #fdfbf7;
+  --ground-end: #f5f0e6;
+  --card: #ffffff;
+  --field: #f3ede1;
+  --text: #1b1612;
+  --muted: #6a6158;
+  --rule: rgb(120 95 55 / 0.2);
+  --jade: #24926f;
+  --jade-ink: #1a7356;
+  --section: #ebcb86;
+  --section-ink: #3d2c0c;
+  --gold-fill: #f3e1b8;
+  --gold-line: #b08a45;
+  --gold-ink: #7a5c22;
+  /* The dark stage behind the dancer, as on the app's launch screen and icon. */
+  --stage-top: #2a231d;
+  --stage-bottom: #16110e;
+  --shadow: 0 0 0 1px rgb(120 95 55 / 0.14), 0 14px 36px rgb(80 60 30 / 0.1);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP',
     'Apple SD Gothic Neo', 'Noto Sans KR', 'PingFang SC', 'Noto Sans SC', sans-serif;
@@ -47,8 +56,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--chalk);
+  min-height: 100vh;
+  background: linear-gradient(var(--ground), var(--ground-end)) no-repeat var(--ground-end);
+  color: var(--text);
   font-family: var(--font);
   font-size: var(--step-0);
   line-height: 1.6;
@@ -70,11 +80,11 @@ a {
 }
 
 a:hover {
-  text-decoration-color: var(--mint);
+  text-decoration-color: var(--gold-line);
 }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--jade-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -136,7 +146,7 @@ p {
 .lede {
   font-size: var(--step-1);
   line-height: 1.45;
-  color: var(--chalk);
+  color: var(--text);
   max-width: 34ch;
 }
 
@@ -145,7 +155,7 @@ p {
 }
 
 .muted {
-  color: var(--haze);
+  color: var(--muted);
 }
 
 .visually-hidden {
@@ -164,8 +174,8 @@ p {
   top: -100px;
   z-index: 10;
   padding: 0.6rem 1rem;
-  background: var(--chalk);
-  color: var(--ink);
+  background: var(--text);
+  color: var(--ground);
   border-radius: var(--radius-s);
 }
 

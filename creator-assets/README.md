@@ -21,7 +21,7 @@ The **Creator assets** workflow draws the set of every creator, and of every log
 
 There is no timer. If the backend's start is ever refused (its GitHub token expired or was revoked), sets stay as they are until the next start: run the workflow by hand to catch up, and renew the token.
 
-A set is on the creator's page as soon as it is drawn, which takes about a minute per creator.
+A set is on the creator's page as soon as it is drawn, which takes about a minute and a half per creator.
 
 Each creator has three settings, kept on the creator record in the backend:
 
@@ -49,13 +49,13 @@ From the repository root the same command is `npm run creator-assets -- --code �
 ```
 out/salsabob/
   manifest.json                 code, name, style, price country, skin, app version, drawnFrom, every file with its size
-  2.1.2/<language>/
-    01-home.jpg … 05-deal.jpg   one screenshot per step, with a numbered label and an arrow
+  2.3.0/<language>/
+    01-home.jpg … 04-deal.jpg   one screenshot per step, with a numbered label and an arrow
     01-home-clean.jpg …         the same without anything drawn over
     flow.mp4, flow-clean.mp4    the recording, 1206 × 2622, 30 fps, no sound
 ```
 
-The steps: the home screen with three songs, Settings, the plans screen, the code typed in, the plans screen with the creator's deal. No purchase is shown.
+The steps: the home screen with three songs, the plans screen, the code typed in, the plans screen with the creator's deal. No purchase is shown.
 
 The same input gives the same pictures: everything on screen is a function of the input and of the time in the clip.
 
@@ -102,6 +102,8 @@ The plans screen, the code popup, Settings or the Library changed: the assets mu
 **2.2.0, prepared on 27 Dec 2026, default since 28 Dec 2026.** `skins/2.2.0/` is drawn from the app's `main` at `13043803`, the code of the App Store build 91. It became the default on the day Apple approved 2.2.0, together with the release and the App Store free week on Yearly, because the 2.2.0 pictures show "7 DAYS FREE" and "Try 7 days free". To draw an older set, add `--skin 2.1.2` to the render command.
 
 The 2.2.0 flow has four steps instead of five: Library's "Try Pro free" pill, the plans with "Have a code?", the code, the plans with the creator's deal (free week, then the first-year price). Settings is no longer on the way, because 2.2.0 puts the pill on the Library. Monthly equivalents ("CHF 6.17/mo") are worked out from the written prices by `src/money.mjs`.
+
+**2.3.0, the new look, default from the day 2.3.0 is live on the App Store.** `skins/2.3.0/` is drawn from the app's `main` at `7476db3d`. Same four steps and the same wording as 2.2.0; cream page, jade buttons, gold for what is chosen, the light keyboard, and dark labels and arrows, which show on cream. The jade buttons' slow light is drawn too (`liquid.js`, 15 steps a second as in the app), so the clip has no still stretches any more and takes about 1.7 times as long to draw.
 
 ## Limits
 
