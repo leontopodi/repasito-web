@@ -24,7 +24,7 @@ export const it: Dict = {
     loopEnd: 'Fine del loop',
   },
   store: { appStore: 'Scarica su App Store', googlePlay: 'Disponibile su Google Play' },
-  screens: ['Esercitati in loop', 'Rallenta il ritmo', 'Una sezione alla volta', 'Con qualsiasi musica', 'Registra ogni prova'],
+  screens: ['Ripeti in loop la parte difficile', 'Rallenta musica e video', 'Una sezione alla volta', 'Con qualsiasi musica', 'Registrati e rivediti'],
   steps: {
     title: 'Come funziona un allenamento',
     items: [

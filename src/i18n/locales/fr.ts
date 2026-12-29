@@ -24,7 +24,7 @@ export const fr: Dict = {
     loopEnd: 'Fin de la boucle',
   },
   store: { appStore: 'Télécharger dans l’App Store', googlePlay: 'Disponible sur Google Play' },
-  screens: ['Entraîne-toi en boucle', 'Ralentis le tempo', 'Travaille un passage', 'Sur toutes tes musiques', 'Filme chaque prise'],
+  screens: ['Répète en boucle le passage dur', 'Ralentis musique & vidéo', 'Travaille un passage', 'Sur toutes tes musiques', 'Filme-toi & revois-toi'],
   steps: {
     title: 'Comment se passe une séance',
     items: [

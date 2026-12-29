@@ -6,8 +6,8 @@
  * each locale names its set in src/i18n/locales.ts.
  */
 
-/** Panels in store listing order. The originals are named `<position>-<panel>.png`. */
-export const SCREENSHOT_PANELS = ['loop', 'speed', 'section', 'music', 'record'] as const;
+/** Panels in store listing order, named as in the originals. */
+export const SCREENSHOT_PANELS = ['loop', 'slow', 'parts', 'music', 'review'] as const;
 
 export type ScreenshotPanel = (typeof SCREENSHOT_PANELS)[number];
 

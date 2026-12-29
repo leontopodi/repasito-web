@@ -24,7 +24,7 @@ export const pl: Dict = {
     loopEnd: 'Koniec pętli',
   },
   store: { appStore: 'Pobierz w App Store', googlePlay: 'Pobierz z Google Play' },
-  screens: ['Ćwicz w pętli', 'Zwolnij tempo', 'Ćwicz jeden fragment', 'Ćwicz do każdej muzyki', 'Nagrywaj każde podejście'],
+  screens: ['Zapętl tylko trudny fragment', 'Zwolnij muzykę i wideo', 'Ćwicz jeden fragment', 'Ćwicz do każdej muzyki', 'Nagrywaj i oglądaj'],
   steps: {
     title: 'Jak wygląda trening',
     items: [

@@ -24,7 +24,7 @@ export const de: Dict = {
     loopEnd: 'Loop-Ende',
   },
   store: { appStore: 'Laden im App Store', googlePlay: 'Jetzt bei Google Play' },
-  screens: ['Üben in Dauerschleife', 'Tempo runter', 'Übe einen Abschnitt', 'Üben zu jeder Musik', 'Jeden Take aufnehmen'],
+  screens: ['Schwere Stellen im Loop üben', 'Musik & Video verlangsamen', 'Übe einen Abschnitt', 'Üben zu jeder Musik', 'Aufnehmen & ansehen'],
   steps: {
     title: 'So läuft dein Training',
     items: [
