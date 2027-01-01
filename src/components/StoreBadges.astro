@@ -9,7 +9,10 @@ import { INVITE_CAMPAIGN } from '../lib/inviteLinks';
 
 interface Props {
   locale: LocaleSlug;
-  /** Where on the page the badges sit; becomes the campaign token `web_<placement>`. */
+  /**
+   * Where on the page the badges sit; becomes the campaign token `web_<placement>`. Two are special: `invite` always
+   * counts as an invite, and `creator` counts for the creator whose code is in the address.
+   */
   placement: string;
 }
 

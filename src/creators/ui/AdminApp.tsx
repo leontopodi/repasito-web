@@ -164,7 +164,7 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
       <>{bar}
         <main class="cx-phone" id="main">
           <BackLink onClick={() => go({ name: 'list' })} />
-          <AddCreatorForm api={backend.api} offer={config.offer} linksEnabled={config.linksEnabled} links={links}
+          <AddCreatorForm api={backend.api} offer={config.offer} links={links}
             onCreated={(creator) => { dispatch({ type: 'creatorSaved', creator }); refreshList(); void sendInvitation(creator.id); go({ name: 'added', id: creator.id }); }} />
         </main>
       </>
@@ -186,7 +186,7 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
     return (
       <>{bar}
         <main class="cx-phone" id="main">
-          <AddedView creator={detail.creator} links={links(detail.creator.code)} linksEnabled={config.linksEnabled} htmlLang={htmlLang}
+          <AddedView creator={detail.creator} links={links(detail.creator.code)} htmlLang={htmlLang}
             invitation={invitations[detail.creator.id]} onInvite={() => void sendInvitation(detail.creator.id)}
             onAddAnother={() => go({ name: 'add' })} onList={() => go({ name: 'list' })} />
         </main>
@@ -199,7 +199,7 @@ function Console({ backend, config, htmlLang, iconUrl, basePath, pagePath, creat
       <>{bar}
         <main class="cx-phone" id="main">
           <BackLink onClick={() => go({ name: 'list' })} />
-          <CreatorDetailView detail={detail} api={backend.api} config={config} htmlLang={htmlLang} siteUrl={siteUrl}
+          <CreatorDetailView detail={detail} api={backend.api} htmlLang={htmlLang} siteUrl={siteUrl}
             creatorCopy={creatorCopy} invitation={invitations[detail.creator.id]} onInvite={() => void sendInvitation(detail.creator.id)}
             onChanged={() => changed(detail.creator.id)} />
         </main>
@@ -332,7 +332,6 @@ interface AddedProps {
   readonly creator: AdminCreator;
   readonly links: { readonly invite: string; readonly page: string };
   /** Whether creator links exist, so there is a link for the creator's bio. */
-  readonly linksEnabled: boolean;
   readonly htmlLang: string;
   readonly invitation: InvitationState | undefined;
   readonly onInvite: () => void;
@@ -393,7 +392,7 @@ function CopyRow({ label, value, copyValue, code }: { label: string; value: stri
   );
 }
 
-function AddedView({ creator, links, linksEnabled, htmlLang, invitation, onInvite, onAddAnother, onList }: AddedProps): JSX.Element {
+function AddedView({ creator, links, htmlLang, invitation, onInvite, onAddAnother, onList }: AddedProps): JSX.Element {
   return (
     <>
       <div class="cx-stack cx-pad" style={{ paddingTop: '0.5rem' }}>
@@ -405,7 +404,7 @@ function AddedView({ creator, links, linksEnabled, htmlLang, invitation, onInvit
       </div>
       <section class="cx-card cx-card--list">
         <CopyRow label="Code" value={creator.code} code />
-        {linksEnabled && <CopyRow label="Link for their bio" value={links.invite} copyValue={`https://${links.invite}`} />}
+        <CopyRow label="Link for their bio" value={links.invite} copyValue={`https://${links.invite}`} />
         <CopyRow label="Their creator page" value={links.page} copyValue={`https://${links.page}`} />
       </section>
       <InvitationCard creator={creator} state={invitation} htmlLang={htmlLang} onSend={onInvite} />
@@ -420,7 +419,6 @@ function AddedView({ creator, links, linksEnabled, htmlLang, invitation, onInvit
 interface DetailProps {
   readonly detail: AdminCreatorDetail;
   readonly api: Backend['api'];
-  readonly config: Props['config'];
   readonly htmlLang: string;
   readonly siteUrl: string;
   readonly creatorCopy: CreatorCopy;
@@ -431,7 +429,7 @@ interface DetailProps {
 
 const ATTENTION = { price: 'The store gave no price', tax_rate: 'No tax rate for this storefront', exchange_rate: 'No exchange rate yet' } as const;
 
-function CreatorDetailView({ detail, api, config, htmlLang, siteUrl, creatorCopy, invitation, onInvite, onChanged }: DetailProps): JSX.Element {
+function CreatorDetailView({ detail, api, htmlLang, siteUrl, creatorCopy, invitation, onInvite, onChanged }: DetailProps): JSX.Element {
   const { creator } = detail;
   const count = (value: number): string => formatCount(value, htmlLang);
   const [dialog, setDialog] = useState<'edit' | 'payout' | 'end' | null>(null);
@@ -507,7 +505,7 @@ function CreatorDetailView({ detail, api, config, htmlLang, siteUrl, creatorCopy
       </section>
 
       <h2 class="cx-h2 cx-pad">What {creator.name} sees</h2>
-      <NumbersView code={creator.code} state={creator.state} copy={creatorCopy} htmlLang={htmlLang} link={config.linksEnabled ? creatorLinks(siteUrl, creator.code).invite : null}
+      <NumbersView code={creator.code} state={creator.state} copy={creatorCopy} htmlLang={htmlLang} link={creatorLinks(siteUrl, creator.code).invite}
         numbers={{ earnings: { readyCents: creator.owedCents, pendingCents: creator.pendingCents, paidCents: creator.paidCents }, report: detail.report,
           followerDiscountPercent: detail.followerDiscountPercent, updatedAt: Date.now() }} />
 

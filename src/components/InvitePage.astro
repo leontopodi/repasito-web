@@ -3,27 +3,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import StoreBadges from './StoreBadges.astro';
+import InviteCode from './InviteCode.astro';
 import Phrased from './Phrased.astro';
+import { CREATOR_OFFER } from '../creators/config';
+import { CREATOR_COPY } from '../creators/i18n';
+import { fill } from '../creators/logic/format';
 import { REFERRALS } from '../i18n/referrals';
-import type { LocaleSlug } from '../i18n';
+import { t, type LocaleSlug } from '../i18n';
 
+/**
+ * The page behind a friend's invite (`/i/?c=RP-7K2M9`) and behind the link in a creator's bio (`/i/?c=SALSABOB`). The
+ * site is static and public and holds no list of creators: `src/scripts/invite.ts` reads the code from the address and
+ * shows the block that fits. The page's description is the app's own, because a link preview can't know which it is.
+ */
 interface Props { locale: LocaleSlug }
 const { locale } = Astro.props;
 const d = REFERRALS[locale];
+const creator = CREATOR_COPY[locale];
+const deal = { percent: CREATOR_OFFER.percent };
 ---
 
-<BaseLayout locale={locale} page="i" title={d.title} description={d.offer} noindex analytics={false}>
+<BaseLayout locale={locale} page="i" title={d.title} description={t(locale).meta.description} noindex analytics={false}>
   <SiteHeader locale={locale} page="i" />
   <main id="main" class="invite wrap" data-invite-page data-copied={d.copied} data-copy-failed={d.copyFailed}>
     <h1><Phrased text={d.title} locale={locale} /></h1>
+
     <p class="lede" data-invite-detail hidden>{d.offer}</p>
-    <div class="invite__code" data-invite-detail hidden>
-      <code data-invite-code></code>
-      <button type="button" data-copy-invite>{d.copy}</button>
-      <p class="invite__status muted" role="status" aria-live="polite" data-copy-status></p>
-    </div>
-    <StoreBadges locale={locale} placement="invite" />
-    <p class="muted invite__instructions" data-invite-detail hidden>{d.afterInstall}</p>
+    <div class="code" data-invite-detail hidden><InviteCode copy={d.copy} /></div>
+    <div data-friend-only><StoreBadges locale={locale} placement="invite" /></div>
+    <p class="muted instructions" data-invite-detail hidden>{d.afterInstall}</p>
+
+    <p class="lede" data-creator-detail hidden>{fill(creator.inviteOffer, deal)}</p>
+    <ol class="steps" data-creator-detail hidden>
+      <li>
+        <h2><Phrased text={creator.inviteInstall} locale={locale} /></h2>
+        <StoreBadges locale={locale} placement="creator" />
+      </li>
+      <li>
+        <h2><Phrased text={creator.inviteCode} locale={locale} /></h2>
+        <p class="muted">{creator.inviteCodeHow}</p>
+        <div class="code"><InviteCode copy={d.copy} /></div>
+      </li>
+      <li>
+        <h2><Phrased text={creator.invitePractice} locale={locale} /></h2>
+        <p class="muted">{fill(creator.invitePracticeHow, deal)}</p>
+      </li>
+    </ol>
   </main>
   <SiteFooter locale={locale} page="i" />
 </BaseLayout>
@@ -41,11 +66,13 @@ const d = REFERRALS[locale];
     padding-block: 3rem 6rem;
     display: grid;
     justify-items: start;
+    align-content: start;
     gap: 1.5rem;
     min-height: 55vh;
   }
+  .invite [hidden] { display: none; }
   h1 { font-size: var(--step-4); }
-  .invite__code {
+  .code {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -56,22 +83,34 @@ const d = REFERRALS[locale];
     padding: 1rem 1.25rem;
     max-width: 100%;
   }
-  .invite [hidden] { display: none; }
-  code { font-size: var(--step-2); letter-spacing: 0.08em; user-select: all; }
-  button {
-    min-height: 44px;
-    padding: 0.5rem 0.9rem;
-    border: 0;
-    border-radius: 14px;
-    background: var(--jade);
-    color: #fff;
-    font: inherit;
-    font-size: 1.1875rem;
-    font-weight: 750;
-    cursor: pointer;
+  .instructions { max-width: 48ch; }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2.25rem;
   }
-  button:hover { background: var(--jade-ink); }
-  .invite__status { flex-basis: 100%; font-size: var(--step--1); }
-  .invite__status:empty { display: none; }
-  .invite__instructions { max-width: 48ch; }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem 0.5rem;
+    justify-items: start;
+  }
+  .steps li::before {
+    content: counter(step);
+    grid-row: 1 / span 3;
+    font-size: var(--step-3);
+    font-weight: 900;
+    font-stretch: 62%;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold-line);
+  }
+  .steps li > :global(*) { grid-column: 2; }
+  .steps h2 { font-size: var(--step-2); margin: 0; }
+  .steps p { margin: 0; max-width: 42ch; }
 </style>

@@ -4,7 +4,7 @@ const out = '/home/claude/demo-artifact';
 const icon = `data:image/webp;base64,${readFileSync('public/img/app-icon.webp').toString('base64')}`;
 await build({
   entryPoints: ['.demo/entry.tsx'], bundle: true, format: 'iife', outfile: `${out}/app.js`, jsx: 'automatic', jsxImportSource: 'preact',
-  define: { 'import.meta.env': JSON.stringify({ PUBLIC_CREATORS_DEMO: 'true', PUBLIC_CREATOR_LINKS_ENABLED: 'true', BASE_URL: '/' }), ICON_URL: JSON.stringify(icon) },
+  define: { 'import.meta.env': JSON.stringify({ PUBLIC_CREATORS_DEMO: 'true', BASE_URL: '/' }), ICON_URL: JSON.stringify(icon) },
   plugins: [{ name: 'demo', setup(b) {
     b.onResolve({ filter: /^\.\/firebase$/ }, () => ({ path: new URL('./firebase-stub.ts', import.meta.url).pathname }));
     // The font comes from the CDN stylesheet in index.html.

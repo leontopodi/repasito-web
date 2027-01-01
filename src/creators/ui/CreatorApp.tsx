@@ -153,7 +153,7 @@ function Signed({ backend, copy, config, htmlLang, iconUrl, basePath, pagePath, 
       <h1 class="cx-h1 cx-pad">{fill(copy.hi, { name: creator.name })}</h1>
       {state.failed && <RetryNotice copy={copy} onRetry={() => setReload((count) => count + 1)} />}
       <NumbersView code={creator.code} state={creator.state} numbers={dashboard} copy={copy} htmlLang={htmlLang}
-        link={config.linksEnabled ? creatorLinks(siteUrl, creator.code).invite : null}
+        link={creatorLinks(siteUrl, creator.code).invite}
         pictures={{ loadSet: backend.api.media, language: settings.language, onOpen: () => open('assets') }} onOpenVideos={() => open('videos')} />
       <NumbersFooter copy={copy} />
     </>

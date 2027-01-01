@@ -1,0 +1,28 @@
+---
+/** An invite code with its Copy button. `src/scripts/invite.ts` fills in the code. */
+interface Props { copy: string }
+const { copy } = Astro.props;
+---
+
+<code data-invite-code></code>
+<button type="button" data-copy-invite>{copy}</button>
+<p class="status muted" role="status" aria-live="polite" data-copy-status></p>
+
+<style>
+  code { font-size: var(--step-2); letter-spacing: 0.08em; user-select: all; overflow-wrap: anywhere; }
+  button {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-radius: 14px;
+    background: var(--jade);
+    color: #fff;
+    font: inherit;
+    font-size: 1.1875rem;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  button:hover { background: var(--jade-ink); }
+  .status { flex-basis: 100%; font-size: var(--step--1); }
+  .status:empty { display: none; }
+</style>

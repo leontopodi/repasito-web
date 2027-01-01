@@ -15,8 +15,6 @@ export interface FirebaseWebConfig {
 export interface CreatorsConfig {
   readonly enabled: boolean;
   readonly demo: boolean;
-  /** The invite page `/i/creator/?c=<code>` and the link for a creator's bio. Independent of the follower deal, which the apps deliver since 2.1.2. */
-  readonly linksEnabled: boolean;
   readonly firebase: FirebaseWebConfig | null;
   readonly recaptchaSiteKey: string | null;
   readonly emulators: boolean;
@@ -52,7 +50,6 @@ export function readCreatorsConfig(env: Env): CreatorsConfig {
   return {
     enabled: demo || requested,
     demo,
-    linksEnabled: flag(env.PUBLIC_CREATOR_LINKS_ENABLED),
     firebase,
     recaptchaSiteKey: text(env.PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY),
     emulators: flag(env.PUBLIC_FIREBASE_EMULATORS),

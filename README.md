@@ -87,12 +87,13 @@ The captions printed on the screenshots are the `screens` strings of each langua
 ## Invites
 
 `/i/?c=RP-7K2M9` and each localized `/<locale>/i/` show the invitation, a copyable code,
-tracked store buttons, and installation instructions. Invalid or absent codes show only the
-heading and store buttons. Switching languages keeps the validated invite and public media
+tracked store buttons, and installation instructions. With a creator's code (`/i/?c=SALSABOB`)
+the same page shows the follower deal and three steps instead; see *Creator pages*. Invalid or
+absent codes show only the heading and store buttons. Switching languages keeps the validated invite and public media
 fields (`c`, `src`, `id`, and an optional `s`/`e` pair in milliseconds).
 
-Invite buttons always use campaign `invite`; the `c` value here is an invite code, never an
-acquisition campaign. Google Play's nested, encoded `referrer` includes the validated link
+Invite buttons always use campaign `invite`, a creator's page `cr_<code>`; the `c` value here is
+a code, never an acquisition campaign. Google Play's nested, encoded `referrer` includes the validated link
 fields alongside its UTM fields. App Store links carry no code or media fields: iOS users
 must reopen the friend's link after installing or enter the code in View plans. The page
 loads no page-view analytics and sends no referrer header, so codes and media identifiers
@@ -122,14 +123,14 @@ website build does not establish that those production associations are active.
 
 ## Creator pages
 
-Two signed-in pages for the creator program, plus an invite page for creators' followers. All three are off unless the build is configured for them, so the default build contains none of their routes.
+Two signed-in pages for the creator program, plus an invite page for creators' followers. The signed-in pages are off unless the build is configured for them, so the default build contains none of their routes.
 
 | Page | Who | What |
 | --- | --- | --- |
 | `/creators/` (all languages) | Creators | Sign in with an emailed link, then see their code, their money, and month by month what they earned, their videos with RePasito, new subscribers and countries. Under "Show your followers where to enter it" are their own screenshots and screen recording. Only an email set up on the admin page gets a link; the page says the same for every email |
 | `/creators/demo/` (all languages) | Creators without a code yet | The same page with invented numbers, behind a demo login of their own (made on `/admin/` or by the outreach job, sent in a message). The numbers come from the backend, because they follow the program's terms. `?user=SALSABOB` fills in the username. The pictures are drawn for the example code, as for a creator |
 | `/admin/` | RePasito | Sign in with Google, then add and manage creators, record payouts, and manage the logins of the example page |
-| `/i/creator/?c=<code>` (all languages) | Followers | The creator's code, read from the address, the offer and the store badges with campaign token `cr_<code>` |
+| `/i/?c=<code>` (all languages) | Followers | The link for a creator's bio: the deal, then install, add the code (read from the address), practice. Store badges carry the campaign token `cr_<code>`. The address is the one of friends' invites because the installed apps open it themselves and read the code from `c`; in a longer path (`/i/name`) they take the path for the code |
 
 The pages are Preact apps under `src/creators/` and talk to the callables of the app repository's backend (`firebase/CREATORS.md` there). This repository, its logs and the built site are public, so they hold no creator: no list, no code, no name, no email, and no terms of the program: the numbers per subscriber and the sentence that states when money is paid come from the backend after sign-in, in the page's language. A creator's screenshots and recordings are drawn by `creator-assets/` (its own README), stored in the backend, and shown to that creator after sign-in. No other page loads their scripts. They are never indexed and load no analytics.
 
@@ -137,7 +138,6 @@ The pages are Preact apps under `src/creators/` and talk to the callables of the
 | --- | --- |
 | `PUBLIC_CREATORS_ENABLED=true` | Builds `/creators/` and `/admin/`. Needs the four `PUBLIC_FIREBASE_*` values |
 | `PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` | App Check for these pages |
-| `PUBLIC_CREATOR_LINKS_ENABLED=true` | Builds `/i/creator/` and shows the link for a creator's bio |
 | `PUBLIC_FIREBASE_EMULATORS=true` | Local work against the Firebase emulators |
 | `PUBLIC_CREATORS_DEMO=true` | Sample data and a stand-in sign-in, no backend. The build refuses this together with a Firebase configuration |
 

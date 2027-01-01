@@ -8,7 +8,7 @@ import { signInEmailOf, withSignInEmail } from '../src/creators/logic/signInLink
 import { adminReducer, creatorLinks, initialAdminState, invitationMailto, parseRoute, routeHash, type AdminRoute } from '../src/creators/logic/adminMachine';
 import { creatorCodeProblem, creatorSlug, isEmail, normalizeCreatorCode, normalizeInstagram } from '../src/creators/logic/code';
 import { creatorReducer, INITIAL_CREATOR_VIEW, resendWait, type CreatorEvent, type CreatorView } from '../src/creators/logic/creatorMachine';
-import { fill, followerDeal, formatCountry, formatDays, formatLocal, formatMoney, formatMonth, formatShort, offerSentence, parseCents } from '../src/creators/logic/format';
+import { fill, followerDeal, formatCountry, formatDays, formatLocal, formatMoney, formatMonth, formatShort, parseCents } from '../src/creators/logic/format';
 import { periodReport } from '../src/creators/logic/report';
 import { LOCALES } from '../src/i18n/locales';
 
@@ -23,7 +23,7 @@ const dashboard = (): Dashboard => ({
 
 describe('creator pages configuration', () => {
   it('builds no creator pages by default', () => {
-    expect(readCreatorsConfig({})).toMatchObject({ enabled: false, demo: false, linksEnabled: false, firebase: null, offer: CREATOR_OFFER });
+    expect(readCreatorsConfig({})).toMatchObject({ enabled: false, demo: false, firebase: null, offer: CREATOR_OFFER });
   });
   it('enables the pages with a complete Firebase configuration', () => {
     expect(readCreatorsConfig({ ...FIREBASE, PUBLIC_CREATORS_ENABLED: 'true' })).toMatchObject({ enabled: true, demo: false, firebase: { projectId: 'p' } });
@@ -34,9 +34,6 @@ describe('creator pages configuration', () => {
   it('never combines demo mode with a real backend', () => {
     expect(() => readCreatorsConfig({ ...FIREBASE, PUBLIC_CREATORS_DEMO: 'true' })).toThrow(/demo/i);
     expect(readCreatorsConfig({ PUBLIC_CREATORS_DEMO: 'true' })).toMatchObject({ enabled: true, demo: true, firebase: null });
-  });
-  it('switches the invite page on by itself', () => {
-    expect(readCreatorsConfig({ ...FIREBASE, PUBLIC_CREATORS_ENABLED: 'true', PUBLIC_CREATOR_LINKS_ENABLED: 'true' }).linksEnabled).toBe(true);
   });
 });
 
@@ -174,7 +171,7 @@ describe('admin page state', () => {
   });
   it('builds the links and the message for a creator', () => {
     const links = creatorLinks('https://repasito.app/', 'SALSABOB');
-    expect(links).toEqual({ invite: 'repasito.app/i/creator/?c=SALSABOB', page: 'repasito.app/creators' });
+    expect(links).toEqual({ invite: 'repasito.app/i/?c=SALSABOB', page: 'repasito.app/creators' });
     // The invitation's text comes from the backend; the page only turns it into a mail for the admin's own mail app.
     const mail = new URL(invitationMailto('bob+salsa@example.com', { subject: 'An invitation', text: 'Hi Bob,\n\nYour code: SALSABOB & more' }));
     expect(mail.protocol).toBe('mailto:');
@@ -184,15 +181,13 @@ describe('admin page state', () => {
   });
   it('states the follower deal the apps deliver: the discount alone while there is no free week', () => {
     expect(CREATOR_OFFER).toEqual({ trialDays: 0, percent: 20 });
-    expect(offerSentence(CREATOR_OFFER, CREATOR_COPY.en.inviteOffer, CREATOR_COPY.en.inviteOfferNoTrial)).toBe('Get 20% off your first year of the yearly plan.');
-    expect(offerSentence({ trialDays: 7, percent: 20 }, CREATOR_COPY.en.inviteOffer, CREATOR_COPY.en.inviteOfferNoTrial)).toBe('Get 7 days free, then 20% off your first year.');
     expect(followerDeal(CREATOR_OFFER)).toBe('20% off their first year of the yearly plan');
     expect(followerDeal({ trialDays: 7, percent: 20 })).toBe('7 days free, then 20% off their first year');
   });
-  it('has an invite sentence with one percent placeholder and no days in every language', () => {
+  it('names the follower deal once in the offer and once in the last step, in every language', () => {
     for (const [locale, copy] of Object.entries(CREATOR_COPY)) {
-      expect(copy.inviteOfferNoTrial.match(/\{percent\}/g), locale).toHaveLength(1);
-      expect(copy.inviteOfferNoTrial, locale).not.toContain('{days}');
+      expect(copy.inviteOffer.match(/\{percent\}/g), locale).toHaveLength(1);
+      expect(copy.invitePracticeHow.match(/\{percent\}/g), locale).toHaveLength(1);
     }
   });
   it('keeps the creator\'s terms out of the page\'s own wording: the backend states them', () => {

@@ -98,10 +98,13 @@ export interface CreatorLinks {
   readonly page: string;
 }
 
-/** Links shown to the admin, without the scheme, as a creator would type them. */
+/**
+ * Links shown without the scheme, as a creator would type them. The invite link is `/i/?c=<code>` because the installed
+ * apps open it themselves: they read a longer path such as `/i/name` as the code.
+ */
 export function creatorLinks(origin: string, code: string): CreatorLinks {
   const host = origin.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  return { invite: `${host}/i/creator/?c=${code}`, page: `${host}/creators` };
+  return { invite: `${host}/i/?c=${code}`, page: `${host}/creators` };
 }
 
 /** Opens the admin's own mail app with an invitation ready to send, for when the backend could not mail it. */

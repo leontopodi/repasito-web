@@ -45,7 +45,6 @@ jobs:
           # Creator and admin pages: built once the repository variable FIREBASE_API_KEY is set (see README). All of
           # these values are public: the pages send them to every browser.
           PUBLIC_CREATORS_ENABLED: ${{ vars.FIREBASE_API_KEY && 'true' || '' }}
-          PUBLIC_CREATOR_LINKS_ENABLED: ${{ vars.CREATOR_LINKS_ENABLED }}
           PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
           PUBLIC_FIREBASE_AUTH_DOMAIN: rebailamos.firebaseapp.com
           PUBLIC_FIREBASE_PROJECT_ID: rebailamos
