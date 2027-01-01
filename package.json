@@ -4,7 +4,7 @@
   "description": "Marketing website for the RePasito dance practice app",
   "scripts": {
     "dev": "astro dev",
-    "dev:demo": "PUBLIC_CREATORS_DEMO=true PUBLIC_CREATOR_LINKS_ENABLED=true astro dev",
+    "dev:demo": "PUBLIC_CREATORS_DEMO=true astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

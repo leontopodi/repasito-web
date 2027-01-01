@@ -65,15 +65,11 @@ export function fill(template: string, values: Readonly<Record<string, string | 
 }
 
 /** The follower deal as one sentence: the free-week wording only when the offer has a free week. */
-export function offerSentence(offer: CreatorOffer, withTrial: string, withoutTrial: string): string {
-  return offer.trialDays > 0
-    ? fill(withTrial, { days: offer.trialDays, percent: offer.percent })
-    : fill(withoutTrial, { percent: offer.percent });
-}
-
 /** The follower deal in the admin's words (the admin page is English only). */
 export function followerDeal(offer: CreatorOffer): string {
-  return offerSentence(offer, '{days} days free, then {percent}% off their first year', '{percent}% off their first year of the yearly plan');
+  return offer.trialDays > 0
+    ? `${offer.trialDays} days free, then ${offer.percent}% off their first year`
+    : `${offer.percent}% off their first year of the yearly plan`;
 }
 
 /** Parses a typed amount such as "142.80" into cents; `null` when it is not a plain amount. */

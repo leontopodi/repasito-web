@@ -13,7 +13,7 @@ interface Props {
   readonly numbers: CreatorNumbers;
   readonly copy: CreatorCopy;
   readonly htmlLang: string;
-  /** The link for a creator's bio, as they would type it; `null` while creator links are switched off. */
+  /** The link for a creator's bio, as they would type it; `null` on the example page, whose code doesn't exist. */
   readonly link: string | null;
   /** The creator's pictures. Left out in the admin's view. */
   readonly pictures?: { readonly loadSet: LoadSet; readonly language: string; readonly onOpen: () => void };
